@@ -5,7 +5,6 @@ import { ArrowUpRight, Sparkles, MoveRight, Star } from "lucide-react";
 import PageShell from "../components/PageShell";
 import OrbitScene from "../components/OrbitScene";
 import Globe3D from "../components/Globe3D";
-import SketchfabGlobe from "../components/SketchfabGlobe";
 import Marquee from "../components/Marquee";
 import TiltCard from "../components/TiltCard";
 import Reveal from "../components/Reveal";
@@ -26,13 +25,6 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, -180]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const [isMobile, setIsMobile] = React.useState(false);
-  React.useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
 
   return (
     <section ref={ref} className="relative min-h-[100vh] md:min-h-[110vh] overflow-hidden">
@@ -43,7 +35,7 @@ function Hero() {
       {/* 3D scene */}
       <motion.div style={{ y, opacity }} className="absolute inset-0 flex items-center justify-center">
         <div className="w-full h-full max-w-[1100px] max-h-[900px] mx-auto">
-          {isMobile ? <Globe3D /> : <SketchfabGlobe />}
+          <Globe3D />
         </div>
       </motion.div>
 
