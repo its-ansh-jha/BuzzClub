@@ -38,16 +38,33 @@ function AnimatedRoutes() {
   );
 }
 
+function Chrome() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  // Home has its own header, footer and theme — skip global chrome there
+  if (isHome) return null;
+  return (
+    <>
+      <Navbar />
+    </>
+  );
+}
+
+function ChromeFooter() {
+  const { pathname } = useLocation();
+  if (pathname === "/") return null;
+  return <Footer />;
+}
+
 function App() {
   return (
     <div className="App">
-      <div className="grain" />
       <CustomCursor />
       <BrowserRouter>
         <ScrollToTop />
-        <Navbar />
+        <Chrome />
         <AnimatedRoutes />
-        <Footer />
+        <ChromeFooter />
       </BrowserRouter>
     </div>
   );
