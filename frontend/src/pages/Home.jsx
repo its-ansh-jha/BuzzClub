@@ -5,6 +5,7 @@ import { ArrowUpRight, Sparkles, MoveRight, Star } from "lucide-react";
 import PageShell from "../components/PageShell";
 import OrbitScene from "../components/OrbitScene";
 import Globe3D from "../components/Globe3D";
+import SketchfabGlobe from "../components/SketchfabGlobe";
 import Marquee from "../components/Marquee";
 import TiltCard from "../components/TiltCard";
 import Reveal from "../components/Reveal";
@@ -41,8 +42,8 @@ function Hero() {
 
       {/* 3D scene */}
       <motion.div style={{ y, opacity }} className="absolute inset-0 flex items-center justify-center">
-        <div className="w-full h-full max-w-[900px] max-h-[900px] mx-auto">
-          {isMobile ? <OrbitScene /> : <Globe3D />}
+        <div className="w-full h-full max-w-[1100px] max-h-[900px] mx-auto">
+          {isMobile ? <Globe3D /> : <SketchfabGlobe />}
         </div>
       </motion.div>
 
