@@ -167,40 +167,47 @@ const ContactModal = ({ isOpen, onClose }) => {
 };
 
 // --- Data ---
+const UX_BASE = "https://uxmagic.blob.core.windows.net/public/project-documents/6a6c41e9dd85c2c53261d427/6a6c4436dd85c2c53262067e";
+
+const IMG = {
+  heroBg: `${UX_BASE}/1785481067681-6d242a28-imgdownloader-20af1f36.jpeg`,
+  heroDash: `${UX_BASE}/1785481067996-d47b0f79-imgdownloader-5e430bac.jpeg`,
+  approach: `${UX_BASE}/1785481069725-6effd71d-imgdownloader-3b4ad9a1.png`,
+  howWeWork: `${UX_BASE}/1785481069587-2c802b20-imgdownloader-70de1792.png`,
+  results: `${UX_BASE}/1785481067743-73a77f7e-imgdownloader-31f6559a.jpeg`,
+  results1: `${UX_BASE}/1785481068526-1d12b51c-imgdownloader-13e028d6.png`,
+  results2: `${UX_BASE}/1785481067700-0cab2b67-imgdownloader-ca208c0b.png`,
+  cta: `${UX_BASE}/1785481069720-7ad57bb4-imgdownloader-2e588f80.png`,
+};
+
 const servicesData = [
   {
-    image:
-      "https://images.unsplash.com/photo-1557264322-b44d383a2906?w=800&q=80",
+    image: `${UX_BASE}/1785481067682-5daffd1a-imgdownloader-39970f22.png`,
     title: "Social Media",
     description: "Community-first content with purpose beyond the scroll.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1511406361295-0a1ff814c0ce?w=800&q=80",
+    image: `${UX_BASE}/1785481067699-aa7ac14f-imgdownloader-d50aa212.png`,
     title: "Production",
     description: "Video and visual stories that stop people in their tracks.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1631507366288-c8153653c9dd?w=800&q=80",
+    image: `${UX_BASE}/1785481067702-b1138a75-imgdownloader-5b0fafae.png`,
     title: "Design",
     description: "Distinctive identities made for modern brands.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1780943004155-1b2c5424fb2e?w=800&q=80",
+    image: `${UX_BASE}/1785481067714-0e7dd32d-imgdownloader-4f578f2c.png`,
     title: "Landing Pages",
     description: "High-converting homes for valuable traffic.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1707409626302-986ae2a79ceb?w=800&q=80",
+    image: `${UX_BASE}/1785481067724-69e2a6e4-imgdownloader-cd700900.png`,
     title: "Content Marketing",
     description: "Search-led content that compounds demand.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1654198340681-a2e0fc449f1b?w=800&q=80",
+    image: `${UX_BASE}/1785481069565-d1b4bf2b-imgdownloader-370335f2.png`,
     title: "Performance Ads",
     description: "Campaigns built to make every rupee work harder.",
   },
@@ -339,7 +346,7 @@ export default function Home() {
         {/* Hero */}
         <section className="relative px-5 pt-12 sm:pt-16 md:pt-24 overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80"
+            src={IMG.heroBg}
             alt="Earth from space"
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
@@ -367,7 +374,7 @@ export default function Home() {
 
           <div className="relative max-w-6xl mx-auto mt-12 sm:mt-16 rounded-t-xl overflow-hidden border border-[#242842] shadow-2xl shadow-[#8b4dff]/5">
             <img
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80"
+              src={IMG.heroDash}
               alt="Buzz Club growth dashboard"
               className="w-full h-56 sm:h-72 md:h-[480px] object-cover"
             />
@@ -439,7 +446,7 @@ export default function Home() {
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-[#8b4dff] to-[#e9e1ff] rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000" />
               <img
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80"
+                src={IMG.approach}
                 alt="Performance reporting overview"
                 className="relative w-full max-h-[520px] object-cover rounded-xl bg-[#05070f] border border-[#242842]"
               />
@@ -480,7 +487,7 @@ export default function Home() {
             </div>
             <div className="relative">
               <img
-                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=80"
+                src={IMG.howWeWork}
                 alt="Strategic growth roadmap"
                 className="w-full max-h-[540px] object-cover rounded-xl shadow-xl"
               />
