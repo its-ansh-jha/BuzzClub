@@ -28,38 +28,53 @@ function ServiceList() {
   return (
     <section className="section pt-0">
       <div className="border-t border-white/10">
-        {SERVICES.map((s, i) => (
-          <Reveal key={s.id} delay={i * 0.04}>
-            <div className="group grid md:grid-cols-12 gap-6 py-12 border-b border-white/10 hover:bg-white/[0.02] transition-colors px-2 -mx-2">
-              <div className="md:col-span-1 text-white/40 font-display text-2xl">{s.id}</div>
-              <div className="md:col-span-4">
-                <div className="heading-md group-hover:text-[#F5C518] transition-colors">{s.title}</div>
-                <div className="text-white/50 mt-2">{s.tagline}</div>
-              </div>
-              <div className="md:col-span-5">
-                <p className="text-white/70 leading-relaxed">{s.description}</p>
-                <div className="grid sm:grid-cols-2 gap-2 mt-6">
-                  {s.bullets.map((b) => (
-                    <div key={b} className="flex items-center gap-2 text-sm text-white/70">
-                      <div className="w-5 h-5 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0">
-                        <Check size={12} className="text-[#F5C518]" />
-                      </div>
-                      {b}
+        {SERVICES.map((s, i) => {
+          const reverse = i % 2 === 1;
+          return (
+            <Reveal key={s.id} delay={0.02}>
+              <div className="group grid md:grid-cols-12 gap-8 py-14 md:py-20 border-b border-white/10 items-center">
+                <div className={`md:col-span-6 ${reverse ? "md:order-2" : ""}`}>
+                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10">
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.4s] ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute top-5 left-5 chip bg-black/40">{s.id}</div>
+                    <div className="absolute bottom-5 left-5 text-xs uppercase tracking-[0.24em] text-white/70">
+                      {s.title.split(" ")[0].toUpperCase()}
                     </div>
-                  ))}
+                  </div>
+                </div>
+                <div className={`md:col-span-6 ${reverse ? "md:order-1" : ""}`}>
+                  <div className="text-white/40 font-display text-2xl">{s.id}</div>
+                  <div className="heading-lg mt-4 group-hover:text-[#F5C518] transition-colors">
+                    {s.title}
+                  </div>
+                  <div className="text-white/60 mt-3 text-lg">{s.tagline}</div>
+                  <p className="text-white/70 mt-6 leading-relaxed max-w-xl">{s.description}</p>
+                  <div className="grid sm:grid-cols-2 gap-2 mt-8 max-w-xl">
+                    {s.bullets.map((b) => (
+                      <div key={b} className="flex items-center gap-2 text-sm text-white/80">
+                        <div className="w-5 h-5 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0">
+                          <Check size={12} className="text-[#F5C518]" />
+                        </div>
+                        {b}
+                      </div>
+                    ))}
+                  </div>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 mt-8 text-sm text-[#F5C518] hover-underline"
+                  >
+                    Enquire about {s.title} <ArrowUpRight size={14} />
+                  </Link>
                 </div>
               </div>
-              <div className="md:col-span-2 flex md:justify-end items-start">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 text-sm text-white/80 group-hover:text-[#F5C518] transition-colors"
-                >
-                  Enquire <ArrowUpRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

@@ -54,11 +54,14 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link to="/contact" className="hidden md:inline-flex btn-primary">
-              Start a project <ArrowUpRight size={16} />
+            <Link
+              to="/contact"
+              className="hidden md:inline-flex items-center gap-2 bg-[#F5C518] text-black px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-[#FFD84A] transition-colors"
+            >
+              Start a project <ArrowUpRight size={14} />
             </Link>
             <button
-              className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full border border-white/15"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-white/15"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
             >

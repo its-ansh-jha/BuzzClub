@@ -4,13 +4,14 @@ import { ArrowUpRight } from "lucide-react";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import OrbitScene from "../components/OrbitScene";
+import Globe3D from "../components/Globe3D";
 import { STATS, VALUES, TEAM, INDUSTRIES } from "../mock/mock";
 
 function Header() {
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute right-0 top-10 w-[540px] h-[540px] hidden md:block opacity-90">
-        <OrbitScene />
+      <div className="absolute right-0 top-10 w-[540px] h-[540px] hidden md:block opacity-95">
+        <Globe3D />
       </div>
       <div className="section relative z-10">
         <Reveal>

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Sparkles, MoveRight, Star } from "lucide-react";
 import PageShell from "../components/PageShell";
 import OrbitScene from "../components/OrbitScene";
+import Globe3D from "../components/Globe3D";
 import Marquee from "../components/Marquee";
 import TiltCard from "../components/TiltCard";
 import Reveal from "../components/Reveal";
@@ -24,19 +25,28 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, -180]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const [isMobile, setIsMobile] = React.useState(false);
+  React.useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   return (
-    <section ref={ref} className="relative min-h-[110vh] overflow-hidden">
+    <section ref={ref} className="relative min-h-[100vh] md:min-h-[110vh] overflow-hidden">
       {/* soft glows */}
       <div className="blob" style={{ background: "#F5C518", width: 640, height: 640, top: -220, right: -180 }} />
       <div className="blob" style={{ background: "#7B4EFF", width: 520, height: 520, bottom: -180, left: -140, opacity: 0.18 }} />
 
       {/* 3D scene */}
       <motion.div style={{ y, opacity }} className="absolute inset-0 flex items-center justify-center">
-        <OrbitScene />
+        <div className="w-full h-full max-w-[900px] max-h-[900px] mx-auto">
+          {isMobile ? <OrbitScene /> : <Globe3D />}
+        </div>
       </motion.div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10 pt-40 md:pt-48 pb-24">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10 pt-32 md:pt-48 pb-24">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -46,7 +56,7 @@ function Hero() {
           <span className="dot" /> Independent creative studio · Est. 2011
         </motion.div>
 
-        <h1 className="heading-xl mt-8">
+        <h1 className="font-display font-medium mt-8 text-[42px] leading-[1.02] sm:text-6xl md:text-7xl lg:text-8xl xl:text-[120px] xl:leading-[0.95] tracking-tight">
           <span className="block">The marketing partner for</span>
           <span className="block">
             {HERO_WORDS.map((w, i) => (
@@ -69,7 +79,7 @@ function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9 }}
-          className="mt-8 max-w-xl text-white/70 text-lg leading-relaxed"
+          className="mt-6 md:mt-8 max-w-xl text-white/70 text-base md:text-lg leading-relaxed"
         >
           Buzz Club is a creative studio building brands, campaigns and digital products that
           people actually want to talk about. Strategy-led. Motion-obsessed. Growth-driven.
@@ -79,7 +89,7 @@ function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.1 }}
-          className="flex flex-wrap items-center gap-4 mt-10"
+          className="flex flex-wrap items-center gap-3 md:gap-4 mt-8 md:mt-10"
         >
           <Link to="/contact" className="btn-primary">
             Start a project <ArrowUpRight size={16} />
@@ -89,10 +99,10 @@ function Hero() {
           </Link>
         </motion.div>
 
-        <div className="absolute left-6 md:left-10 bottom-10 text-xs tracking-[0.3em] uppercase text-white/40">
+        <div className="hidden md:block absolute left-6 md:left-10 bottom-10 text-xs tracking-[0.3em] uppercase text-white/40">
           Scroll ↓
         </div>
-        <div className="absolute right-6 md:right-10 bottom-10 flex items-center gap-3 text-xs text-white/60">
+        <div className="hidden md:flex absolute right-6 md:right-10 bottom-10 items-center gap-3 text-xs text-white/60">
           <div className="flex">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} size={14} fill="#F5C518" color="#F5C518" />
@@ -169,18 +179,24 @@ function ServicesPreview() {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         {SERVICES.map((s, i) => (
           <Reveal key={s.id} delay={i * 0.05}>
-            <TiltCard className="card-glow group relative rounded-3xl border border-white/10 bg-white/[0.02] p-8 h-full overflow-hidden">
-              <div className="flex items-start justify-between">
-                <div className="text-xs tracking-[0.3em] text-white/40">{s.id}</div>
-                <Sparkles size={16} className="text-[#F5C518]" />
+            <TiltCard className="card-glow group relative rounded-3xl border border-white/10 bg-white/[0.02] p-6 h-full overflow-hidden">
+              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-6">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.2s] ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <div className="absolute top-3 left-3 chip bg-black/40 text-[10px]">{s.id}</div>
+                <Sparkles size={16} className="absolute top-3 right-3 text-[#F5C518]" />
               </div>
-              <h3 className="heading-md mt-8">{s.title}</h3>
-              <p className="text-white/60 mt-4 text-[15px] leading-relaxed">{s.tagline}</p>
-              <div className="mt-8 flex items-center gap-2 text-sm text-[#F5C518] opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+              <h3 className="heading-md">{s.title}</h3>
+              <p className="text-white/60 mt-3 text-[15px] leading-relaxed">{s.tagline}</p>
+              <div className="mt-6 flex items-center gap-2 text-sm text-[#F5C518] opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                 Learn more <ArrowUpRight size={14} />
               </div>
               <div
-                className="absolute -bottom-24 -right-24 w-56 h-56 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                className="absolute -bottom-24 -right-24 w-56 h-56 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{ background: "radial-gradient(circle, rgba(245,197,24,0.35), transparent 70%)" }}
               />
             </TiltCard>
