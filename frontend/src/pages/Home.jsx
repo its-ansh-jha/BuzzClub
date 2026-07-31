@@ -130,25 +130,62 @@ function About() {
     <section className="section">
       <div className="grid md:grid-cols-12 gap-10">
         <Reveal className="md:col-span-4">
-          <div className="eyebrow">01 — About</div>
+          <div className="eyebrow">01 — Growth engine</div>
         </Reveal>
         <Reveal className="md:col-span-8" delay={0.1}>
           <p className="heading-md text-white/90">
-            We're a tight team of strategists, designers, film-makers and
-            engineers building work that <span className="text-[#F5C518]">outperforms the brief</span> — for founders, challenger brands and category leaders alike.
+            Full funnel strategy for brands that want <span className="text-[#F5C518]">measurable ROI</span> — from search visibility to paid campaigns to social storytelling. We turn traffic into revenue you can actually track.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14">
-            {STATS.map((s) => (
-              <div key={s.label}>
-                <div className="number-huge">
-                  {s.number}
-                  <span className="text-white">{s.suffix}</span>
+          <div className="mt-10 flex flex-col gap-3 max-w-2xl">
+            {[
+              "SEO & content systems that compound organic growth",
+              "Google & Meta ads optimised for conversion and ROAS",
+              "Analytics dashboards with clear monthly reporting",
+            ].map((line) => (
+              <div key={line} className="flex items-start gap-3 text-white/80">
+                <div className="w-6 h-6 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0 mt-0.5">
+                  <Sparkles size={12} className="text-[#F5C518]" />
                 </div>
-                <div className="text-white/60 text-sm mt-2">{s.label}</div>
+                <span className="text-lg">{line}</span>
               </div>
             ))}
           </div>
+          <Link to="/contact" className="btn-primary mt-10">
+            Start a project <ArrowUpRight size={16} />
+          </Link>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function StatsMarquee() {
+  const item = (
+    <div className="flex items-center gap-6 md:gap-10 pr-6 md:pr-10 font-display text-[clamp(28px,6vw,84px)] leading-none">
+      {STATS.map((s) => (
+        <React.Fragment key={s.label}>
+          <span className="flex items-baseline gap-2">
+            <span className="text-[#F5C518]">
+              {s.number}
+              <span className="text-white/90">{s.suffix}</span>
+            </span>
+            <span className="text-white/40 text-[clamp(11px,1.2vw,15px)] uppercase tracking-[0.24em]">
+              {s.label}
+            </span>
+          </span>
+          <span className="w-2 h-2 rounded-full bg-[#F5C518] shrink-0" />
+        </React.Fragment>
+      ))}
+    </div>
+  );
+  return (
+    <section className="py-12 border-y border-white/10 overflow-hidden bg-black">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-10 mb-6">
+        <div className="eyebrow">Results & proof</div>
+      </div>
+      <div className="marquee-track">
+        {item}
+        {item}
       </div>
     </section>
   );
@@ -156,44 +193,82 @@ function About() {
 
 function ServicesPreview() {
   return (
-    <section className="section pt-0">
-      <Reveal className="flex items-end justify-between mb-14 flex-wrap gap-6">
-        <div>
-          <div className="eyebrow">02 — Services</div>
-          <h2 className="heading-lg mt-4 max-w-2xl">
-            Everything you need <span className="text-outline-yellow">under one roof.</span>
-          </h2>
-        </div>
-        <Link to="/services" className="btn-ghost">
-          All services <ArrowUpRight size={16} />
-        </Link>
-      </Reveal>
+    <section className="relative">
+      <div className="section pt-0 pb-6">
+        <Reveal className="flex items-end justify-between flex-wrap gap-6">
+          <div>
+            <div className="eyebrow">02 — What we offer</div>
+            <h2 className="heading-lg mt-4 max-w-2xl">
+              Six disciplines. <span className="text-outline-yellow">Scroll to explore.</span>
+            </h2>
+          </div>
+          <Link to="/services" className="btn-ghost">
+            All services <ArrowUpRight size={16} />
+          </Link>
+        </Reveal>
+      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {/* Sticky-scroll services — the visual pins while each card scrolls in */}
+      <div className="relative">
         {SERVICES.map((s, i) => (
-          <Reveal key={s.id} delay={i * 0.05}>
-            <TiltCard className="card-glow group relative rounded-3xl border border-white/10 bg-white/[0.02] p-6 h-full overflow-hidden">
-              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-6">
-                <img
-                  src={s.image}
-                  alt={s.title}
-                  className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.2s] ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <div className="absolute top-3 left-3 chip bg-black/40 text-[10px]">{s.id}</div>
-                <Sparkles size={16} className="absolute top-3 right-3 text-[#F5C518]" />
+          <div
+            key={s.id}
+            className="sticky top-0 min-h-screen flex items-center px-6 md:px-10 py-16"
+            style={{ zIndex: i + 1 }}
+          >
+            <div className="max-w-[1440px] mx-auto w-full grid md:grid-cols-12 gap-8 md:gap-16 items-center">
+              <div className="md:col-span-6 order-2 md:order-1">
+                <div className="text-[#F5C518] font-display text-sm tracking-[0.3em]">
+                  {s.id} / {String(SERVICES.length).padStart(2, "0")}
+                </div>
+                <div className="text-xs uppercase tracking-[0.24em] text-white/40 mt-6">
+                  {s.title.split(" ")[0]}
+                </div>
+                <h3 className="heading-lg mt-2">
+                  <span className="text-white">{s.title.split(" ").slice(1).join(" ") || s.title}</span>
+                </h3>
+                <p className="text-white/70 text-lg leading-relaxed mt-6 max-w-xl">
+                  {s.description}
+                </p>
+                <div className="grid sm:grid-cols-2 gap-2 mt-8 max-w-xl">
+                  {s.bullets.map((b) => (
+                    <div key={b} className="flex items-center gap-2 text-sm text-white/80">
+                      <div className="w-5 h-5 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0">
+                        <Sparkles size={11} className="text-[#F5C518]" />
+                      </div>
+                      {b}
+                    </div>
+                  ))}
+                </div>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 mt-8 text-[#F5C518] hover-underline"
+                >
+                  Learn more about {s.title} <ArrowUpRight size={16} />
+                </Link>
               </div>
-              <h3 className="heading-md">{s.title}</h3>
-              <p className="text-white/60 mt-3 text-[15px] leading-relaxed">{s.tagline}</p>
-              <div className="mt-6 flex items-center gap-2 text-sm text-[#F5C518] opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                Learn more <ArrowUpRight size={14} />
+
+              <div className="md:col-span-6 order-1 md:order-2">
+                <div className="relative aspect-[4/5] md:aspect-[5/6] rounded-[32px] overflow-hidden border border-white/10">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30" />
+                  <div className="absolute top-5 left-5 chip bg-black/50 backdrop-blur">
+                    {s.title}
+                  </div>
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                    <div className="font-display text-2xl md:text-3xl max-w-[60%]">{s.tagline}</div>
+                    <div className="w-14 h-14 rounded-full bg-[#F5C518] text-black flex items-center justify-center">
+                      <ArrowUpRight size={22} />
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div
-                className="absolute -bottom-24 -right-24 w-56 h-56 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ background: "radial-gradient(circle, rgba(245,197,24,0.35), transparent 70%)" }}
-              />
-            </TiltCard>
-          </Reveal>
+            </div>
+          </div>
         ))}
       </div>
     </section>
@@ -255,21 +330,44 @@ function WorkPreview() {
 }
 
 function Process() {
+  const stepImages = [
+    "https://images.unsplash.com/photo-1553877522-43269d4ea984",
+    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978",
+    "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+  ];
   return (
     <section className="section pt-0">
-      <Reveal className="mb-16">
-        <div className="eyebrow">04 — Process</div>
+      <Reveal className="mb-14">
+        <div className="eyebrow">04 — How we work</div>
         <h2 className="heading-lg mt-4 max-w-3xl">
           A repeatable process for <span className="text-[#F5C518]">unrepeatable</span> work.
         </h2>
       </Reveal>
-      <div className="grid md:grid-cols-4 gap-4">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {PROCESS.map((p, i) => (
-          <Reveal key={p.step} delay={i * 0.08}>
-            <div className="relative rounded-2xl border border-white/10 p-8 h-full hover:border-[#F5C518]/50 transition-colors">
-              <div className="font-display text-6xl text-white/10">{p.step}</div>
-              <div className="heading-md mt-4">{p.title}</div>
-              <div className="text-white/60 mt-4 leading-relaxed">{p.text}</div>
+          <Reveal key={p.step} delay={(i % 3) * 0.06}>
+            <div className="group relative rounded-3xl border border-white/10 bg-white/[0.02] overflow-hidden h-full hover:border-[#F5C518]/40 transition-colors">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={stepImages[i]}
+                  alt={p.title}
+                  className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-[1.2s]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20" />
+                <div className="absolute top-5 left-5 font-display text-6xl text-white/90 drop-shadow-[0_2px_20px_rgba(0,0,0,0.6)]">
+                  {p.step}
+                </div>
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                  <div className="text-xs uppercase tracking-[0.24em] text-[#F5C518]">Step {p.step}</div>
+                </div>
+              </div>
+              <div className="p-6">
+                <div className="heading-md">{p.title}</div>
+                <p className="text-white/70 mt-3 leading-relaxed">{p.text}</p>
+              </div>
             </div>
           </Reveal>
         ))}
@@ -373,6 +471,7 @@ export default function Home() {
       <Hero />
       <ClientsBar />
       <About />
+      <StatsMarquee />
       <Industries />
       <ServicesPreview />
       <MarqueeStrip />

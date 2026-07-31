@@ -24,41 +24,35 @@ export default function Navbar() {
           scrolled ? "backdrop-blur-lg bg-black/40" : "bg-transparent"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between px-6 md:px-10 py-4">
-          <Link to="/" className="flex items-center gap-3">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-[1fr_auto_1fr] items-center px-6 md:px-10 py-4">
+          <Link to="/" className="flex items-center gap-3 justify-self-start">
             <img src={LOGO_URL} alt="Buzz Club" className="h-9 w-9 rounded-md object-contain" />
-            <span className="font-display text-lg tracking-tight">Buzz Club</span>
+            <span className="font-display text-lg tracking-tight hidden sm:inline">Buzz Club</span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-2">
+          <nav className="hidden lg:flex items-center gap-1 justify-self-center rounded-full border border-white/10 bg-black/40 backdrop-blur px-2 py-1.5">
             {NAV_LINKS.map((l) => {
               const active = location.pathname === l.path;
               return (
                 <Link
                   key={l.path}
                   to={l.path}
-                  className={`relative px-4 py-2 text-sm rounded-full transition-colors ${
-                    active ? "text-[#F5C518]" : "text-white/80 hover:text-white"
+                  className={`relative px-4 py-1.5 text-sm rounded-full transition-colors ${
+                    active ? "text-[#F5C518] bg-white/[0.04]" : "text-white/80 hover:text-white"
                   }`}
                 >
                   {l.label}
-                  {active && (
-                    <motion.span
-                      layoutId="navdot"
-                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#F5C518]"
-                    />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 justify-self-end">
             <Link
               to="/contact"
               className="hidden md:inline-flex items-center gap-2 bg-[#F5C518] text-black px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-[#FFD84A] transition-colors"
             >
-              Start a project <ArrowUpRight size={14} />
+              Get in touch <ArrowUpRight size={14} />
             </Link>
             <button
               className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-white/15"
