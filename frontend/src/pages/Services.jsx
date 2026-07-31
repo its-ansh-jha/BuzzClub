@@ -1,0 +1,192 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check, Plus, Minus } from "lucide-react";
+import PageShell from "../components/PageShell";
+import Reveal from "../components/Reveal";
+import Marquee from "../components/Marquee";
+import { SERVICES, FAQS, MARQUEE_ITEMS } from "../mock/mock";
+
+function Header() {
+  return (
+    <section className="section pb-10">
+      <Reveal>
+        <div className="eyebrow">What we do</div>
+        <h1 className="heading-xl mt-6">
+          Six disciplines. <br />
+          <span className="text-[#F5C518]">One relentless</span> team.
+        </h1>
+        <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
+          We're a full-service creative studio — which is a fancy way of saying we can
+          take an idea from a napkin to a nationwide launch without changing partners.
+        </p>
+      </Reveal>
+    </section>
+  );
+}
+
+function ServiceList() {
+  return (
+    <section className="section pt-0">
+      <div className="border-t border-white/10">
+        {SERVICES.map((s, i) => (
+          <Reveal key={s.id} delay={i * 0.04}>
+            <div className="group grid md:grid-cols-12 gap-6 py-12 border-b border-white/10 hover:bg-white/[0.02] transition-colors px-2 -mx-2">
+              <div className="md:col-span-1 text-white/40 font-display text-2xl">{s.id}</div>
+              <div className="md:col-span-4">
+                <div className="heading-md group-hover:text-[#F5C518] transition-colors">{s.title}</div>
+                <div className="text-white/50 mt-2">{s.tagline}</div>
+              </div>
+              <div className="md:col-span-5">
+                <p className="text-white/70 leading-relaxed">{s.description}</p>
+                <div className="grid sm:grid-cols-2 gap-2 mt-6">
+                  {s.bullets.map((b) => (
+                    <div key={b} className="flex items-center gap-2 text-sm text-white/70">
+                      <div className="w-5 h-5 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0">
+                        <Check size={12} className="text-[#F5C518]" />
+                      </div>
+                      {b}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="md:col-span-2 flex md:justify-end items-start">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 text-sm text-white/80 group-hover:text-[#F5C518] transition-colors"
+                >
+                  Enquire <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PackagesStrip() {
+  return (
+    <section className="py-6 border-y border-white/10">
+      <Marquee items={MARQUEE_ITEMS} size="md" accent reverse />
+    </section>
+  );
+}
+
+function Engagements() {
+  const models = [
+    {
+      name: "Sprint",
+      time: "2–6 weeks",
+      desc: "A focused push on a single deliverable — launch film, landing page, positioning workshop.",
+      from: "£18k",
+    },
+    {
+      name: "Project",
+      time: "2–4 months",
+      desc: "A fully scoped brief, from strategy through delivery. Ideal for rebrands, campaigns and product launches.",
+      from: "£60k",
+    },
+    {
+      name: "Retainer",
+      time: "6–12 months",
+      desc: "An embedded creative & growth team. Your creative and marketing engine, on tap.",
+      from: "£25k / mo",
+      recommended: true,
+    },
+  ];
+
+  return (
+    <section className="section">
+      <Reveal>
+        <div className="eyebrow">How we work</div>
+        <h2 className="heading-lg mt-6 max-w-3xl">Three ways to work with Buzz Club.</h2>
+      </Reveal>
+      <div className="grid md:grid-cols-3 gap-5 mt-12">
+        {models.map((m, i) => (
+          <Reveal key={m.name} delay={i * 0.08}>
+            <div
+              className={`rounded-3xl border p-8 h-full relative overflow-hidden ${
+                m.recommended
+                  ? "border-[#F5C518]/60 bg-[#F5C518]/[0.04]"
+                  : "border-white/10 bg-white/[0.02]"
+              }`}
+            >
+              {m.recommended && (
+                <div className="absolute top-4 right-4 chip bg-[#F5C518] text-black border-transparent">
+                  Most partners choose this
+                </div>
+              )}
+              <div className="heading-md">{m.name}</div>
+              <div className="text-white/60 mt-2">{m.time}</div>
+              <p className="text-white/70 mt-6 leading-relaxed">{m.desc}</p>
+              <div className="divider my-8" />
+              <div className="flex items-end justify-between">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.2em] text-white/40">Starting at</div>
+                  <div className="font-display text-3xl mt-1">{m.from}</div>
+                </div>
+                <Link to="/contact" className="btn-ghost">
+                  Enquire <ArrowUpRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="section pt-0">
+      <div className="grid md:grid-cols-12 gap-10">
+        <Reveal className="md:col-span-4">
+          <div className="eyebrow">FAQs</div>
+          <h2 className="heading-lg mt-6">Answers to what everyone asks.</h2>
+        </Reveal>
+        <div className="md:col-span-8">
+          {FAQS.map((f, i) => {
+            const active = open === i;
+            return (
+              <Reveal key={f.q} delay={i * 0.04}>
+                <button
+                  onClick={() => setOpen(active ? -1 : i)}
+                  className="w-full text-left border-b border-white/10 py-6 group"
+                >
+                  <div className="flex items-center justify-between gap-6">
+                    <div className="heading-md group-hover:text-[#F5C518] transition-colors">{f.q}</div>
+                    <div className="shrink-0 w-10 h-10 rounded-full border border-white/15 flex items-center justify-center">
+                      {active ? <Minus size={16} /> : <Plus size={16} />}
+                    </div>
+                  </div>
+                  <div
+                    className={`overflow-hidden transition-all duration-500 ${
+                      active ? "max-h-40 mt-4" : "max-h-0"
+                    }`}
+                  >
+                    <p className="text-white/70 leading-relaxed max-w-2xl">{f.a}</p>
+                  </div>
+                </button>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Services() {
+  return (
+    <PageShell>
+      <Header />
+      <PackagesStrip />
+      <ServiceList />
+      <Engagements />
+      <FAQ />
+    </PageShell>
+  );
+}
