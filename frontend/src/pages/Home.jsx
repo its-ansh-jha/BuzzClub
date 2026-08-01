@@ -171,7 +171,6 @@ const ContactModal = ({ isOpen, onClose }) => {
 const UX_BASE = "https://uxmagic.blob.core.windows.net/public/project-documents/6a6c41e9dd85c2c53261d427/6a6c4436dd85c2c53262067e";
 
 const IMG = {
-  heroBg: `${UX_BASE}/1785481067681-6d242a28-imgdownloader-20af1f36.jpeg`,
   approach: `${UX_BASE}/1785481069725-6effd71d-imgdownloader-3b4ad9a1.png`,
   howWeWork: `${UX_BASE}/1785481069587-2c802b20-imgdownloader-70de1792.png`,
   results: `${UX_BASE}/1785481067743-73a77f7e-imgdownloader-31f6559a.jpeg`,
@@ -243,15 +242,8 @@ export default function Home() {
     <div className="min-h-screen w-full bg-[#05070f] flex flex-col relative overflow-hidden text-[#f8f7ff]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <main id="top">
         {/* Hero */}
-        <section className="relative px-5 pt-12 sm:pt-16 md:pt-24 pb-24 sm:pb-32 md:pb-44 overflow-hidden">
-          <img
-            src={IMG.heroBg}
-            alt="Earth from space"
-            className="absolute inset-0 w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#05070f]/40 via-[#05070f]/60 to-[#05070f]" />
-
-          <div className="relative max-w-4xl mx-auto text-center z-10">
+        <section className="relative pt-12 sm:pt-16 md:pt-24 overflow-hidden">
+          <div className="relative px-5 max-w-4xl mx-auto text-center z-10">
             <p className="text-[#8b4dff] text-[10px] sm:text-xs tracking-[0.24em] uppercase font-bold">
               Full-funnel marketing for ambitious brands
             </p>
@@ -269,6 +261,23 @@ export default function Home() {
               Get in touch
               <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
             </button>
+          </div>
+
+          <div className="hero-globe-video relative" aria-hidden="true">
+            <video
+              className="hero-globe-video__media"
+              autoPlay
+              loop
+              muted
+              playsInline
+              disablePictureInPicture
+              controlsList="nodownload nofullscreen noremoteplayback"
+              onContextMenu={(event) => event.preventDefault()}
+              tabIndex={-1}
+            >
+              <source src="/videos/globe.mp4" type="video/mp4" />
+            </video>
+            <div className="hero-globe-video__fade" />
           </div>
         </section>
 

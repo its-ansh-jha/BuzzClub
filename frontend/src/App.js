@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
+import Seo from "./components/Seo";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
@@ -63,6 +64,7 @@ function App() {
       <CustomCursor />
       <BrowserRouter>
         <ScrollToTop />
+        <Seo />
         <Navbar />
         <AnimatedRoutes />
         <Footer />
