@@ -13,7 +13,7 @@ function Header() {
       <Reveal>
         <div className="eyebrow">Journal</div>
         <h1 className="heading-xl mt-6">
-          Notes from inside <span className="text-[#F5C518]">the studio.</span>
+          Notes from inside <span className="text-[#8b4dff]">the studio.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           Frameworks, teardowns and honest takes on brand, growth and craft — straight from the team.
@@ -28,29 +28,29 @@ function Featured() {
   return (
     <section className="section pt-4">
       <Reveal>
-        <Link to="/blog" className="group grid md:grid-cols-12 gap-6">
+        <Link to={`/blog/${post.slug}`} className="group grid md:grid-cols-12 gap-6">
           <div className="md:col-span-7 relative overflow-hidden rounded-3xl aspect-[16/10]">
             <img
               src={post.image}
               alt={post.title}
-              className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.4s]"
+              className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform [transition-duration:800ms]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute top-5 left-5 chip bg-black/40">Featured</div>
           </div>
           <div className="md:col-span-5 flex flex-col justify-center">
             <div className="flex items-center gap-3 text-sm text-white/50">
-              <span className="text-[#F5C518]">{post.tag}</span>
+              <span className="text-[#8b4dff]">{post.tag}</span>
               <span>·</span>
               <span>{post.date}</span>
               <span>·</span>
               <span>{post.read}</span>
             </div>
-            <h2 className="heading-lg mt-4 group-hover:text-[#F5C518] transition-colors">
+            <h2 className="heading-lg mt-4 group-hover:text-[#8b4dff] transition-colors">
               {post.title}
             </h2>
             <p className="mt-6 text-white/70 text-lg leading-relaxed">{post.excerpt}</p>
-            <div className="mt-8 inline-flex items-center gap-2 text-[#F5C518]">
+            <div className="mt-8 inline-flex items-center gap-2 text-[#8b4dff]">
               Read the story <ArrowUpRight size={16} />
             </div>
           </div>
@@ -79,8 +79,8 @@ function Grid() {
               onClick={() => setTag(t)}
               className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                 tag === t
-                  ? "bg-[#F5C518] text-black border-[#F5C518]"
-                  : "border-white/15 text-white/70 hover:border-white/40"
+                  ? "bg-[#8b4dff] text-white border-[#8b4dff]"
+                  : "border-[#242842] text-white/70 hover:border-white/40"
               }`}
             >
               {t}
@@ -93,7 +93,7 @@ function Grid() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search articles..."
-            className="w-full bg-transparent border border-white/15 rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#F5C518] transition-colors"
+            className="w-full bg-transparent border border-[#242842] rounded-full pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#8b4dff] transition-colors"
           />
         </div>
       </div>
@@ -101,12 +101,12 @@ function Grid() {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((p, i) => (
           <Reveal key={p.id} delay={(i % 3) * 0.05}>
-            <Link to="/blog" className="group block">
+            <Link to={`/blog/${p.slug}`} className="group block">
               <div className="relative overflow-hidden rounded-2xl aspect-[4/3]">
                 <img
                   src={p.image}
                   alt={p.title}
-                  className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.2s]"
+                  className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform [transition-duration:800ms]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute top-4 left-4 chip bg-black/40">{p.tag}</div>
@@ -117,7 +117,7 @@ function Grid() {
                   <span>·</span>
                   <span>{p.read}</span>
                 </div>
-                <div className="heading-md mt-3 group-hover:text-[#F5C518] transition-colors">
+                <div className="heading-md mt-3 group-hover:text-[#8b4dff] transition-colors">
                   {p.title}
                 </div>
                 <p className="text-white/60 mt-3 leading-relaxed">{p.excerpt}</p>
@@ -148,7 +148,7 @@ function Newsletter() {
   return (
     <section className="section pt-0">
       <Reveal>
-        <div className="rounded-[32px] border border-white/10 p-10 md:p-16 grid md:grid-cols-12 gap-8 items-center bg-white/[0.02]">
+        <div className="rounded-[32px] border border-[#242842] p-10 md:p-16 grid md:grid-cols-12 gap-8 items-center bg-[#0b0e19]">
           <div className="md:col-span-7">
             <div className="eyebrow">The buzz, delivered</div>
             <h2 className="heading-lg mt-4">One email, once a month. No fluff.</h2>
@@ -164,12 +164,12 @@ function Newsletter() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="flex-1 bg-black/40 border border-white/15 rounded-full px-5 py-3 text-sm focus:outline-none focus:border-[#F5C518] transition-colors"
+                className="flex-1 bg-black/40 border border-[#242842] rounded-full px-5 py-3 text-sm focus:outline-none focus:border-[#8b4dff] transition-colors"
               />
               <button type="submit" className="btn-primary">Subscribe</button>
             </div>
             {ok && (
-              <div className="text-sm text-[#F5C518]">You're in. Check your inbox.</div>
+              <div className="text-sm text-[#8b4dff]">You're in. Check your inbox.</div>
             )}
           </form>
         </div>

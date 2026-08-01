@@ -44,16 +44,16 @@ export default function OrbitScene() {
             style={{
               borderColor:
                 i === 1
-                  ? "rgba(245,197,24,0.9)"
+                  ? "rgba(139,77,255,0.9)"
                   : i === 2
-                  ? "rgba(245,197,24,0.35)"
+                  ? "rgba(139,77,255,0.35)"
                   : "rgba(255,255,255,0.12)",
               transform: `scale(${1 - i * 0.16}) rotateX(${i * 22}deg) rotateY(${i * 10}deg)`,
               animation: `orbit ${18 + i * 8}s linear infinite`,
               transformStyle: "preserve-3d",
               boxShadow:
                 i === 1
-                  ? "0 0 60px rgba(245,197,24,0.35) inset"
+                  ? "0 0 60px rgba(139,77,255,0.35) inset"
                   : "none",
             }}
           />
@@ -64,9 +64,9 @@ export default function OrbitScene() {
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full floaty"
           style={{
             background:
-              "radial-gradient(circle at 30% 30%, #FFE58A, #F5C518 45%, #B58500 100%)",
+              "radial-gradient(circle at 30% 30%, #FFE58A, #8b4dff 45%, #B58500 100%)",
             boxShadow:
-              "0 0 80px rgba(245,197,24,0.55), 0 0 160px rgba(245,197,24,0.25)",
+              "0 0 80px rgba(139,77,255,0.55), 0 0 160px rgba(139,77,255,0.25)",
           }}
         />
 
@@ -90,11 +90,11 @@ export default function OrbitScene() {
               transform: "translate(-50%, -50%)",
               background:
                 i % 2 === 0
-                  ? "linear-gradient(135deg,#F5C518,#FFE58A)"
+                  ? "linear-gradient(135deg,#8b4dff,#FFE58A)"
                   : "rgba(255,255,255,0.9)",
               boxShadow:
                 i % 2 === 0
-                  ? "0 0 24px rgba(245,197,24,0.55)"
+                  ? "0 0 24px rgba(139,77,255,0.55)"
                   : "0 0 16px rgba(255,255,255,0.3)",
               animationDelay: `${p.delay}s`,
             }}
@@ -106,7 +106,7 @@ export default function OrbitScene() {
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(245,197,24,0.15) 0%, transparent 60%)",
+              "radial-gradient(circle, rgba(139,77,255,0.15) 0%, transparent 60%)",
             transform: "translateZ(-120px)",
           }}
         />

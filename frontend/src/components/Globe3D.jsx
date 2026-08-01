@@ -262,7 +262,7 @@ export default function Globe3D({ height = "100%" }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(245,197,24,0.18), transparent 55%)",
+            "radial-gradient(circle at 50% 50%, rgba(139,77,255,0.18), transparent 55%)",
         }}
       />
       {!ready && (
@@ -271,7 +271,7 @@ export default function Globe3D({ height = "100%" }) {
             className="w-40 h-40 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(245,197,24,0.35), transparent 70%)",
+                "radial-gradient(circle, rgba(139,77,255,0.35), transparent 70%)",
               animation: "floaty 3s ease-in-out infinite",
             }}
           />

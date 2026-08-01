@@ -33,7 +33,7 @@ export default function Preloader({ onDone }) {
       initial={{ y: 0 }}
       animate={{ y: phase === "out" ? "-100%" : 0 }}
       transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-[9997] flex flex-col items-center justify-center bg-[#08080A]"
+      className="fixed inset-0 z-[9997] flex flex-col items-center justify-center bg-[#05070f]"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
@@ -47,7 +47,7 @@ export default function Preloader({ onDone }) {
 
       <div className="mt-10 w-64 h-[2px] bg-white/10 overflow-hidden rounded-full">
         <motion.div
-          className="h-full bg-[#F5C518]"
+          className="h-full bg-[#8b4dff]"
           initial={{ width: "0%" }}
           animate={{ width: "100%" }}
           transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}

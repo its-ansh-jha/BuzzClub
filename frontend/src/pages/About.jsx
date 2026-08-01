@@ -16,7 +16,7 @@ function Header() {
         <Reveal>
           <div className="eyebrow">About Buzz Club</div>
           <h1 className="heading-xl mt-6 max-w-4xl">
-            We build brands that <span className="text-[#F5C518]">refuse to be ignored.</span>
+            We build brands that <span className="text-[#8b4dff]">refuse to be ignored.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
             Buzz Club is an independent creative studio helping challenger brands and category leaders show up sharper across every channel that matters — from search to social to storefront.
@@ -36,7 +36,7 @@ function Story() {
         </Reveal>
         <Reveal className="md:col-span-8" delay={0.1}>
           <p className="heading-md text-white/90">
-            Started in a shared studio in 2011 by two friends with a laptop and a stubborn belief that great marketing should <span className="text-[#F5C518]">feel like great culture.</span>
+            Started in a shared studio in 2011 by two friends with a laptop and a stubborn belief that great marketing should <span className="text-[#8b4dff]">feel like great culture.</span>
           </p>
           <p className="mt-8 text-white/70 text-lg leading-relaxed max-w-3xl">
             Fourteen years later, we're a 40-person team of strategists, designers, film-makers and engineers — spread across two cities and nine time zones — with the same stubborn belief. We build brands that people talk about, campaigns that people forward, and products that people love enough to tell their friends.
@@ -52,7 +52,7 @@ function Story() {
 
 function StatsBlock() {
   return (
-    <section className="py-16 border-y border-white/10">
+    <section className="py-16 border-y border-[#242842]">
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-4 gap-8">
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.06}>
@@ -80,7 +80,7 @@ function Values() {
       <div className="grid md:grid-cols-2 gap-4">
         {VALUES.map((v, i) => (
           <Reveal key={v.title} delay={i * 0.06}>
-            <div className="rounded-3xl border border-white/10 p-8 h-full hover:border-[#F5C518]/40 transition-colors">
+            <div className="rounded-3xl border border-[#242842] p-8 h-full hover:border-[#8b4dff]/40 transition-colors">
               <div className="heading-md">{v.title}</div>
               <p className="text-white/70 mt-4 leading-relaxed max-w-lg">{v.text}</p>
             </div>
@@ -146,7 +146,7 @@ function CTA() {
   return (
     <section className="section pt-0">
       <Reveal>
-        <div className="rounded-[32px] border border-white/10 p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="rounded-[32px] border border-[#242842] p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
             <div className="eyebrow">Let's make some noise</div>
             <div className="heading-lg mt-4 max-w-2xl">

@@ -13,7 +13,7 @@ function Header() {
         <div className="eyebrow">Say hello</div>
         <h1 className="heading-xl mt-6">
           Let's make <br />
-          <span className="text-[#F5C518]">some noise.</span>
+          <span className="text-[#8b4dff]">some noise.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           Tell us what you're working on. We reply to every enquiry within one business day — usually with too many questions.
@@ -66,7 +66,7 @@ function Form() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full bg-transparent border-b border-white/15 pb-3 text-lg focus:outline-none focus:border-[#F5C518] transition-colors"
+                  className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#8b4dff] transition-colors"
                   placeholder="Ada Lovelace"
                 />
               </div>
@@ -77,7 +77,7 @@ function Form() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full bg-transparent border-b border-white/15 pb-3 text-lg focus:outline-none focus:border-[#F5C518] transition-colors"
+                  className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#8b4dff] transition-colors"
                   placeholder="ada@company.com"
                 />
               </div>
@@ -87,7 +87,7 @@ function Form() {
               <input
                 value={form.company}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
-                className="w-full bg-transparent border-b border-white/15 pb-3 text-lg focus:outline-none focus:border-[#F5C518] transition-colors"
+                className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#8b4dff] transition-colors"
                 placeholder="Buzz-worthy Co."
               />
             </div>
@@ -104,8 +104,8 @@ function Form() {
                       onClick={() => toggleService(s.title)}
                       className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                         active
-                          ? "bg-[#F5C518] text-black border-[#F5C518]"
-                          : "border-white/15 text-white/70 hover:border-white/40"
+                          ? "bg-[#8b4dff] text-white border-[#8b4dff]"
+                          : "border-[#242842] text-white/70 hover:border-white/40"
                       }`}
                     >
                       {s.title}
@@ -125,8 +125,8 @@ function Form() {
                     onClick={() => setForm({ ...form, budget: b })}
                     className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                       form.budget === b
-                        ? "bg-[#F5C518] text-black border-[#F5C518]"
-                        : "border-white/15 text-white/70 hover:border-white/40"
+                        ? "bg-[#8b4dff] text-white border-[#8b4dff]"
+                        : "border-[#242842] text-white/70 hover:border-white/40"
                     }`}
                   >
                     {b}
@@ -142,7 +142,7 @@ function Form() {
                 rows={5}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="w-full bg-transparent border-b border-white/15 pb-3 text-lg focus:outline-none focus:border-[#F5C518] transition-colors resize-none"
+                className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#8b4dff] transition-colors resize-none"
                 placeholder="We're launching a new... "
               />
             </div>
@@ -152,7 +152,7 @@ function Form() {
                 Send enquiry <ArrowUpRight size={16} />
               </button>
               {sent && (
-                <div className="inline-flex items-center gap-2 text-[#F5C518]">
+                <div className="inline-flex items-center gap-2 text-[#8b4dff]">
                   <Check size={16} /> Got it — we'll be in touch within a business day.
                 </div>
               )}
@@ -161,12 +161,12 @@ function Form() {
         </Reveal>
 
         <Reveal className="md:col-span-5" delay={0.1}>
-          <div className="rounded-3xl border border-white/10 p-8 md:p-10 space-y-8">
+          <div className="rounded-3xl border border-[#242842] p-8 md:p-10 space-y-8">
             <div>
               <div className="eyebrow">New business</div>
               <a
                 href={`mailto:${CONTACT.emailNew}`}
-                className="heading-md mt-3 block hover:text-[#F5C518] transition-colors"
+                className="heading-md mt-3 block hover:text-[#8b4dff] transition-colors"
               >
                 {CONTACT.emailNew}
               </a>
@@ -175,7 +175,7 @@ function Form() {
               <div className="eyebrow">General</div>
               <a
                 href={`mailto:${CONTACT.emailGeneral}`}
-                className="text-lg mt-2 block text-white/80 hover:text-[#F5C518] transition-colors"
+                className="text-lg mt-2 block text-white/80 hover:text-[#8b4dff] transition-colors"
               >
                 {CONTACT.emailGeneral}
               </a>
@@ -184,7 +184,7 @@ function Form() {
               <div className="eyebrow">Press</div>
               <a
                 href={`mailto:${CONTACT.emailPress}`}
-                className="text-lg mt-2 block text-white/80 hover:text-[#F5C518] transition-colors"
+                className="text-lg mt-2 block text-white/80 hover:text-[#8b4dff] transition-colors"
               >
                 {CONTACT.emailPress}
               </a>
@@ -193,8 +193,8 @@ function Form() {
             <div className="grid grid-cols-1 gap-6">
               {[CONTACT.address, CONTACT.address2].map((a) => (
                 <div key={a.city} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#F5C518]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin size={14} className="text-[#F5C518]" />
+                  <div className="w-9 h-9 rounded-full bg-[#8b4dff]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin size={14} className="text-[#8b4dff]" />
                   </div>
                   <div>
                     <div className="font-medium">{a.city}</div>
@@ -205,8 +205,8 @@ function Form() {
                 </div>
               ))}
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#F5C518]/10 flex items-center justify-center shrink-0">
-                  <Phone size={14} className="text-[#F5C518]" />
+                <div className="w-9 h-9 rounded-full bg-[#8b4dff]/10 flex items-center justify-center shrink-0">
+                  <Phone size={14} className="text-[#8b4dff]" />
                 </div>
                 <div className="text-white/80">{CONTACT.phone}</div>
               </div>

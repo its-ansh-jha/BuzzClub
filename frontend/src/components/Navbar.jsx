@@ -1,102 +1,118 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Icon } from "@iconify/react";
 import { LOGO_URL, NAV_LINKS } from "../mock/mock";
+
+const HOME_SECTIONS = [
+  { id: "approach", label: "Approach" },
+  { id: "results", label: "Results" },
+  { id: "faq", label: "FAQ" },
+];
+
+const PAGES = NAV_LINKS.filter((l) => l.path !== "/" && l.path !== "/contact");
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useEffect(() => setOpen(false), [pathname]);
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  const scrollTo = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
-    <>
-      <div
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? "backdrop-blur-lg bg-black/40" : "bg-transparent"
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto grid grid-cols-[1fr_auto_1fr] items-center px-6 md:px-10 py-4">
-          <Link to="/" className="flex items-center gap-3 justify-self-start">
-            <img src={LOGO_URL} alt="Buzz Club" className="h-9 w-9 rounded-md object-contain" />
-            <span className="font-display text-lg tracking-tight hidden sm:inline">Buzz Club</span>
-          </Link>
+    <header className="px-5 py-4 sm:py-5 border-b border-[#242842] sticky top-0 bg-[#05070f]/85 backdrop-blur-md z-40">
+      <div className="max-w-6xl mx-auto flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-3 group">
+          <span className="w-10 h-10 rounded-xl bg-black flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+            <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
+          </span>
+          <span className="font-heading font-bold text-base sm:text-lg tracking-tight">Buzz Club</span>
+        </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 justify-self-center rounded-full border border-white/10 bg-black/40 backdrop-blur px-2 py-1.5">
-            {NAV_LINKS.map((l) => {
-              const active = location.pathname === l.path;
-              return (
-                <Link
-                  key={l.path}
-                  to={l.path}
-                  className={`relative px-4 py-1.5 text-sm rounded-full transition-colors ${
-                    active ? "text-[#F5C518] bg-white/[0.04]" : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-3 justify-self-end">
+        <nav className="hidden lg:flex items-center gap-6 text-xs text-[#a8abc0] font-medium">
+          {PAGES.map((l) => (
             <Link
-              to="/contact"
-              className="hidden md:inline-flex items-center gap-2 bg-[#F5C518] text-black px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-[#FFD84A] transition-colors"
+              key={l.path}
+              to={l.path}
+              className={
+                pathname.startsWith(l.path)
+                  ? "text-[#8b4dff] transition-colors"
+                  : "hover:text-[#f8f7ff] transition-colors"
+              }
             >
-              Get in touch <ArrowUpRight size={14} />
+              {l.label}
             </Link>
-            <button
-              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-white/15"
-              onClick={() => setOpen((v) => !v)}
-              aria-label="Toggle menu"
-            >
-              {open ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
+          ))}
+          {isHome && (
+            <>
+              <span className="w-px h-4 bg-[#242842]" />
+              <a href="#approach" onClick={(e) => scrollTo(e, "approach")} className="hover:text-[#f8f7ff] transition-colors">Approach</a>
+              <a href="#faq" onClick={(e) => scrollTo(e, "faq")} className="hover:text-[#f8f7ff] transition-colors">FAQ</a>
+            </>
+          )}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link
+            to="/contact"
+            className="hidden sm:inline-flex min-h-11 px-4 sm:px-5 rounded-lg bg-[#8b4dff] text-white text-sm font-semibold hover:bg-[#8b4dff]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#8b4dff]/20 items-center"
+          >
+            Get in touch
+          </Link>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-[#242842] text-[#f8f7ff]"
+            aria-label="Toggle menu"
+          >
+            <Icon icon={open ? "lucide:x" : "lucide:menu"} className="w-5 h-5" />
+          </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#08080A] lg:hidden pt-24 px-6"
-          >
-            <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((l, i) => (
-                <motion.div
-                  key={l.path}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.05 * i }}
-                >
-                  <Link
-                    to={l.path}
-                    className="flex items-center justify-between py-5 border-b border-white/10 text-3xl font-display"
-                  >
-                    {l.label} <ArrowUpRight size={22} />
-                  </Link>
-                </motion.div>
-              ))}
-              <Link to="/contact" className="btn-primary mt-8 justify-center">
-                Start a project <ArrowUpRight size={16} />
+      {open && (
+        <div className="lg:hidden mt-4 pt-4 border-t border-[#242842] animate-bcfade">
+          <div className="max-w-6xl mx-auto flex flex-col gap-1">
+            {PAGES.map((l) => (
+              <Link
+                key={l.path}
+                to={l.path}
+                onClick={() => setOpen(false)}
+                className="py-3 text-sm text-[#f8f7ff] hover:text-[#8b4dff] transition-colors"
+              >
+                {l.label}
               </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            ))}
+            {isHome && (
+              <>
+                <div className="h-px bg-[#242842] my-2" />
+                {HOME_SECTIONS.map((l) => (
+                  <a
+                    key={l.id}
+                    href={`#${l.id}`}
+                    onClick={(e) => scrollTo(e, l.id)}
+                    className="py-3 text-sm text-[#a8abc0] hover:text-[#f8f7ff] transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </>
+            )}
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-3 min-h-11 rounded-lg bg-[#8b4dff] text-white text-sm font-semibold w-full sm:hidden flex items-center justify-center"
+            >
+              Get in touch
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

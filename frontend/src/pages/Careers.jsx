@@ -12,7 +12,7 @@ function Header() {
         <div className="eyebrow">Careers</div>
         <h1 className="heading-xl mt-6">
           Do the best work <br />
-          <span className="text-[#F5C518]">of your career.</span>
+          <span className="text-[#8b4dff]">of your career.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           We're not for everyone. We're small on purpose, high-standards on purpose, and honest to the point of awkward.
@@ -37,9 +37,9 @@ function Perks() {
         <div className="md:col-span-8 grid sm:grid-cols-2 gap-4">
           {PERKS.map((p, i) => (
             <Reveal key={p} delay={i * 0.04}>
-              <div className="flex items-start gap-3 rounded-2xl border border-white/10 p-6 h-full">
-                <div className="w-8 h-8 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0">
-                  <Check size={14} className="text-[#F5C518]" />
+              <div className="flex items-start gap-3 rounded-2xl border border-[#242842] p-6 h-full">
+                <div className="w-8 h-8 rounded-full bg-[#8b4dff]/15 flex items-center justify-center shrink-0">
+                  <Check size={14} className="text-[#8b4dff]" />
                 </div>
                 <div className="text-white/80 leading-relaxed">{p}</div>
               </div>
@@ -64,14 +64,14 @@ function Roles() {
         </a>
       </Reveal>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-[#242842]">
         {JOBS.map((j, i) => (
           <Reveal key={j.id} delay={i * 0.03}>
             <Link
               to="/contact"
-              className="group grid md:grid-cols-12 gap-6 items-center py-6 border-b border-white/10 hover:bg-white/[0.02] transition-colors px-2 -mx-2"
+              className="group grid md:grid-cols-12 gap-6 items-center py-6 border-b border-[#242842] hover:bg-[#0b0e19] transition-colors px-2 -mx-2"
             >
-              <div className="md:col-span-5 heading-md group-hover:text-[#F5C518] transition-colors">
+              <div className="md:col-span-5 heading-md group-hover:text-[#8b4dff] transition-colors">
                 {j.title}
               </div>
               <div className="md:col-span-2 flex items-center gap-2 text-white/60 text-sm">
@@ -82,7 +82,7 @@ function Roles() {
               </div>
               <div className="md:col-span-1 chip w-fit">{j.type}</div>
               <div className="md:col-span-1 flex md:justify-end">
-                <div className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#F5C518] group-hover:border-[#F5C518] group-hover:text-black transition-all">
+                <div className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#8b4dff] group-hover:border-[#8b4dff] group-hover:text-white transition-all">
                   <ArrowUpRight size={16} />
                 </div>
               </div>
@@ -98,7 +98,7 @@ function CTA() {
   return (
     <section className="section pt-0">
       <Reveal>
-        <div className="rounded-[32px] border border-white/10 bg-gradient-to-br from-[#141414] to-[#0A0A0A] p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="rounded-[32px] border border-[#242842] bg-gradient-to-br from-[#0b0e19] to-[#0A0A0A] p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
             <div className="eyebrow">General applications</div>
             <div className="heading-lg mt-4 max-w-2xl">

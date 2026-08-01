@@ -18,7 +18,7 @@ export default function Marquee({ items = [], size = "md", reverse = false, acce
             <span
               className={
                 accent && i % 2 === 1
-                  ? "text-[#F5C518]"
+                  ? "text-[#8b4dff]"
                   : accent && i % 2 === 0
                   ? "text-outline"
                   : "text-white"
@@ -26,7 +26,7 @@ export default function Marquee({ items = [], size = "md", reverse = false, acce
             >
               {it}
             </span>
-            <span className="w-3 h-3 rounded-full bg-[#F5C518] shrink-0" />
+            <span className="w-3 h-3 rounded-full bg-[#8b4dff] shrink-0" />
           </div>
         ))}
       </div>

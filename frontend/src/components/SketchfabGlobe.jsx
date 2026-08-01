@@ -21,12 +21,12 @@ export default function SketchfabGlobe({ className = "" }) {
       {/* Fallback shimmer while iframe loads */}
       {!loaded && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-64 h-64 rounded-full border border-white/10 relative overflow-hidden">
+          <div className="w-64 h-64 rounded-full border border-[#242842] relative overflow-hidden">
             <div
               className="absolute inset-0 animate-pulse"
               style={{
                 background:
-                  "radial-gradient(circle at 30% 30%, rgba(245,197,24,0.25), transparent 60%)",
+                  "radial-gradient(circle at 30% 30%, rgba(139,77,255,0.25), transparent 60%)",
               }}
             />
           </div>
@@ -54,7 +54,7 @@ export default function SketchfabGlobe({ className = "" }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-16"
         style={{
           background:
-            "linear-gradient(to bottom, #08080A 20%, rgba(8,8,10,0) 100%)",
+            "linear-gradient(to bottom, #05070f 20%, rgba(5,7,15,0) 100%)",
         }}
       />
       {/* Bottom gradient mask */}
@@ -62,7 +62,7 @@ export default function SketchfabGlobe({ className = "" }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-16"
         style={{
           background:
-            "linear-gradient(to top, #08080A 20%, rgba(8,8,10,0) 100%)",
+            "linear-gradient(to top, #05070f 20%, rgba(5,7,15,0) 100%)",
         }}
       />
 
@@ -71,7 +71,7 @@ export default function SketchfabGlobe({ className = "" }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(245,197,24,0.10), transparent 60%)",
+            "radial-gradient(circle at 50% 50%, rgba(139,77,255,0.10), transparent 60%)",
           mixBlendMode: "screen",
         }}
       />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { LOGO_URL } from "../mock/mock";
 
@@ -171,7 +172,6 @@ const UX_BASE = "https://uxmagic.blob.core.windows.net/public/project-documents/
 
 const IMG = {
   heroBg: `${UX_BASE}/1785481067681-6d242a28-imgdownloader-20af1f36.jpeg`,
-  heroDash: `${UX_BASE}/1785481067996-d47b0f79-imgdownloader-5e430bac.jpeg`,
   approach: `${UX_BASE}/1785481069725-6effd71d-imgdownloader-3b4ad9a1.png`,
   howWeWork: `${UX_BASE}/1785481069587-2c802b20-imgdownloader-70de1792.png`,
   results: `${UX_BASE}/1785481067743-73a77f7e-imgdownloader-31f6559a.jpeg`,
@@ -235,116 +235,15 @@ const faqData = [
 export default function Home() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [activeFaqIndex, setActiveFaqIndex] = useState(null);
-  const [emailInput, setEmailInput] = useState("");
-  const [newsletterStatus, setNewsletterStatus] = useState("idle");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleContactClick = () => setIsContactModalOpen(true);
   const handleFaqToggle = (i) => setActiveFaqIndex(activeFaqIndex === i ? null : i);
-  const handleScrollToSection = (e, id) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  const handleNewsletterSubmit = (e) => {
-    e.preventDefault();
-    setNewsletterStatus("loading");
-    setTimeout(() => {
-      setNewsletterStatus("success");
-      setEmailInput("");
-      setTimeout(() => setNewsletterStatus("idle"), 3000);
-    }, 1000);
-  };
 
   return (
     <div className="min-h-screen w-full bg-[#05070f] flex flex-col relative overflow-hidden text-[#f8f7ff]" style={{ fontFamily: "'Inter', sans-serif" }}>
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-            .font-heading { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
-            @keyframes bcfade { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
-            .animate-bcfade { animation: bcfade 0.2s ease-out forwards; }
-          `,
-        }}
-      />
-
-      {/* Header */}
-      <header className="px-5 py-4 sm:py-5 border-b border-[#242842] sticky top-0 bg-[#05070f]/85 backdrop-blur-md z-40">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <a
-            href="#top"
-            onClick={(e) => handleScrollToSection(e, "top")}
-            className="flex items-center gap-3 group"
-          >
-            <span className="w-10 h-10 rounded-xl bg-black flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
-              <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
-            </span>
-            <span className="font-heading font-bold text-base sm:text-lg tracking-tight">
-              Buzz Club
-            </span>
-          </a>
-
-          <nav className="hidden lg:flex gap-7 text-xs text-[#a8abc0] font-medium">
-            <a href="#services" onClick={(e) => handleScrollToSection(e, "services")} className="hover:text-[#f8f7ff] transition-colors">Services</a>
-            <a href="#approach" onClick={(e) => handleScrollToSection(e, "approach")} className="hover:text-[#f8f7ff] transition-colors">Approach</a>
-            <a href="#results" onClick={(e) => handleScrollToSection(e, "results")} className="hover:text-[#f8f7ff] transition-colors">Results</a>
-            <a href="#faq" onClick={(e) => handleScrollToSection(e, "faq")} className="hover:text-[#f8f7ff] transition-colors">FAQ</a>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleContactClick}
-              className="hidden sm:inline-flex min-h-11 px-4 sm:px-5 rounded-lg bg-[#8b4dff] text-white text-sm font-semibold hover:bg-[#8b4dff]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#8b4dff]/20 items-center"
-            >
-              Get in touch
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-[#242842] text-[#f8f7ff]"
-              aria-label="Toggle menu"
-            >
-              <Icon icon={mobileMenuOpen ? "lucide:x" : "lucide:menu"} className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-4 pt-4 border-t border-[#242842] animate-bcfade">
-            <div className="max-w-6xl mx-auto flex flex-col gap-1">
-              {[
-                { id: "services", label: "Services" },
-                { id: "approach", label: "Approach" },
-                { id: "results", label: "Results" },
-                { id: "faq", label: "FAQ" },
-              ].map((l) => (
-                <a
-                  key={l.id}
-                  href={`#${l.id}`}
-                  onClick={(e) => handleScrollToSection(e, l.id)}
-                  className="py-3 text-sm text-[#a8abc0] hover:text-[#f8f7ff] transition-colors"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  handleContactClick();
-                }}
-                className="mt-3 min-h-11 rounded-lg bg-[#8b4dff] text-white text-sm font-semibold w-full sm:hidden"
-              >
-                Get in touch
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-
       <main id="top">
         {/* Hero */}
-        <section className="relative px-5 pt-12 sm:pt-16 md:pt-24 overflow-hidden">
+        <section className="relative px-5 pt-12 sm:pt-16 md:pt-24 pb-24 sm:pb-32 md:pb-44 overflow-hidden">
           <img
             src={IMG.heroBg}
             alt="Earth from space"
@@ -370,15 +269,6 @@ export default function Home() {
               Get in touch
               <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
             </button>
-          </div>
-
-          <div className="relative max-w-6xl mx-auto mt-12 sm:mt-16 rounded-t-xl overflow-hidden border border-[#242842] shadow-2xl shadow-[#8b4dff]/5">
-            <img
-              src={IMG.heroDash}
-              alt="Buzz Club growth dashboard"
-              className="w-full h-56 sm:h-72 md:h-[480px] object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#05070f] via-transparent to-transparent" />
           </div>
         </section>
 
@@ -508,18 +398,23 @@ export default function Home() {
                 </h2>
                 <div className="mt-7 grid grid-cols-2 gap-3 text-sm">
                   {[
-                    { icon: "lucide:shopping-bag", label: "E-commerce" },
-                    { icon: "lucide:cpu", label: "Technology" },
-                    { icon: "lucide:building-2", label: "Property & places" },
-                    { icon: "lucide:utensils", label: "Hospitality" },
+                    { icon: "lucide:shopping-bag", label: "E-commerce", slug: "lumen-relaunch" },
+                    { icon: "lucide:cpu", label: "Technology", slug: "noma-app" },
+                    { icon: "lucide:car-front", label: "Mobility & EV", slug: "volt-ev" },
+                    { icon: "lucide:utensils", label: "Hospitality", slug: "orbit-launch" },
                   ].map((ind) => (
-                    <span
+                    <Link
                       key={ind.label}
-                      className="p-3 rounded-lg bg-[#121526] border border-[#242842]/70 flex items-center gap-2 text-[#f8f7ff]"
+                      to={`/work/${ind.slug}#testimonial`}
+                      className="p-3 rounded-lg bg-[#121526] border border-[#242842]/70 flex items-center gap-2 text-[#f8f7ff] transition-colors duration-300 hover:border-[#8b4dff] hover:bg-[#8b4dff]/10 group"
                     >
-                      <Icon icon={ind.icon} className="text-[#8b4dff] w-4 h-4" />
+                      <Icon icon={ind.icon} className="text-[#8b4dff] w-4 h-4 shrink-0" />
                       {ind.label}
-                    </span>
+                      <Icon
+                        icon="lucide:arrow-up-right"
+                        className="w-3.5 h-3.5 ml-auto text-[#a8abc0] opacity-0 group-hover:opacity-100 transition-opacity"
+                      />
+                    </Link>
                   ))}
                 </div>
                 <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
@@ -550,8 +445,8 @@ export default function Home() {
             <div className="mt-10 sm:mt-12 grid sm:grid-cols-2 gap-5 sm:gap-6">
               <div className="overflow-hidden rounded-xl border border-[#242842] group">
                 <img
-                  src="https://images.unsplash.com/photo-1526324502790-ad8c7c6076df?w=1200&q=80"
-                  alt="Global campaign reach"
+                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80"
+                  alt="Campaign strategy workshop"
                   className="w-full rounded-xl object-cover h-64 transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -634,94 +529,16 @@ export default function Home() {
               >
                 Start a conversation
               </button>
-              <a
-                href="#services"
-                onClick={(e) => handleScrollToSection(e, "services")}
+              <Link
+                to="/work"
                 className="min-h-11 px-6 bg-[#121526] text-[#f8f7ff] rounded-lg font-semibold text-sm border border-[#242842] flex items-center justify-center hover:bg-[#121526]/80 transition-colors"
               >
                 See our work
-              </a>
+              </Link>
             </div>
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="px-5 py-12 border-t border-[#242842] bg-[#0b0e19]">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-xs">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-black flex items-center justify-center overflow-hidden">
-                <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
-              </span>
-              <b className="font-heading text-sm tracking-tight text-[#f8f7ff]">
-                Buzz Club
-              </b>
-            </div>
-            <p className="mt-4 text-[#a8abc0] leading-5 max-w-xs">
-              A full-funnel agency for businesses ready to build enduring growth and capture market share.
-            </p>
-          </div>
-
-          <div>
-            <b className="text-[#f8f7ff] uppercase tracking-wider text-[10px]">
-              Explore
-            </b>
-            <div className="mt-4 flex flex-col gap-2 text-[#a8abc0]">
-              <a href="#services" onClick={(e) => handleScrollToSection(e, "services")} className="hover:text-[#8b4dff] transition-colors">Services</a>
-              <a href="#approach" onClick={(e) => handleScrollToSection(e, "approach")} className="hover:text-[#8b4dff] transition-colors">Approach</a>
-              <a href="#results" onClick={(e) => handleScrollToSection(e, "results")} className="hover:text-[#8b4dff] transition-colors">Results</a>
-              <a href="#faq" onClick={(e) => handleScrollToSection(e, "faq")} className="hover:text-[#8b4dff] transition-colors">FAQ</a>
-            </div>
-          </div>
-
-          <div>
-            <b className="text-[#f8f7ff] uppercase tracking-wider text-[10px]">
-              Stay in the loop
-            </b>
-            <p className="mt-2 text-[#a8abc0] mb-3">
-              Subscribe to our newsletter for growth insights.
-            </p>
-            <form onSubmit={handleNewsletterSubmit} className="flex relative">
-              <input
-                type="email"
-                required
-                placeholder="Your email"
-                value={emailInput}
-                onChange={(e) => setEmailInput(e.target.value)}
-                disabled={newsletterStatus === "loading" || newsletterStatus === "success"}
-                className="min-h-11 w-full bg-[#05070f] border border-[#242842] rounded-l-lg px-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#8b4dff] focus:border-[#8b4dff] disabled:opacity-60 text-[#f8f7ff]"
-              />
-              <button
-                type="submit"
-                disabled={newsletterStatus === "loading" || newsletterStatus === "success"}
-                className="min-h-11 px-4 bg-[#8b4dff] text-white rounded-r-lg hover:bg-[#8b4dff]/90 transition-colors flex items-center justify-center disabled:opacity-80"
-              >
-                {newsletterStatus === "loading" ? (
-                  <Icon icon="lucide:loader-2" className="w-4 h-4 animate-spin" />
-                ) : newsletterStatus === "success" ? (
-                  <Icon icon="lucide:check" className="w-4 h-4" />
-                ) : (
-                  <Icon icon="lucide:arrow-right" className="w-4 h-4" />
-                )}
-              </button>
-            </form>
-            {newsletterStatus === "success" && (
-              <p className="text-[#8b4dff] text-[10px] mt-2 animate-bcfade">
-                Successfully subscribed!
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto mt-12 pt-6 border-t border-[#242842]/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-[#a8abc0]">
-          <p>© {new Date().getFullYear()} Buzz Club. All rights reserved.</p>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-[#f8f7ff] transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-[#f8f7ff] transition-colors">Terms of Service</a>
-          </div>
-        </div>
-      </footer>
 
       <ContactModal
         isOpen={isContactModalOpen}

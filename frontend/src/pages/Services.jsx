@@ -13,7 +13,7 @@ function Header() {
         <div className="eyebrow">What we do</div>
         <h1 className="heading-xl mt-6">
           Six disciplines. <br />
-          <span className="text-[#F5C518]">One relentless</span> team.
+          <span className="text-[#8b4dff]">One relentless</span> team.
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           We're a full-service creative studio — which is a fancy way of saying we can
@@ -27,49 +27,57 @@ function Header() {
 function ServiceList() {
   return (
     <section className="section pt-0">
-      <div className="border-t border-white/10">
+      <div className="border-t border-[#242842]">
         {SERVICES.map((s, i) => {
           const reverse = i % 2 === 1;
           return (
             <Reveal key={s.id} delay={0.02}>
-              <div className="group grid md:grid-cols-12 gap-8 py-14 md:py-20 border-b border-white/10 items-center">
+              <div className="group grid md:grid-cols-12 gap-8 py-14 md:py-20 border-b border-[#242842] items-center">
                 <div className={`md:col-span-6 ${reverse ? "md:order-2" : ""}`}>
-                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10">
+                  <Link
+                    to={`/services/${s.slug}`}
+                    className="block relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#242842]"
+                  >
                     <img
                       src={s.image}
                       alt={s.title}
-                      className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.4s] ease-out"
+                      className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform [transition-duration:800ms] ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <div className="absolute top-5 left-5 chip bg-black/40">{s.id}</div>
                     <div className="absolute bottom-5 left-5 text-xs uppercase tracking-[0.24em] text-white/70">
                       {s.title.split(" ")[0].toUpperCase()}
                     </div>
-                  </div>
+                  </Link>
                 </div>
                 <div className={`md:col-span-6 ${reverse ? "md:order-1" : ""}`}>
                   <div className="text-white/40 font-display text-2xl">{s.id}</div>
-                  <div className="heading-lg mt-4 group-hover:text-[#F5C518] transition-colors">
+                  <Link
+                    to={`/services/${s.slug}`}
+                    className="block heading-lg mt-4 group-hover:text-[#8b4dff] transition-colors"
+                  >
                     {s.title}
-                  </div>
+                  </Link>
                   <div className="text-white/60 mt-3 text-lg">{s.tagline}</div>
                   <p className="text-white/70 mt-6 leading-relaxed max-w-xl">{s.description}</p>
                   <div className="grid sm:grid-cols-2 gap-2 mt-8 max-w-xl">
                     {s.bullets.map((b) => (
                       <div key={b} className="flex items-center gap-2 text-sm text-white/80">
-                        <div className="w-5 h-5 rounded-full bg-[#F5C518]/15 flex items-center justify-center shrink-0">
-                          <Check size={12} className="text-[#F5C518]" />
+                        <div className="w-5 h-5 rounded-full bg-[#8b4dff]/15 flex items-center justify-center shrink-0">
+                          <Check size={12} className="text-[#8b4dff]" />
                         </div>
                         {b}
                       </div>
                     ))}
                   </div>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 mt-8 text-sm text-[#F5C518] hover-underline"
-                  >
-                    Enquire about {s.title} <ArrowUpRight size={14} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-6 mt-8">
+                    <Link to={`/services/${s.slug}`} className="btn-ghost">
+                      Explore {s.title.split(" ")[0]} <ArrowUpRight size={14} />
+                    </Link>
+                    <Link to="/contact" className="text-sm text-[#8b4dff] hover-underline">
+                      Enquire about this
+                    </Link>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -82,7 +90,7 @@ function ServiceList() {
 
 function PackagesStrip() {
   return (
-    <section className="py-6 border-y border-white/10">
+    <section className="py-6 border-y border-[#242842]">
       <Marquee items={MARQUEE_ITEMS} size="md" accent reverse />
     </section>
   );
@@ -123,12 +131,12 @@ function Engagements() {
             <div
               className={`rounded-3xl border p-8 h-full relative overflow-hidden ${
                 m.recommended
-                  ? "border-[#F5C518]/60 bg-[#F5C518]/[0.04]"
-                  : "border-white/10 bg-white/[0.02]"
+                  ? "border-[#8b4dff]/60 bg-[#8b4dff]/[0.04]"
+                  : "border-[#242842] bg-[#0b0e19]"
               }`}
             >
               {m.recommended && (
-                <div className="absolute top-4 right-4 chip bg-[#F5C518] text-black border-transparent">
+                <div className="absolute top-4 right-4 chip bg-[#8b4dff] text-white border-transparent">
                   Most partners choose this
                 </div>
               )}
@@ -169,11 +177,11 @@ function FAQ() {
               <Reveal key={f.q} delay={i * 0.04}>
                 <button
                   onClick={() => setOpen(active ? -1 : i)}
-                  className="w-full text-left border-b border-white/10 py-6 group"
+                  className="w-full text-left border-b border-[#242842] py-6 group"
                 >
                   <div className="flex items-center justify-between gap-6">
-                    <div className="heading-md group-hover:text-[#F5C518] transition-colors">{f.q}</div>
-                    <div className="shrink-0 w-10 h-10 rounded-full border border-white/15 flex items-center justify-center">
+                    <div className="heading-md group-hover:text-[#8b4dff] transition-colors">{f.q}</div>
+                    <div className="shrink-0 w-10 h-10 rounded-full border border-[#242842] flex items-center justify-center">
                       {active ? <Minus size={16} /> : <Plus size={16} />}
                     </div>
                   </div>

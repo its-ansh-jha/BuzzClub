@@ -8,12 +8,13 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #08080A;
-  color: #EDEDED;
+  background: #05070f;
+  color: #f8f7ff;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip, not hidden — hidden would make body a scroll container and break the sticky header */
+  overflow-x: clip;
 }
 
 * {
@@ -21,8 +22,8 @@ body {
 }
 
 ::selection {
-  background: #F5C518;
-  color: #0A0A0A;
+  background: #8b4dff;
+  color: #ffffff;
 }
 
 /* Custom scrollbar */
@@ -31,20 +32,27 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #05070f;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1c1c1e;
+  background: #242842;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F5C518;
+  background: #8b4dff;
 }
 
-.font-display {
+.font-display,
+.font-heading {
   font-family: 'Space Grotesk', 'Inter', sans-serif;
   letter-spacing: -0.02em;
 }
+
+@keyframes bcfade {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-bcfade { animation: bcfade 0.2s ease-out forwards; }
 
 .font-serif-i {
   font-family: 'Instrument Serif', serif;
@@ -133,7 +141,7 @@ body {
   color: transparent;
 }
 .text-outline-yellow {
-  -webkit-text-stroke: 1px #F5C518;
+  -webkit-text-stroke: 1px #8b4dff;
   color: transparent;
 }
 
@@ -144,25 +152,25 @@ body {
 
 @layer base {
   :root {
-    --background: 0 0% 3.5%;
-    --foreground: 0 0% 93%;
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 47 91% 53%;
-    --primary-foreground: 0 0% 5%;
-    --secondary: 0 0% 9%;
-    --secondary-foreground: 0 0% 93%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 47 91% 53%;
-    --accent-foreground: 0 0% 5%;
+    --background: 228 50% 4%;
+    --foreground: 249 100% 98%;
+    --card: 227 39% 7%;
+    --card-foreground: 249 100% 98%;
+    --popover: 227 39% 7%;
+    --popover-foreground: 249 100% 98%;
+    --primary: 261 100% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 231 36% 11%;
+    --secondary-foreground: 249 100% 98%;
+    --muted: 231 36% 11%;
+    --muted-foreground: 232 16% 71%;
+    --accent: 261 100% 65%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14%;
-    --input: 0 0% 14%;
-    --ring: 47 91% 53%;
+    --border: 232 29% 20%;
+    --input: 232 29% 20%;
+    --ring: 261 100% 65%;
     --radius: 0.5rem;
   }
 }
