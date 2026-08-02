@@ -11,7 +11,7 @@ function Hero({ project, detail }) {
       <Reveal>
         <Link
           to="/work"
-          className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#8b4dff] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#ffc83d] transition-colors"
         >
           <ArrowLeft size={14} /> All work
         </Link>
@@ -54,7 +54,7 @@ function Meta({ detail }) {
         </Reveal>
         <Reveal delay={0.1}>
           <div className="eyebrow">Headline result</div>
-          <div className="font-display text-2xl mt-3 text-[#8b4dff]">
+          <div className="font-display text-2xl mt-3 text-[#ffc83d]">
             {detail.results[0].value} {detail.results[0].label.toLowerCase()}
           </div>
         </Reveal>
@@ -96,7 +96,7 @@ function Results({ detail }) {
         {detail.results.map((r, i) => (
           <Reveal key={r.label} delay={i * 0.06}>
             <div className="rounded-3xl border border-[#242842] bg-[#0b0e19] p-8 h-full">
-              <div className="font-display text-4xl md:text-5xl text-[#8b4dff]">{r.value}</div>
+              <div className="font-display text-4xl md:text-5xl text-[#ffc83d]">{r.value}</div>
               <div className="text-white/60 mt-3 text-sm leading-relaxed">{r.label}</div>
             </div>
           </Reveal>
@@ -125,7 +125,7 @@ function NextProject({ current }) {
               <div className="font-display text-2xl md:text-4xl mt-3 max-w-2xl">{next.title}</div>
               <div className="text-white/60 mt-2">{next.client}</div>
             </div>
-            <div className="shrink-0 w-14 h-14 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-[#8b4dff] group-hover:border-[#8b4dff] group-hover:text-white transition-all">
+            <div className="shrink-0 w-14 h-14 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-[#ffc83d] group-hover:border-[#ffc83d] group-hover:text-white transition-all">
               <ArrowRight size={20} />
             </div>
           </div>

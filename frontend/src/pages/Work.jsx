@@ -13,7 +13,7 @@ function Header() {
       <Reveal>
         <div className="eyebrow">Selected work</div>
         <h1 className="heading-xl mt-6">
-          Real work. <span className="text-[#8b4dff]">Real partners.</span>
+          Real work. <span className="text-[#ffc83d]">Real partners.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           A selection of the education, hospitality and heritage brands we have supported through content, campaigns and digital growth.
@@ -39,7 +39,7 @@ function Grid() {
             onClick={() => setActive(c)}
             className={`px-4 py-2 rounded-full text-sm border transition-colors ${
               active === c
-                ? "bg-[#8b4dff] text-white border-[#8b4dff]"
+                ? "bg-[#ffc83d] text-white border-[#ffc83d]"
                 : "border-[#242842] text-white/70 hover:border-white/40"
             }`}
           >
@@ -87,7 +87,7 @@ function Grid() {
                     <div className="text-white/60 text-sm">{w.client}</div>
                     <div className="font-display text-2xl md:text-3xl mt-1 max-w-[80%]">{w.title}</div>
                   </div>
-                  <div className="shrink-0 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-[#8b4dff] group-hover:border-[#8b4dff] group-hover:text-white transition-all">
+                  <div className="shrink-0 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-[#ffc83d] group-hover:border-[#ffc83d] group-hover:text-white transition-all">
                     <ArrowUpRight size={18} />
                   </div>
                 </div>

@@ -26,7 +26,7 @@ export default function SketchfabGlobe({ className = "" }) {
               className="absolute inset-0 animate-pulse"
               style={{
                 background:
-                  "radial-gradient(circle at 30% 30%, rgba(139,77,255,0.25), transparent 60%)",
+                  "radial-gradient(circle at 30% 30%, rgba(255,200,61,0.25), transparent 60%)",
               }}
             />
           </div>
@@ -71,7 +71,7 @@ export default function SketchfabGlobe({ className = "" }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(139,77,255,0.10), transparent 60%)",
+            "radial-gradient(circle at 50% 50%, rgba(255,200,61,0.10), transparent 60%)",
           mixBlendMode: "screen",
         }}
       />

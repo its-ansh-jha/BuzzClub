@@ -30,7 +30,7 @@
 .hero-globe-video__tint {
   position: absolute;
   inset: 0;
-  background: #8b4dff;
+  background: #ffc83d;
   mix-blend-mode: color;
   opacity: 0.34;
 }
@@ -76,27 +76,27 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #8b4dff;
-  box-shadow: 0 0 12px #8b4dff;
+  background: #ffc83d;
+  box-shadow: 0 0 12px #ffc83d;
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #8b4dff;
+  background: #ffc83d;
   color: #ffffff;
   padding: 14px 22px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 15px;
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-  border: 1px solid #8b4dff;
+  border: 1px solid #ffc83d;
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: #9d6bff;
-  box-shadow: 0 12px 40px -10px rgba(139,77,255,0.6);
+  background: #ffd86a;
+  box-shadow: 0 12px 40px -10px rgba(255,200,61,0.6);
 }
 
 .btn-ghost {
@@ -113,8 +113,8 @@
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 .btn-ghost:hover {
-  border-color: #8b4dff;
-  background: rgba(139,77,255,0.08);
+  border-color: #ffc83d;
+  background: rgba(255,200,61,0.08);
 }
 
 .section {
@@ -134,7 +134,7 @@
   font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #8b4dff;
+  color: #ffc83d;
   font-weight: 500;
 }
 
@@ -170,7 +170,7 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(139,77,255,0.5), rgba(255,255,255,0.05));
+  background: linear-gradient(135deg, rgba(255,200,61,0.5), rgba(255,255,255,0.05));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -201,7 +201,7 @@
   font-size: clamp(56px, 8vw, 112px);
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #8b4dff;
+  color: #ffc83d;
 }
 
 /* Cursor styles */
@@ -218,17 +218,17 @@
 .cursor-dot {
   width: 6px;
   height: 6px;
-  background: #8b4dff;
+  background: #ffc83d;
 }
 .cursor-ring {
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(139,77,255,0.7);
+  border: 1px solid rgba(255,200,61,0.7);
 }
 .cursor-hover .cursor-ring {
   width: 60px;
   height: 60px;
-  background: rgba(139,77,255,0.12);
+  background: rgba(255,200,61,0.12);
 }
 @media (max-width: 900px) {
   .cursor-dot, .cursor-ring { display: none; }

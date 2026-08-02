@@ -36,7 +36,7 @@ export default function Footer() {
           </p>
           <div className="mt-5 flex gap-4 text-[#a8abc0]">
             {CONTACT.socials.map((s) => (
-              <a key={s.label} href={s.url} className="hover:text-[#8b4dff] transition-colors">
+              <a key={s.label} href={s.url} className="hover:text-[#ffc83d] transition-colors">
                 {s.label}
               </a>
             ))}
@@ -47,7 +47,7 @@ export default function Footer() {
           <b className="text-[#f8f7ff] uppercase tracking-wider text-[10px]">Pages</b>
           <div className="mt-4 flex flex-col gap-2 text-[#a8abc0]">
             {PAGES.map((l) => (
-              <Link key={l.path} to={l.path} className="hover:text-[#8b4dff] transition-colors">
+              <Link key={l.path} to={l.path} className="hover:text-[#ffc83d] transition-colors">
                 {l.label}
               </Link>
             ))}
@@ -57,10 +57,10 @@ export default function Footer() {
         <div>
           <b className="text-[#f8f7ff] uppercase tracking-wider text-[10px]">Get in touch</b>
           <div className="mt-4 flex flex-col gap-2 text-[#a8abc0]">
-            <a href={`mailto:${CONTACT.emailGeneral}`} className="hover:text-[#8b4dff] transition-colors">
+            <a href={`mailto:${CONTACT.emailGeneral}`} className="hover:text-[#ffc83d] transition-colors">
               {CONTACT.emailGeneral}
             </a>
-            <a href={`mailto:${CONTACT.emailNew}`} className="hover:text-[#8b4dff] transition-colors">
+            <a href={`mailto:${CONTACT.emailNew}`} className="hover:text-[#ffc83d] transition-colors">
               {CONTACT.emailNew}
             </a>
             <span>{CONTACT.phone}</span>
@@ -81,12 +81,12 @@ export default function Footer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={busy}
-              className="min-h-11 w-full bg-[#05070f] border border-[#242842] rounded-l-lg px-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#8b4dff] focus:border-[#8b4dff] disabled:opacity-60 text-[#f8f7ff]"
+              className="min-h-11 w-full bg-[#05070f] border border-[#242842] rounded-l-lg px-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#ffc83d] focus:border-[#ffc83d] disabled:opacity-60 text-[#f8f7ff]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="min-h-11 px-4 bg-[#8b4dff] text-white rounded-r-lg hover:bg-[#8b4dff]/90 transition-colors flex items-center justify-center disabled:opacity-80"
+              className="min-h-11 px-4 bg-[#ffc83d] text-white rounded-r-lg hover:bg-[#ffc83d]/90 transition-colors flex items-center justify-center disabled:opacity-80"
             >
               {status === "loading" ? (
                 <Icon icon="lucide:loader-2" className="w-4 h-4 animate-spin" />
@@ -98,7 +98,7 @@ export default function Footer() {
             </button>
           </form>
           {status === "success" && (
-            <p className="text-[#8b4dff] text-[10px] mt-2 animate-bcfade">Successfully subscribed!</p>
+            <p className="text-[#ffc83d] text-[10px] mt-2 animate-bcfade">Successfully subscribed!</p>
           )}
         </div>
       </div>

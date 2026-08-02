@@ -47,7 +47,7 @@ export default function Preloader({ onDone }) {
 
       <div className="mt-10 w-64 h-[2px] bg-white/10 overflow-hidden rounded-full">
         <motion.div
-          className="h-full bg-[#8b4dff]"
+          className="h-full bg-[#ffc83d]"
           initial={{ width: "0%" }}
           animate={{ width: "100%" }}
           transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}

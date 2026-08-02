@@ -22,7 +22,7 @@ body {
 }
 
 ::selection {
-  background: #8b4dff;
+  background: #ffc83d;
   color: #ffffff;
 }
 
@@ -39,7 +39,7 @@ body {
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8b4dff;
+  background: #ffc83d;
 }
 
 .font-display,
@@ -141,7 +141,7 @@ body {
   color: transparent;
 }
 .text-outline-yellow {
-  -webkit-text-stroke: 1px #8b4dff;
+  -webkit-text-stroke: 1px #ffc83d;
   color: transparent;
 }
 

@@ -11,7 +11,7 @@ function Hero({ service, detail }) {
       <Reveal>
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#8b4dff] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#ffc83d] transition-colors"
         >
           <ArrowLeft size={14} /> All services
         </Link>
@@ -72,8 +72,8 @@ function Deliverables({ detail }) {
         {detail.deliverables.map((d, i) => (
           <Reveal key={d.title} delay={(i % 2) * 0.06}>
             <div className="rounded-3xl border border-[#242842] bg-[#0b0e19] p-8 h-full card-glow">
-              <div className="w-10 h-10 rounded-full bg-[#8b4dff]/15 flex items-center justify-center">
-                <Check size={16} className="text-[#8b4dff]" />
+              <div className="w-10 h-10 rounded-full bg-[#ffc83d]/15 flex items-center justify-center">
+                <Check size={16} className="text-[#ffc83d]" />
               </div>
               <div className="heading-md mt-6">{d.title}</div>
               <p className="text-white/70 mt-4 leading-relaxed">{d.text}</p>
@@ -96,7 +96,7 @@ function Process({ detail }) {
         {detail.process.map((p, i) => (
           <Reveal key={p.step} delay={i * 0.05}>
             <div className="grid md:grid-cols-12 gap-6 py-8 border-b border-[#242842] group">
-              <div className="md:col-span-2 font-display text-3xl text-white/30 group-hover:text-[#8b4dff] transition-colors">
+              <div className="md:col-span-2 font-display text-3xl text-white/30 group-hover:text-[#ffc83d] transition-colors">
                 {p.step}
               </div>
               <div className="md:col-span-4 heading-md">{p.title}</div>
@@ -128,7 +128,7 @@ function ServiceFaq({ detail }) {
                   className="w-full text-left border-b border-[#242842] py-6 group"
                 >
                   <div className="flex items-center justify-between gap-6">
-                    <div className="heading-md group-hover:text-[#8b4dff] transition-colors">{f.q}</div>
+                    <div className="heading-md group-hover:text-[#ffc83d] transition-colors">{f.q}</div>
                     <div className="shrink-0 w-10 h-10 rounded-full border border-[#242842] flex items-center justify-center">
                       {active ? <Minus size={16} /> : <Plus size={16} />}
                     </div>
@@ -168,7 +168,7 @@ function OtherServices({ current }) {
               </div>
               <div className="p-6">
                 <div className="text-white/40 font-display">{s.id}</div>
-                <div className="heading-md mt-2 group-hover:text-[#8b4dff] transition-colors">{s.title}</div>
+                <div className="heading-md mt-2 group-hover:text-[#ffc83d] transition-colors">{s.title}</div>
                 <div className="text-white/60 mt-3 text-sm">{s.tagline}</div>
               </div>
             </Link>

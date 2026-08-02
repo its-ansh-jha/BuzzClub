@@ -12,7 +12,7 @@ export default function NotFound() {
         <Reveal>
           <div className="eyebrow">Error 404</div>
           <h1 className="heading-xl mt-6">
-            This page went <span className="text-[#8b4dff]">quiet.</span>
+            This page went <span className="text-[#ffc83d]">quiet.</span>
           </h1>
           <p className="mt-8 max-w-xl text-white/70 text-lg leading-relaxed">
             The link you followed doesn't exist — or it moved somewhere better. Here's where everything
@@ -24,7 +24,7 @@ export default function NotFound() {
               <Link
                 key={l.path}
                 to={l.path}
-                className="px-4 py-2 rounded-full text-sm border border-[#242842] text-white/70 hover:border-[#8b4dff] hover:text-[#8b4dff] transition-colors"
+                className="px-4 py-2 rounded-full text-sm border border-[#242842] text-white/70 hover:border-[#ffc83d] hover:text-[#ffc83d] transition-colors"
               >
                 {l.label}
               </Link>

@@ -11,12 +11,12 @@ function Hero({ post }) {
       <Reveal>
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#8b4dff] transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#ffc83d] transition-colors"
         >
           <ArrowLeft size={14} /> All articles
         </Link>
         <div className="flex flex-wrap items-center gap-3 mt-8 text-sm text-white/50">
-          <span className="text-[#8b4dff]">{post.tag}</span>
+          <span className="text-[#ffc83d]">{post.tag}</span>
           <span>·</span>
           <span>{post.date}</span>
           <span>·</span>
@@ -43,7 +43,7 @@ function Block({ block }) {
   }
   if (block.type === "quote") {
     return (
-      <blockquote className="my-12 border-l-2 border-[#8b4dff] pl-6 md:pl-8">
+      <blockquote className="my-12 border-l-2 border-[#ffc83d] pl-6 md:pl-8">
         <p className="font-display text-xl md:text-3xl leading-snug">{block.text}</p>
       </blockquote>
     );
@@ -53,8 +53,8 @@ function Block({ block }) {
       <ul className="my-8 flex flex-col gap-3">
         {block.items.map((item) => (
           <li key={item} className="flex items-start gap-3 text-white/75 text-lg leading-relaxed">
-            <span className="mt-1.5 w-5 h-5 rounded-full bg-[#8b4dff]/15 flex items-center justify-center shrink-0">
-              <Check size={12} className="text-[#8b4dff]" />
+            <span className="mt-1.5 w-5 h-5 rounded-full bg-[#ffc83d]/15 flex items-center justify-center shrink-0">
+              <Check size={12} className="text-[#ffc83d]" />
             </span>
             {item}
           </li>
@@ -111,7 +111,7 @@ function Related({ current }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute top-4 left-4 chip bg-black/40">{p.tag}</div>
               </div>
-              <div className="heading-md mt-4 group-hover:text-[#8b4dff] transition-colors">{p.title}</div>
+              <div className="heading-md mt-4 group-hover:text-[#ffc83d] transition-colors">{p.title}</div>
               <div className="text-white/50 text-sm mt-3">{p.date} · {p.read}</div>
             </Link>
           </Reveal>

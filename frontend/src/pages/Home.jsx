@@ -6,7 +6,7 @@ import { LOGO_URL, TESTIMONIALS } from "../mock/mock";
 // --- Sub-components ---
 
 const ServiceCard = ({ image, title, description }) => (
-  <article className="bg-[#0b0e19] border border-[#242842] rounded-xl overflow-hidden transition-all duration-300 hover:border-[#8b4dff]/50 hover:shadow-lg hover:shadow-[#8b4dff]/5 group">
+  <article className="bg-[#0b0e19] border border-[#242842] rounded-xl overflow-hidden transition-all duration-300 hover:border-[#ffc83d]/50 hover:shadow-lg hover:shadow-[#ffc83d]/5 group">
     <div className="overflow-hidden h-44 bg-[#05070f]">
       <img
         src={image}
@@ -15,7 +15,7 @@ const ServiceCard = ({ image, title, description }) => (
       />
     </div>
     <div className="p-5 sm:p-6">
-      <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#f8f7ff] group-hover:text-[#8b4dff] transition-colors duration-300">
+      <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#f8f7ff] group-hover:text-[#ffc83d] transition-colors duration-300">
         {title}
       </h3>
       <p className="mt-2 text-sm text-[#a8abc0] leading-6">{description}</p>
@@ -63,7 +63,7 @@ const ContactModal = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#05070f]/85 backdrop-blur-sm animate-bcfade">
-      <div className="relative w-full max-w-lg bg-[#0b0e19] border border-[#242842] rounded-2xl p-6 md:p-8 shadow-2xl shadow-[#8b4dff]/10 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#0b0e19] border border-[#242842] rounded-2xl p-6 md:p-8 shadow-2xl shadow-[#ffc83d]/10 max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-[#a8abc0] hover:text-[#f8f7ff] p-1 rounded-lg hover:bg-[#121526] transition-colors"
@@ -74,7 +74,7 @@ const ContactModal = ({ isOpen, onClose }) => {
 
         {isSuccess ? (
           <div className="text-center py-8">
-            <div className="w-16 h-16 bg-[#8b4dff]/10 text-[#8b4dff] rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-[#ffc83d]/10 text-[#ffc83d] rounded-full flex items-center justify-center mx-auto mb-4">
               <Icon icon="lucide:check" className="w-8 h-8" />
             </div>
             <h3 className="text-2xl font-heading font-bold mb-2 text-[#f8f7ff]">
@@ -103,7 +103,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ada Lovelace"
-                  className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8b4dff]/50 focus:border-[#8b4dff] text-[#f8f7ff]"
+                  className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ffc83d]/50 focus:border-[#ffc83d] text-[#f8f7ff]"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -117,7 +117,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8b4dff]/50 focus:border-[#8b4dff] text-[#f8f7ff]"
+                    className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ffc83d]/50 focus:border-[#ffc83d] text-[#f8f7ff]"
                   />
                 </div>
                 <div>
@@ -129,7 +129,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Buzz-worthy Co."
-                    className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8b4dff]/50 focus:border-[#8b4dff] text-[#f8f7ff]"
+                    className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ffc83d]/50 focus:border-[#ffc83d] text-[#f8f7ff]"
                   />
                 </div>
               </div>
@@ -143,13 +143,13 @@ const ContactModal = ({ isOpen, onClose }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="We're launching a new…"
-                  className="w-full bg-[#05070f] border border-[#242842] rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8b4dff]/50 focus:border-[#8b4dff] resize-none text-[#f8f7ff]"
+                  className="w-full bg-[#05070f] border border-[#242842] rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ffc83d]/50 focus:border-[#ffc83d] resize-none text-[#f8f7ff]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full min-h-11 rounded-lg bg-[#8b4dff] text-white text-sm font-semibold hover:bg-[#8b4dff]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#8b4dff]/20 disabled:opacity-70 flex items-center justify-center gap-2"
+                className="w-full min-h-11 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20 disabled:opacity-70 flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <Icon icon="lucide:loader-2" className="w-4 h-4 animate-spin" />
@@ -244,19 +244,19 @@ export default function Home() {
         {/* Hero */}
         <section className="relative pt-12 sm:pt-16 md:pt-24 overflow-hidden">
           <div className="relative px-5 max-w-4xl mx-auto text-center z-10">
-            <p className="text-[#8b4dff] text-[10px] sm:text-xs tracking-[0.24em] uppercase font-bold">
+            <p className="text-[#ffc83d] text-[10px] sm:text-xs tracking-[0.24em] uppercase font-bold">
               Full-funnel marketing for ambitious brands
             </p>
             <h1 className="mt-5 text-[36px] sm:text-5xl md:text-6xl font-heading font-bold leading-[1.05] tracking-tight">
               Growth Digital<br />
-              <span className="text-[#8b4dff]">Marketing Agency</span>
+              <span className="text-[#ffc83d]">Marketing Agency</span>
             </h1>
             <p className="max-w-xl mx-auto mt-5 text-[#a8abc0] text-sm md:text-base leading-6 px-2">
               We build the systems, stories and campaigns that turn attention into measurable growth.
             </p>
             <button
               onClick={handleContactClick}
-              className="mt-8 min-h-11 px-6 rounded-lg bg-[#8b4dff] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#8b4dff]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#8b4dff]/20"
+              className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
             >
               Get in touch
               <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
@@ -287,7 +287,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div>
-                <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+                <p className="text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
                   What we do
                 </p>
                 <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight leading-tight">
@@ -313,7 +313,7 @@ export default function Home() {
         >
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
             <div>
-              <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+              <p className="text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
                 Your growth engine
               </p>
               <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight text-[#f8f7ff] leading-tight">
@@ -329,7 +329,7 @@ export default function Home() {
                   "Transparent reporting, always",
                 ].map((line) => (
                   <div key={line} className="flex items-center text-[#f8f7ff]">
-                    <span className="w-5 h-5 rounded-full bg-[#8b4dff]/10 text-[#8b4dff] flex items-center justify-center mr-3 shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#ffc83d]/10 text-[#ffc83d] flex items-center justify-center mr-3 shrink-0">
                       <Icon icon="lucide:check" className="w-3.5 h-3.5" />
                     </span>
                     {line}
@@ -338,13 +338,13 @@ export default function Home() {
               </div>
               <button
                 onClick={handleContactClick}
-                className="mt-8 min-h-11 px-6 rounded-lg bg-[#8b4dff] text-white font-semibold text-sm hover:bg-[#8b4dff]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#8b4dff]/20"
+                className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white font-semibold text-sm hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
               >
                 Explore our approach
               </button>
             </div>
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#8b4dff] to-[#e9e1ff] rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000" />
+              <div className="absolute -inset-1 bg-gradient-to-r from-[#ffc83d] to-[#fff7e0] rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000" />
               <img
                 src={IMG.approach}
                 alt="Performance reporting overview"
@@ -355,10 +355,10 @@ export default function Home() {
         </section>
 
         {/* How we work */}
-        <section className="px-5 py-16 sm:py-20 md:py-28 bg-[#e9e1ff] text-[#24104d]">
+        <section className="px-5 py-16 sm:py-20 md:py-28 bg-[#fff7e0] text-[#2b1b05]">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
             <div>
-              <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+              <p className="text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
                 How we work
               </p>
               <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight leading-tight">
@@ -378,7 +378,7 @@ export default function Home() {
                     key={step.n}
                     className="bg-[#05070f] text-[#f8f7ff] rounded-xl p-4 sm:p-5 border border-black/10 shadow-sm"
                   >
-                    <b className="text-[#8b4dff] text-lg">{step.n}</b>
+                    <b className="text-[#ffc83d] text-lg">{step.n}</b>
                     <p className="mt-2 text-sm font-semibold">{step.t}</p>
                     <p className="text-xs text-[#a8abc0] mt-1">{step.d}</p>
                   </div>
@@ -400,7 +400,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
               <div>
-                <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+                <p className="text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
                   Teams we have supported
                 </p>
                 <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight leading-tight">
@@ -416,9 +416,9 @@ export default function Home() {
                     <Link
                       key={ind.label}
                       to={`/work/${ind.slug}`}
-                      className="p-3 rounded-lg bg-[#121526] border border-[#242842]/70 flex items-center gap-2 text-[#f8f7ff] transition-colors duration-300 hover:border-[#8b4dff] hover:bg-[#8b4dff]/10 group"
+                      className="p-3 rounded-lg bg-[#121526] border border-[#242842]/70 flex items-center gap-2 text-[#f8f7ff] transition-colors duration-300 hover:border-[#ffc83d] hover:bg-[#ffc83d]/10 group"
                     >
-                      <Icon icon={ind.icon} className="text-[#8b4dff] w-4 h-4 shrink-0" />
+                      <Icon icon={ind.icon} className="text-[#ffc83d] w-4 h-4 shrink-0" />
                       {ind.label}
                       <Icon
                         icon="lucide:arrow-up-right"
@@ -429,13 +429,13 @@ export default function Home() {
                 </div>
                 <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="p-5 bg-[#0b0e19] border border-[#242842] rounded-xl">
-                    <p className="text-2xl sm:text-3xl font-heading font-bold text-[#8b4dff]">
+                    <p className="text-2xl sm:text-3xl font-heading font-bold text-[#ffc83d]">
                       ₹15Cr+
                     </p>
                     <p className="mt-2 text-xs text-[#a8abc0]">Revenue tracked</p>
                   </div>
                   <div className="p-5 bg-[#0b0e19] border border-[#242842] rounded-xl">
-                    <p className="text-2xl sm:text-3xl font-heading font-bold text-[#8b4dff]">
+                    <p className="text-2xl sm:text-3xl font-heading font-bold text-[#ffc83d]">
                       4.8x
                     </p>
                     <p className="mt-2 text-xs text-[#a8abc0]">Average paid return</p>
@@ -443,7 +443,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-[#8b4dff] to-[#e9e1ff] rounded-2xl blur opacity-10 group-hover:opacity-20 transition duration-1000" />
+                <div className="absolute -inset-1 bg-gradient-to-r from-[#ffc83d] to-[#fff7e0] rounded-2xl blur opacity-10 group-hover:opacity-20 transition duration-1000" />
                 <img
                   src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1400&q=80"
                   alt="Connected industry growth"
@@ -475,7 +475,7 @@ export default function Home() {
         <section id="testimonials" className="px-5 py-16 sm:py-20 md:py-28 bg-[#121526] border-y border-[#242842]">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-2xl">
-              <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+              <p className="text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
                 Client feedback
               </p>
               <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight leading-tight">
@@ -496,8 +496,8 @@ export default function Home() {
                   </div>
                   <div className="mt-6 space-y-5">
                     {testimonial.reviews.map((review) => (
-                      <blockquote key={review} className="border-l-2 border-[#8b4dff] pl-4">
-                        <Icon icon="lucide:quote" className="w-4 h-4 text-[#8b4dff] mb-2" aria-hidden="true" />
+                      <blockquote key={review} className="border-l-2 border-[#ffc83d] pl-4">
+                        <Icon icon="lucide:quote" className="w-4 h-4 text-[#ffc83d] mb-2" aria-hidden="true" />
                         <p className="text-sm leading-6 text-[#d7d8e5]">“{review}”</p>
                       </blockquote>
                     ))}
@@ -511,7 +511,7 @@ export default function Home() {
         {/* FAQ */}
         <section id="faq" className="px-5 py-16 sm:py-20 md:py-28 bg-[#121526]">
           <div className="max-w-3xl mx-auto">
-            <p className="text-center text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+            <p className="text-center text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
               Good to know
             </p>
             <h2 className="mt-3 text-center text-2xl sm:text-3xl font-heading font-bold tracking-tight">
@@ -527,13 +527,13 @@ export default function Home() {
                   >
                     <button
                       onClick={() => handleFaqToggle(i)}
-                      className="w-full p-4 sm:p-5 text-left font-semibold text-sm flex items-center justify-between hover:text-[#8b4dff] transition-colors focus:outline-none gap-4"
+                      className="w-full p-4 sm:p-5 text-left font-semibold text-sm flex items-center justify-between hover:text-[#ffc83d] transition-colors focus:outline-none gap-4"
                     >
                       <span>{f.question}</span>
                       <Icon
                         icon="lucide:chevron-down"
                         className={`w-4 h-4 text-[#a8abc0] transition-transform duration-300 shrink-0 ${
-                          isOpen ? "rotate-180 text-[#8b4dff]" : ""
+                          isOpen ? "rotate-180 text-[#ffc83d]" : ""
                         }`}
                       />
                     </button>
@@ -555,12 +555,12 @@ export default function Home() {
 
         {/* CTA */}
         <section className="px-5 py-20 sm:py-24 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#8b4dff]/5 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ffc83d]/5 to-transparent pointer-events-none" />
           <div className="relative z-10 max-w-2xl mx-auto">
             <div className="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 rounded-2xl bg-black flex items-center justify-center overflow-hidden">
               <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
             </div>
-            <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+            <p className="text-[#ffc83d] text-[10px] tracking-[0.2em] uppercase font-bold">
               Let's make it happen
             </p>
             <h2 className="mt-4 text-3xl sm:text-4xl font-heading font-bold tracking-tight leading-tight">
@@ -572,7 +572,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
               <button
                 onClick={handleContactClick}
-                className="min-h-11 px-6 bg-[#8b4dff] text-white rounded-lg font-semibold text-sm hover:bg-[#8b4dff]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#8b4dff]/20"
+                className="min-h-11 px-6 bg-[#ffc83d] text-white rounded-lg font-semibold text-sm hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
               >
                 Start a conversation
               </button>

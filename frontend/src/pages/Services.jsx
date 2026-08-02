@@ -13,7 +13,7 @@ function Header() {
         <div className="eyebrow">What we do</div>
         <h1 className="heading-xl mt-6">
           Six disciplines. <br />
-          <span className="text-[#8b4dff]">One relentless</span> team.
+          <span className="text-[#ffc83d]">One relentless</span> team.
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           We're a full-service creative studio — which is a fancy way of saying we can
@@ -54,7 +54,7 @@ function ServiceList() {
                   <div className="text-white/40 font-display text-2xl">{s.id}</div>
                   <Link
                     to={`/services/${s.slug}`}
-                    className="block heading-lg mt-4 group-hover:text-[#8b4dff] transition-colors"
+                    className="block heading-lg mt-4 group-hover:text-[#ffc83d] transition-colors"
                   >
                     {s.title}
                   </Link>
@@ -63,8 +63,8 @@ function ServiceList() {
                   <div className="grid sm:grid-cols-2 gap-2 mt-8 max-w-xl">
                     {s.bullets.map((b) => (
                       <div key={b} className="flex items-center gap-2 text-sm text-white/80">
-                        <div className="w-5 h-5 rounded-full bg-[#8b4dff]/15 flex items-center justify-center shrink-0">
-                          <Check size={12} className="text-[#8b4dff]" />
+                        <div className="w-5 h-5 rounded-full bg-[#ffc83d]/15 flex items-center justify-center shrink-0">
+                          <Check size={12} className="text-[#ffc83d]" />
                         </div>
                         {b}
                       </div>
@@ -74,7 +74,7 @@ function ServiceList() {
                     <Link to={`/services/${s.slug}`} className="btn-ghost">
                       Explore {s.title.split(" ")[0]} <ArrowUpRight size={14} />
                     </Link>
-                    <Link to="/contact" className="text-sm text-[#8b4dff] hover-underline">
+                    <Link to="/contact" className="text-sm text-[#ffc83d] hover-underline">
                       Enquire about this
                     </Link>
                   </div>
@@ -131,12 +131,12 @@ function Engagements() {
             <div
               className={`rounded-3xl border p-8 h-full relative overflow-hidden ${
                 m.recommended
-                  ? "border-[#8b4dff]/60 bg-[#8b4dff]/[0.04]"
+                  ? "border-[#ffc83d]/60 bg-[#ffc83d]/[0.04]"
                   : "border-[#242842] bg-[#0b0e19]"
               }`}
             >
               {m.recommended && (
-                <div className="absolute top-4 right-4 chip bg-[#8b4dff] text-white border-transparent">
+                <div className="absolute top-4 right-4 chip bg-[#ffc83d] text-white border-transparent">
                   Most partners choose this
                 </div>
               )}
@@ -180,7 +180,7 @@ function FAQ() {
                   className="w-full text-left border-b border-[#242842] py-6 group"
                 >
                   <div className="flex items-center justify-between gap-6">
-                    <div className="heading-md group-hover:text-[#8b4dff] transition-colors">{f.q}</div>
+                    <div className="heading-md group-hover:text-[#ffc83d] transition-colors">{f.q}</div>
                     <div className="shrink-0 w-10 h-10 rounded-full border border-[#242842] flex items-center justify-center">
                       {active ? <Minus size={16} /> : <Plus size={16} />}
                     </div>

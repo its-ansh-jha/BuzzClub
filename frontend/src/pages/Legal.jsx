@@ -39,7 +39,7 @@ export default function Legal({ doc }) {
               </div>
               <a
                 href={`mailto:${CONTACT.emailGeneral}`}
-                className="inline-flex items-center gap-2 mt-3 text-[#8b4dff] hover-underline text-sm"
+                className="inline-flex items-center gap-2 mt-3 text-[#ffc83d] hover-underline text-sm"
               >
                 {CONTACT.emailGeneral} <ArrowUpRight size={14} />
               </a>
@@ -61,15 +61,15 @@ export default function Legal({ doc }) {
 
             <Reveal>
               <div className="flex flex-wrap gap-4 text-sm">
-                <Link to="/privacy-policy" className="text-white/60 hover:text-[#8b4dff] transition-colors">
+                <Link to="/privacy-policy" className="text-white/60 hover:text-[#ffc83d] transition-colors">
                   Privacy Policy
                 </Link>
                 <span className="text-white/20">·</span>
-                <Link to="/terms" className="text-white/60 hover:text-[#8b4dff] transition-colors">
+                <Link to="/terms" className="text-white/60 hover:text-[#ffc83d] transition-colors">
                   Terms & Conditions
                 </Link>
                 <span className="text-white/20">·</span>
-                <Link to="/contact" className="text-white/60 hover:text-[#8b4dff] transition-colors">
+                <Link to="/contact" className="text-white/60 hover:text-[#ffc83d] transition-colors">
                   Contact us
                 </Link>
               </div>
