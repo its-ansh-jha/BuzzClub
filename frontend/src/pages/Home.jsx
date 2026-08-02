@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
-import { LOGO_URL } from "../mock/mock";
+import { LOGO_URL, TESTIMONIALS } from "../mock/mock";
 
 // --- Sub-components ---
 
@@ -277,6 +277,7 @@ export default function Home() {
             >
               <source src="/videos/globe.mp4" type="video/mp4" />
             </video>
+            <div className="hero-globe-video__tint" />
             <div className="hero-globe-video__fade" />
           </div>
         </section>
@@ -400,21 +401,21 @@ export default function Home() {
             <div className="grid lg:grid-cols-2 gap-10 md:gap-12 items-center">
               <div>
                 <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
-                  Industries we work with
+                  Teams we have supported
                 </p>
                 <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight leading-tight">
-                  Built for brands that won't stand still.
+                  Work grounded in real partnerships.
                 </h2>
                 <div className="mt-7 grid grid-cols-2 gap-3 text-sm">
                   {[
-                    { icon: "lucide:shopping-bag", label: "E-commerce", slug: "lumen-relaunch" },
-                    { icon: "lucide:cpu", label: "Technology", slug: "noma-app" },
-                    { icon: "lucide:car-front", label: "Mobility & EV", slug: "volt-ev" },
-                    { icon: "lucide:utensils", label: "Hospitality", slug: "orbit-launch" },
+                    { icon: "lucide:graduation-cap", label: "Chartered Commerce", slug: "chartered-commerce" },
+                    { icon: "lucide:school", label: "Photon Classes", slug: "photon-classes" },
+                    { icon: "lucide:utensils", label: "Swadhh Restaurant", slug: "swadhh-restaurant" },
+                    { icon: "lucide:landmark", label: "Mithila Heritage", slug: "mithila-heritage" },
                   ].map((ind) => (
                     <Link
                       key={ind.label}
-                      to={`/work/${ind.slug}#testimonial`}
+                      to={`/work/${ind.slug}`}
                       className="p-3 rounded-lg bg-[#121526] border border-[#242842]/70 flex items-center gap-2 text-[#f8f7ff] transition-colors duration-300 hover:border-[#8b4dff] hover:bg-[#8b4dff]/10 group"
                     >
                       <Icon icon={ind.icon} className="text-[#8b4dff] w-4 h-4 shrink-0" />
@@ -466,6 +467,43 @@ export default function Home() {
                   className="w-full rounded-xl object-cover h-64 transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Client testimonials */}
+        <section id="testimonials" className="px-5 py-16 sm:py-20 md:py-28 bg-[#121526] border-y border-[#242842]">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-2xl">
+              <p className="text-[#8b4dff] text-[10px] tracking-[0.2em] uppercase font-bold">
+                Client feedback
+              </p>
+              <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight leading-tight">
+                Trusted by teams that care about growth.
+              </h2>
+            </div>
+            <div className="mt-10 sm:mt-12 grid lg:grid-cols-2 gap-5 sm:gap-6">
+              {TESTIMONIALS.map((testimonial) => (
+                <article key={testimonial.id} className="rounded-2xl border border-[#242842] bg-[#0b0e19] p-5 sm:p-7">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-xl bg-white overflow-hidden shrink-0 p-1.5">
+                      <img src={testimonial.logo} alt={`${testimonial.company} logo`} className="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading font-semibold text-lg text-[#f8f7ff]">{testimonial.company}</h3>
+                      <p className="mt-0.5 text-xs text-[#a8abc0]">{testimonial.detail}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 space-y-5">
+                    {testimonial.reviews.map((review) => (
+                      <blockquote key={review} className="border-l-2 border-[#8b4dff] pl-4">
+                        <Icon icon="lucide:quote" className="w-4 h-4 text-[#8b4dff] mb-2" aria-hidden="true" />
+                        <p className="text-sm leading-6 text-[#d7d8e5]">“{review}”</p>
+                      </blockquote>
+                    ))}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

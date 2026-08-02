@@ -27,6 +27,14 @@
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 26%, #000 62%);
 }
 
+.hero-globe-video__tint {
+  position: absolute;
+  inset: 0;
+  background: #8b4dff;
+  mix-blend-mode: color;
+  opacity: 0.34;
+}
+
 .hero-globe-video__fade {
   position: absolute;
   inset: 0;

@@ -13,10 +13,10 @@ function Header() {
       <Reveal>
         <div className="eyebrow">Selected work</div>
         <h1 className="heading-xl mt-6">
-          A decade of <span className="text-[#8b4dff]">buzz.</span>
+          Real work. <span className="text-[#8b4dff]">Real partners.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
-          Selected projects across brand, product, campaign and content. Pick one to see what happened when we hit “go”.
+          A selection of the education, hospitality and heritage brands we have supported through content, campaigns and digital growth.
         </p>
       </Reveal>
     </section>
@@ -60,7 +60,7 @@ function Grid() {
                 <img
                   src={w.image}
                   alt={w.client}
-                  className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform [transition-duration:800ms] ease-out"
+                  className="absolute inset-0 w-full h-full object-contain bg-white p-10 transition-transform [transition-duration:800ms] ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 

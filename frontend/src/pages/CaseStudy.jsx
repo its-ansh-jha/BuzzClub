@@ -106,42 +106,6 @@ function Results({ detail }) {
   );
 }
 
-function Gallery({ detail }) {
-  return (
-    <section className="section pt-0">
-      <div className="grid md:grid-cols-12 gap-5">
-        {detail.gallery.map((src, i) => (
-          <Reveal key={src + i} delay={i * 0.06} className={i === 0 ? "md:col-span-12" : "md:col-span-6"}>
-            <div className={`relative overflow-hidden rounded-3xl ${i === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`}>
-              <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover" />
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Quote({ detail }) {
-  return (
-    <section id="testimonial" className="section pt-0 scroll-mt-28">
-      <Reveal>
-        <div className="rounded-[32px] border border-[#242842] bg-[#0b0e19] p-10 md:p-16">
-          <div className="eyebrow mb-6">What the client said</div>
-          <div className="font-display text-2xl md:text-4xl leading-tight max-w-4xl">
-            “{detail.quote.text}”
-          </div>
-          <div className="mt-8 flex items-center gap-3 text-sm">
-            <span className="text-white">{detail.quote.name}</span>
-            <span className="text-white/30">·</span>
-            <span className="text-white/50">{detail.quote.role}</span>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
 function NextProject({ current }) {
   const index = WORK.findIndex((w) => w.slug === current.slug);
   const next = WORK[(index + 1) % WORK.length];
@@ -193,8 +157,6 @@ export default function CaseStudy() {
       <Meta detail={detail} />
       <Narrative detail={detail} />
       <Results detail={detail} />
-      <Gallery detail={detail} />
-      <Quote detail={detail} />
       <NextProject current={project} />
     </PageShell>
   );
