@@ -78,7 +78,7 @@ function Form() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
-                  placeholder="ada@company.com"
+                  placeholder="Your email address"
                 />
               </div>
             </div>

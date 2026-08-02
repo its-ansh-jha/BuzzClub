@@ -116,7 +116,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
+                    placeholder="Your email address"
                     className="w-full min-h-11 bg-[#05070f] border border-[#242842] rounded-lg px-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ffc83d]/50 focus:border-[#ffc83d] text-[#f8f7ff]"
                   />
                 </div>

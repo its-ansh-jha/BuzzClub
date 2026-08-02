@@ -59,7 +59,7 @@ function Roles() {
           <div className="eyebrow">Open roles</div>
           <h2 className="heading-lg mt-4">{JOBS.length} openings, right now.</h2>
         </div>
-        <a href="mailto:careers@buzzclub.studio" className="btn-ghost">
+        <a href="mailto:contact@buzzclub.in" className="btn-ghost">
           Don't see your role? Say hello <ArrowUpRight size={14} />
         </a>
       </Reveal>
@@ -108,8 +108,8 @@ function CTA() {
               We keep an open door for people we might want to work with someday. Send us a note and a link to your best work.
             </p>
           </div>
-          <a href="mailto:careers@buzzclub.studio" className="btn-primary">
-            careers@buzzclub.studio <ArrowUpRight size={16} />
+          <a href="mailto:contact@buzzclub.in" className="btn-primary">
+            contact@buzzclub.in <ArrowUpRight size={16} />
           </a>
         </div>
       </Reveal>

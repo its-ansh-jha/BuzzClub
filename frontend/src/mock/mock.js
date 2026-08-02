@@ -840,7 +840,7 @@ export const LEGAL = {
       },
       {
         heading: "Your rights",
-        body: "You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Write to hello@buzzclub.studio and we will respond within thirty days.",
+        body: "You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Write to support@buzzclub.in and we will respond within thirty days.",
       },
       {
         heading: "Third-party services",
@@ -891,9 +891,9 @@ export const LEGAL = {
 };
 
 export const CONTACT = {
-  emailGeneral: "hello@buzzclub.studio",
-  emailNew: "new@buzzclub.studio",
-  emailPress: "press@buzzclub.studio",
+  emailGeneral: "contact@buzzclub.in",
+  emailNew: "support@buzzclub.in",
+  emailPress: "support@buzzclub.in",
   phone: "+91 22 4890 1120",
   address: {
     city: "Mumbai HQ",

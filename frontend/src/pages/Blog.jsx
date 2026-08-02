@@ -163,7 +163,7 @@ function Newsletter() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
+                placeholder="Your email address"
                 className="flex-1 bg-black/40 border border-[#242842] rounded-full px-5 py-3 text-sm focus:outline-none focus:border-[#ffc83d] transition-colors"
               />
               <button type="submit" className="btn-primary">Subscribe</button>
