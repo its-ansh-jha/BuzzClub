@@ -490,7 +490,7 @@ export default function Home() {
                       <img
                         src={testimonial.logo}
                         alt={`${testimonial.company} logo`}
-                        className={`w-full h-full bg-white object-contain ${testimonial.company === "Mithila Heritage" ? "scale-[1.75] object-cover" : ""}`}
+                        className={`w-full h-full object-contain ${testimonial.company === "Mithila Heritage" ? "bg-white scale-[1.75] object-cover" : ""}`}
                       />
                     </div>
                     <div>

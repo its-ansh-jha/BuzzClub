@@ -27,11 +27,11 @@ function Hero({ project, detail }) {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <div className="relative aspect-[16/8] rounded-[32px] overflow-hidden border border-[#242842] mt-14">
+        <div className="relative aspect-square w-full max-w-md mx-auto rounded-[32px] overflow-hidden bg-white mt-14">
           <img
             src={project.image}
             alt={project.client}
-            className={`absolute inset-0 w-full h-full object-contain bg-white p-6 ${project.slug === "swadhh-restaurant" ? "scale-[0.82] [clip-path:circle(48%_at_50%_50%)]" : ""}`}
+            className="absolute inset-0 w-full h-full object-contain p-3"
           />
         </div>
       </Reveal>
