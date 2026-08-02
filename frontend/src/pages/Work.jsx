@@ -60,7 +60,7 @@ function Grid() {
                 <img
                   src={w.image}
                   alt={w.client}
-                  className="absolute inset-0 w-full h-full object-contain bg-white p-10 transition-transform [transition-duration:800ms] ease-out"
+                  className={`absolute inset-0 w-full h-full object-contain bg-white p-10 transition-transform [transition-duration:800ms] ease-out ${w.slug === "swadhh-restaurant" ? "scale-[0.82] [clip-path:circle(48%_at_50%_50%)]" : ""}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 

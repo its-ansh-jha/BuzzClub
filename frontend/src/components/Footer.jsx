@@ -29,7 +29,7 @@ export default function Footer() {
             <span className="w-8 h-8 rounded-lg bg-black flex items-center justify-center overflow-hidden">
               <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
             </span>
-            <b className="font-heading text-sm tracking-tight text-[#f8f7ff]">Buzz Club</b>
+            <b className="brand-wordmark">Buzz Club</b>
           </div>
           <p className="mt-4 text-[#a8abc0] leading-5 max-w-xs">
             A full-funnel agency for businesses ready to build enduring growth and capture market share.

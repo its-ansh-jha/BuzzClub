@@ -245,20 +245,20 @@ export default function Home() {
         <section className="relative pt-12 sm:pt-16 md:pt-24 overflow-hidden">
           <div className="relative px-5 max-w-4xl mx-auto text-center z-10">
             <p className="text-[#ffc83d] text-[10px] sm:text-xs tracking-[0.24em] uppercase font-bold">
-              Full-funnel marketing for ambitious brands
+              Buzz Club · Full-funnel marketing for ambitious brands
             </p>
             <h1 className="mt-5 text-[36px] sm:text-5xl md:text-6xl font-heading font-bold leading-[1.05] tracking-tight">
-              Growth Digital<br />
-              <span className="text-[#ffc83d]">Marketing Agency</span>
+              Make your brand<br />
+              <span className="text-[#ffc83d]">impossible to ignore.</span>
             </h1>
             <p className="max-w-xl mx-auto mt-5 text-[#a8abc0] text-sm md:text-base leading-6 px-2">
-              We build the systems, stories and campaigns that turn attention into measurable growth.
+              Strategy, content and campaigns designed to turn attention into lasting momentum.
             </p>
             <button
               onClick={handleContactClick}
               className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
             >
-              Get in touch
+              Start a conversation
               <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
             </button>
           </div>
@@ -487,7 +487,11 @@ export default function Home() {
                 <article key={testimonial.id} className="rounded-2xl border border-[#242842] bg-[#0b0e19] p-5 sm:p-7">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-xl bg-white overflow-hidden shrink-0 p-1.5">
-                      <img src={testimonial.logo} alt={`${testimonial.company} logo`} className="w-full h-full object-contain" />
+                      <img
+                        src={testimonial.logo}
+                        alt={`${testimonial.company} logo`}
+                        className={`w-full h-full bg-white object-contain ${testimonial.company === "Mithila Heritage" ? "scale-[1.75] object-cover" : ""}`}
+                      />
                     </div>
                     <div>
                       <h3 className="font-heading font-semibold text-lg text-[#f8f7ff]">{testimonial.company}</h3>

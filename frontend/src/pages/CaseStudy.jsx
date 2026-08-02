@@ -28,8 +28,11 @@ function Hero({ project, detail }) {
 
       <Reveal delay={0.08}>
         <div className="relative aspect-[16/8] rounded-[32px] overflow-hidden border border-[#242842] mt-14">
-          <img src={project.image} alt={project.client} className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <img
+            src={project.image}
+            alt={project.client}
+            className={`absolute inset-0 w-full h-full object-contain bg-white p-6 ${project.slug === "swadhh-restaurant" ? "scale-[0.82] [clip-path:circle(48%_at_50%_50%)]" : ""}`}
+          />
         </div>
       </Reveal>
     </section>

@@ -152,7 +152,7 @@ export const WORK = [
     title: "Local campaigns made to bring people through the door",
     category: "Social · Campaign",
     year: "Hospitality",
-    image: "/client-logos/swadhh-restaurant.png",
+    image: "/client-logos/swadhh-restaurant.jpg",
     color: "#d9232e",
     metric: "Local",
     metricLabel: "growth",
@@ -225,7 +225,7 @@ export const TESTIMONIALS = [
     id: 3,
     company: "Swadhh Restaurant",
     detail: "Restaurant marketing and local promotion",
-    logo: "/client-logos/swadhh-restaurant.png",
+    logo: "/client-logos/swadhh-restaurant.jpg",
     reviews: [
       "Handled our entire digital marketing seamlessly—from visual strategy and reel creation to local promo campaigns that consistently bring foot traffic through our doors.",
       "A complete digital growth partner. Transformed our social media presence, managed high-converting local campaigns, and elevated our brand image completely.",
@@ -737,7 +737,7 @@ export const WORK_DETAILS = {
     approach: "Managed visual strategy, reel creation and local promotional campaigns as one joined-up marketing programme.",
     outcome: "A stronger social presence, elevated brand image and local campaigns designed to bring people through the door.",
     results: [{ value: "Local", label: "promo campaigns" }, { value: "Complete", label: "digital marketing" }],
-    gallery: ["/client-logos/swadhh-restaurant.png"],
+    gallery: ["/client-logos/swadhh-restaurant.jpg"],
   },
   "mithila-heritage": {
     summary: "A full digital presence created from the ground up for Mithila Heritage.",

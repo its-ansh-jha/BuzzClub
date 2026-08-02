@@ -32,7 +32,7 @@ export default function Navbar() {
           <span className="w-10 h-10 rounded-xl bg-black flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
             <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
           </span>
-          <span className="font-heading font-bold text-base sm:text-lg tracking-tight">Buzz Club</span>
+          <span className="brand-wordmark">Buzz Club</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6 text-xs text-[#a8abc0] font-medium">
