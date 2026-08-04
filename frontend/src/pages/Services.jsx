@@ -96,71 +96,6 @@ function PackagesStrip() {
   );
 }
 
-function Engagements() {
-  const models = [
-    {
-      name: "Sprint",
-      time: "2–6 weeks",
-      desc: "A focused push on a single deliverable — launch film, landing page, positioning workshop.",
-      from: "£18k",
-    },
-    {
-      name: "Project",
-      time: "2–4 months",
-      desc: "A fully scoped brief, from strategy through delivery. Ideal for rebrands, campaigns and product launches.",
-      from: "£60k",
-    },
-    {
-      name: "Retainer",
-      time: "6–12 months",
-      desc: "An embedded creative & growth team. Your creative and marketing engine, on tap.",
-      from: "£25k / mo",
-      recommended: true,
-    },
-  ];
-
-  return (
-    <section className="section">
-      <Reveal>
-        <div className="eyebrow">How we work</div>
-        <h2 className="heading-lg mt-6 max-w-3xl">Three ways to work with Buzz Club.</h2>
-      </Reveal>
-      <div className="grid md:grid-cols-3 gap-5 mt-12">
-        {models.map((m, i) => (
-          <Reveal key={m.name} delay={i * 0.08}>
-            <div
-              className={`rounded-3xl border p-8 h-full relative overflow-hidden ${
-                m.recommended
-                  ? "border-[#ffc83d]/60 bg-[#ffc83d]/[0.04]"
-                  : "border-[#242842] bg-[#0b0e19]"
-              }`}
-            >
-              {m.recommended && (
-                <div className="absolute top-4 right-4 chip bg-[#ffc83d] text-white border-transparent">
-                  Most partners choose this
-                </div>
-              )}
-              <div className="heading-md">{m.name}</div>
-              <div className="text-white/60 mt-2">{m.time}</div>
-              <p className="text-white/70 mt-6 leading-relaxed">{m.desc}</p>
-              <div className="divider my-8" />
-              <div className="flex items-end justify-between">
-                <div>
-                  <div className="text-xs uppercase tracking-[0.2em] text-white/40">Starting at</div>
-                  <div className="font-display text-3xl mt-1">{m.from}</div>
-                </div>
-                <Link to="/contact" className="btn-ghost">
-                  Enquire <ArrowUpRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function FAQ() {
   const [open, setOpen] = useState(0);
   return (
@@ -208,7 +143,6 @@ export default function Services() {
       <Header />
       <PackagesStrip />
       <ServiceList />
-      <Engagements />
       <FAQ />
     </PageShell>
   );

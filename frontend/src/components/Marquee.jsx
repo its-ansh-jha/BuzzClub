@@ -20,7 +20,7 @@ export default function Marquee({ items = [], size = "md", reverse = false, acce
                 accent && i % 2 === 1
                   ? "text-[#ffc83d]"
                   : accent && i % 2 === 0
-                  ? "text-outline"
+                  ? "text-white"
                   : "text-white"
               }
             >
