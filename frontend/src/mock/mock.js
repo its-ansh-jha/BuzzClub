@@ -7,7 +7,6 @@ export const NAV_LINKS = [
   { label: "Services", path: "/services" },
   { label: "Work", path: "/work" },
   { label: "About", path: "/about" },
-  { label: "Blog", path: "/blog" },
   { label: "Careers", path: "/careers" },
   { label: "Contact", path: "/contact" },
 ];
@@ -179,10 +178,10 @@ export const CLIENTS = [
 ];
 
 export const STATS = [
-  { number: "50", suffix: "+", label: "clients served globally" },
-  { number: "₹10", suffix: "Cr+", label: "direct revenue generated" },
-  { number: "100", suffix: "+", label: "brand campaigns shipped" },
-  { number: "85", suffix: "+", label: "e-commerce campaigns" },
+  { number: "100", suffix: "+", label: "clients" },
+  { number: "₹20L", suffix: "+", label: "in campaign value" },
+  { number: "200", suffix: "+", label: "brand campaigns shipped" },
+  { number: "100", suffix: "+", label: "e-commerce campaigns" },
 ];
 
 export const INDUSTRIES = [
@@ -287,20 +286,20 @@ export const TEAM = [
 
 export const VALUES = [
   {
-    title: "Craft over noise",
-    text: "We'd rather ship one obsessed-over idea than ten forgettable ones.",
+    title: "Creativity with purpose",
+    text: "Ideas that look good, feel right, and have a reason behind them.",
   },
   {
-    title: "Strategy is oxygen",
-    text: "Every pixel, frame and word is anchored to a business question we can answer.",
+    title: "Strategy meets creativity",
+    text: "Every shoot, design, reel, and campaign starts with a bigger picture.",
   },
   {
-    title: "Speed with taste",
-    text: "We move fast — but not before we've made sure it deserves to move at all.",
+    title: "Speed without compromise",
+    text: "We move fast because the digital world doesn’t wait — but quality always comes first.",
   },
   {
-    title: "Partners, not vendors",
-    text: "We show up in your Slack, your standups and your late-night launches. Skin in the game.",
+    title: "Your team, not your vendor",
+    text: "We’re here to collaborate, brainstorm, execute, and grow with your brand.",
   },
 ];
 
@@ -380,22 +379,46 @@ export const BLOG_POSTS = [
 ];
 
 export const JOBS = [
-  { id: 1, title: "Senior Brand Strategist", location: "Mumbai / Remote", type: "Full-time", dept: "Strategy" },
-  { id: 2, title: "Motion Designer", location: "Mumbai", type: "Full-time", dept: "Design" },
-  { id: 3, title: "Paid Social Lead", location: "Remote (India)", type: "Full-time", dept: "Growth" },
-  { id: 4, title: "Producer, Content Studio", location: "Mumbai", type: "Full-time", dept: "Studio" },
-  { id: 5, title: "Front-End Engineer (React)", location: "Remote", type: "Full-time", dept: "Engineering" },
-  { id: 6, title: "Client Partner", location: "Bengaluru", type: "Full-time", dept: "Client Services" },
-  { id: 7, title: "Community Manager", location: "Remote", type: "Contract", dept: "Social" },
+  { id: 1, title: "Senior Video Editor", salary: "₹15,000/month", type: "Remote • Full-time" },
+  { id: 2, title: "Junior Video Editor", salary: "₹10,000/month", type: "Remote • Full-time" },
+  { id: 3, title: "Female Content Creator", salary: "₹10,000/month", type: "Remote • Full-time" },
+  { id: 4, title: "Camera Person / Videographer", salary: "₹10,000/month", type: "Remote / On-location*" },
+  { id: 5, title: "Script Writer", salary: "₹12,000/month", type: "Remote • Full-time" },
+  { id: 6, title: "Graphic Designer", salary: "₹13,000/month", type: "Remote • Full-time" },
+  { id: 7, title: "Motion Graphics Designer", salary: "₹15,000/month", type: "Remote • Full-time" },
 ];
 
 export const PERKS = [
-  "Unlimited paid time off (and we insist)",
-  "Fully remote-friendly with Mumbai HQ",
-  "Annual off-site in a country you've never been to",
-  "Learning budget that isn't a marketing gimmick",
-  "Private health & dental cover",
-  "Latest kit, replaced every 24 months",
+  {
+    icon: "🎨",
+    title: "Creative freedom",
+    text: "Bring your ideas to the table. We believe the best work happens when creativity isn’t boxed in.",
+  },
+  {
+    icon: "🚀",
+    title: "Learn & grow",
+    text: "Work on real brands, real campaigns, and real projects — and grow your skills along the way.",
+  },
+  {
+    icon: "🤝",
+    title: "One team, one vision",
+    text: "No unnecessary hierarchy. We collaborate, share ideas, and build better work together.",
+  },
+  {
+    icon: "🎥",
+    title: "Create every day",
+    text: "From shoots and reels to branding and campaigns, every day brings something new to create.",
+  },
+  {
+    icon: "⚡",
+    title: "Fast-moving environment",
+    text: "Trends change fast. So do we. We experiment, adapt, and keep moving forward.",
+  },
+  {
+    icon: "🌱",
+    title: "Grow with us",
+    text: "We’re building something from the ground up — and there’s plenty of room for you to grow with it.",
+  },
 ];
 
 export const FAQS = [

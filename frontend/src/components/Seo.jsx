@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { BLOG_POSTS, SERVICES, WORK } from "../mock/mock";
+import { SERVICES, WORK } from "../mock/mock";
 
 const SITE_URL = "https://buzzclub.in";
 const DEFAULT = {
@@ -24,10 +24,6 @@ const PAGE_META = {
     title: "About Buzz Club | Growth Marketing Team",
     description: "Meet Buzz Club, the strategy, creative and growth marketing team helping ambitious brands earn attention and turn it into growth.",
   },
-  "/blog": {
-    title: "Marketing Insights & Growth Ideas | Buzz Club Journal",
-    description: "Practical insights on brand strategy, social media, SEO, content, creative and digital growth from the Buzz Club team.",
-  },
   "/careers": {
     title: "Careers at Buzz Club | Join Our Marketing Team",
     description: "Explore careers at Buzz Club and help build brands, campaigns and digital growth systems that make an impact.",
@@ -46,9 +42,6 @@ function getPageMeta(pathname) {
 
   const project = WORK.find((item) => pathname === `/work/${item.slug}`);
   if (project) return { title: `${project.title} | Buzz Club Case Study`, description: `${project.client}: ${project.title}. A Buzz Club ${project.category.toLowerCase()} case study.` };
-
-  const post = BLOG_POSTS.find((item) => pathname === `/blog/${item.slug}`);
-  if (post) return { title: `${post.title} | Buzz Club Journal`, description: post.excerpt };
 
   return PAGE_META[pathname] || DEFAULT;
 }

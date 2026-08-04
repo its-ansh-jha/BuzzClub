@@ -7,11 +7,11 @@ import { LOGO_URL, TESTIMONIALS } from "../mock/mock";
 
 const ServiceCard = ({ image, title, description }) => (
   <article className="bg-[#0b0e19] border border-[#242842] rounded-xl overflow-hidden transition-all duration-300 hover:border-[#ffc83d]/50 hover:shadow-lg hover:shadow-[#ffc83d]/5 group">
-    <div className="overflow-hidden h-44 bg-[#05070f]">
+    <div className="overflow-hidden h-44 bg-white">
       <img
         src={image}
         alt={title}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
       />
     </div>
     <div className="p-5 sm:p-6">
@@ -181,32 +181,32 @@ const IMG = {
 
 const servicesData = [
   {
-    image: `${UX_BASE}/1785481067682-5daffd1a-imgdownloader-39970f22.png`,
+    image: "/service-illustrations/bitmoji-social.png",
     title: "Social Media",
     description: "Community-first content with purpose beyond the scroll.",
   },
   {
-    image: `${UX_BASE}/1785481067699-aa7ac14f-imgdownloader-d50aa212.png`,
+    image: "/service-illustrations/bitmoji-production.png",
     title: "Production",
     description: "Video and visual stories that stop people in their tracks.",
   },
   {
-    image: `${UX_BASE}/1785481067702-b1138a75-imgdownloader-5b0fafae.png`,
+    image: "/service-illustrations/bitmoji-design-brand.png",
     title: "Design",
     description: "Distinctive identities made for modern brands.",
   },
   {
-    image: `${UX_BASE}/1785481067714-0e7dd32d-imgdownloader-4f578f2c.png`,
+    image: "/service-illustrations/bitmoji-design.png",
     title: "Landing Pages",
     description: "High-converting homes for valuable traffic.",
   },
   {
-    image: `${UX_BASE}/1785481067724-69e2a6e4-imgdownloader-cd700900.png`,
+    image: "/service-illustrations/bitmoji-content.png",
     title: "Content Marketing",
     description: "Search-led content that compounds demand.",
   },
   {
-    image: `${UX_BASE}/1785481069565-d1b4bf2b-imgdownloader-370335f2.png`,
+    image: "/service-illustrations/bitmoji-ads.png",
     title: "Performance Ads",
     description: "Campaigns built to make every rupee work harder.",
   },

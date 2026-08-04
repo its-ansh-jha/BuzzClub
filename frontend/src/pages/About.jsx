@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import Globe3D from "../components/Globe3D";
-import { STATS, VALUES, TEAM, INDUSTRIES } from "../mock/mock";
+import { STATS, VALUES, INDUSTRIES } from "../mock/mock";
 
 function Header() {
   return (
@@ -36,13 +36,22 @@ function Story() {
         </Reveal>
         <Reveal className="md:col-span-8" delay={0.1}>
           <p className="heading-md text-white/90">
-            Started in a shared studio in 2011 by two friends with a laptop and a stubborn belief that great marketing should <span className="text-[#ffc83d]">feel like great culture.</span>
+            From One Freelancer to a Team of 10.
           </p>
           <p className="mt-8 text-white/70 text-lg leading-relaxed max-w-3xl">
-            Fourteen years later, we're a 40-person team of strategists, designers, film-makers and engineers — spread across two cities and nine time zones — with the same stubborn belief. We build brands that people talk about, campaigns that people forward, and products that people love enough to tell their friends.
+            A year ago, it started with nothing more than a laptop, a vision, and a passion for creativity.
           </p>
           <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-3xl">
-            We're proudly independent, deliberately small and unreasonably obsessed with craft.
+            Today, that vision has grown into a 10-member creative team helping businesses turn their ideas into brands that people notice, remember, and connect with.
+          </p>
+          <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-3xl">
+            We believe great marketing isn’t just about looking good — it’s about creating an identity, telling a story, and making an impact.
+          </p>
+          <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-3xl">
+            From branding and content creation to social media and digital marketing, we bring strategy, creativity, and execution together to build brands that stand out.
+          </p>
+          <p className="mt-6 text-white/70 text-lg leading-relaxed max-w-3xl">
+            One year in. Ten minds strong. And we’re only getting started.
           </p>
         </Reveal>
       </div>
@@ -74,8 +83,8 @@ function Values() {
   return (
     <section className="section">
       <Reveal className="mb-12">
-        <div className="eyebrow">What we stand for</div>
-        <h2 className="heading-lg mt-4 max-w-3xl">Four beliefs, printed on every wall.</h2>
+        <div className="eyebrow">WHAT WE STAND FOR</div>
+        <h2 className="heading-lg mt-4 max-w-3xl">We don’t just create content. We create attention.</h2>
       </Reveal>
       <div className="grid md:grid-cols-2 gap-4">
         {VALUES.map((v, i) => (
@@ -83,37 +92,6 @@ function Values() {
             <div className="rounded-3xl border border-[#242842] p-8 h-full hover:border-[#ffc83d]/40 transition-colors">
               <div className="heading-md">{v.title}</div>
               <p className="text-white/70 mt-4 leading-relaxed max-w-lg">{v.text}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Team() {
-  return (
-    <section className="section pt-0">
-      <Reveal className="mb-12">
-        <div className="eyebrow">The people</div>
-        <h2 className="heading-lg mt-4 max-w-3xl">A small studio of stubborn talent.</h2>
-      </Reveal>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {TEAM.map((m, i) => (
-          <Reveal key={m.name} delay={i * 0.04}>
-            <div className="group">
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
-                <img
-                  src={m.img}
-                  alt={m.name}
-                  className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              </div>
-              <div className="mt-3">
-                <div className="font-medium">{m.name}</div>
-                <div className="text-white/50 text-sm">{m.role}</div>
-              </div>
             </div>
           </Reveal>
         ))}
@@ -169,7 +147,6 @@ export default function About() {
       <Story />
       <StatsBlock />
       <Values />
-      <Team />
       <IndustriesBlock />
       <CTA />
     </PageShell>

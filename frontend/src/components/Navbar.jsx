@@ -42,7 +42,7 @@ export default function Navbar() {
               to={l.path}
               className={
                 pathname.startsWith(l.path)
-                  ? "text-[#ffc83d] transition-colors"
+                  ? "text-[#f8f7ff] transition-colors"
                   : "hover:text-[#f8f7ff] transition-colors"
               }
             >
@@ -61,7 +61,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             to="/contact"
-            className="hidden sm:inline-flex min-h-11 px-4 sm:px-5 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20 items-center"
+            className="hidden sm:inline-flex min-h-11 px-4 sm:px-5 rounded-lg bg-[#f8f7ff] text-[#05070f] text-sm font-semibold hover:bg-white transition-all duration-300 hover:shadow-lg hover:shadow-white/20 items-center"
           >
             Get in touch
           </Link>
@@ -106,7 +106,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="mt-3 min-h-11 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold w-full sm:hidden flex items-center justify-center"
+              className="mt-3 min-h-11 rounded-lg bg-[#f8f7ff] text-[#05070f] text-sm font-semibold w-full sm:hidden flex items-center justify-center"
             >
               Get in touch
             </Link>
