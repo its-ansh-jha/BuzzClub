@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { SERVICES, WORK } from "../mock/mock";
+import { FAQS, SERVICES, WORK } from "../mock/mock";
 
 const SITE_URL = "https://buzzclub.in";
 const DEFAULT = {
-  title: "Buzz Club | Growth Digital Marketing Agency",
+  title: "Buzz Club | Digital Marketing Agency in Patna, Bihar",
   description:
-    "Buzz Club is a full-funnel growth marketing agency for ambitious brands. We combine brand strategy, social media, performance marketing, SEO, content, video and high-converting websites.",
+    "Buzz Club is a Patna, Bihar-based full-funnel digital marketing agency for ambitious brands. We combine brand strategy, social media, performance marketing, SEO, content, video and high-converting websites.",
   keywords:
-    "Buzz Club, BuzzClub, BunClub, digital marketing agency, growth marketing agency, social media marketing, performance marketing, SEO agency, branding agency, video production, web design",
+    "Buzz Club, BuzzClub, BunClub, digital marketing agency in Patna, digital marketing agency in Bihar, social media marketing Patna, performance marketing Bihar, SEO agency Patna, branding agency Patna, video production Patna, web design Bihar",
 };
 
 const PAGE_META = {
@@ -43,7 +43,8 @@ function getPageMeta(pathname) {
   const project = WORK.find((item) => pathname === `/work/${item.slug}`);
   if (project) return { title: `${project.title} | Buzz Club Case Study`, description: `${project.client}: ${project.title}. A Buzz Club ${project.category.toLowerCase()} case study.` };
 
-  return PAGE_META[pathname] || DEFAULT;
+  if (pathname === "/") return DEFAULT;
+  return PAGE_META[pathname] || { ...DEFAULT, title: "Page not found | Buzz Club", noindex: true };
 }
 
 function setMeta(selector, attributes) {
@@ -83,16 +84,42 @@ export default function Seo() {
     }
     canonical.setAttribute("href", canonicalUrl);
 
-    const schema = {
-      "@context": "https://schema.org",
+    const pageSchema = {
       "@type": "WebPage",
       "@id": `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: title,
       description,
+      inLanguage: "en-IN",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
     };
+    const service = SERVICES.find((item) => pathname === `/services/${item.slug}`);
+    const graph = [pageSchema];
+    if (service) {
+      graph.push({
+        "@type": "Service",
+        "@id": `${canonicalUrl}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.description,
+        url: canonicalUrl,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: ["Patna", "Bihar", "India", "Remote worldwide"],
+      });
+    }
+    if (pathname === "/" || pathname === "/services") {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        mainEntity: FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
+      });
+    }
+    const schema = { "@context": "https://schema.org", "@graph": graph };
     let schemaElement = document.getElementById("buzz-club-page-schema");
     if (!schemaElement) {
       schemaElement = document.createElement("script");
