@@ -264,13 +264,13 @@ export default function Home() {
             <p className="max-w-xl mx-auto mt-5 text-[#a8abc0] text-sm md:text-base leading-6 px-2">
               Strategy, content and campaigns designed to turn attention into lasting momentum.
             </p>
-            <button
-              onClick={handleContactClick}
+            <Link
+              to="/contact"
               className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
             >
               Start a conversation
               <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
 
           <div className="hero-globe-video relative" aria-hidden="true">
@@ -346,12 +346,12 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <button
-                onClick={handleContactClick}
+              <Link
+                to="/contact"
                 className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white font-semibold text-sm hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
               >
                 Explore our approach
-              </button>
+              </Link>
             </div>
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-[#ffc83d] to-[#fff7e0] rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000" />
@@ -584,12 +584,12 @@ export default function Home() {
               Tell us where you want to go. We'll bring the momentum and strategic expertise to get you there.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-              <button
-                onClick={handleContactClick}
+              <Link
+                to="/contact"
                 className="min-h-11 px-6 bg-[#ffc83d] text-white rounded-lg font-semibold text-sm hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
               >
                 Start a conversation
-              </button>
+              </Link>
               <Link
                 to="/work"
                 className="min-h-11 px-6 bg-[#121526] text-[#f8f7ff] rounded-lg font-semibold text-sm border border-[#242842] flex items-center justify-center hover:bg-[#121526]/80 transition-colors"

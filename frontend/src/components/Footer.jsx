@@ -3,20 +3,32 @@ import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { LOGO_URL, NAV_LINKS, CONTACT } from "../mock/mock";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkjwnepd";
 const PAGES = NAV_LINKS.filter((l) => l.path !== "/");
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("loading");
-    setTimeout(() => {
+    setError("");
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ email, _subject: "Buzz Club newsletter signup" }),
+      });
+      if (!response.ok) throw new Error("Newsletter signup failed");
       setStatus("success");
       setEmail("");
       setTimeout(() => setStatus("idle"), 3000);
-    }, 1000);
+    } catch {
+      setStatus("idle");
+      setError("Please try again or email help@buzzclub.in.");
+    }
   };
 
   const busy = status === "loading" || status === "success";
@@ -106,6 +118,7 @@ export default function Footer() {
           {status === "success" && (
             <p className="text-[#ffc83d] text-[10px] mt-2 animate-bcfade">Successfully subscribed!</p>
           )}
+          {error && <p className="text-red-300 text-[10px] mt-2">{error}</p>}
         </div>
       </div>
 
