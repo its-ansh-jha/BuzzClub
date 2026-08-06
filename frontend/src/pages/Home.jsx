@@ -348,7 +348,7 @@ export default function Home() {
               </div>
               <Link
                 to="/contact"
-                className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white font-semibold text-sm hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
+                className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white font-semibold text-sm inline-flex items-center justify-center hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
               >
                 Explore our approach
               </Link>
@@ -586,7 +586,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
               <Link
                 to="/contact"
-                className="min-h-11 px-6 bg-[#ffc83d] text-white rounded-lg font-semibold text-sm hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
+                className="min-h-11 w-full sm:w-auto px-6 bg-[#ffc83d] text-white rounded-lg font-semibold text-sm inline-flex items-center justify-center hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
               >
                 Start a conversation
               </Link>
