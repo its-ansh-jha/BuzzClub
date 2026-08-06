@@ -118,8 +118,8 @@ function CTA() {
               We keep an open door for people we might want to work with someday. Send us a note and a link to your best work.
             </p>
           </div>
-          <a href="mailto:contact@buzzclub.in" className="btn-primary">
-            contact@buzzclub.in <ArrowUpRight size={16} />
+          <a href="mailto:careers@buzzclub.in" className="btn-primary">
+            careers@buzzclub.in <ArrowUpRight size={16} />
           </a>
         </div>
       </Reveal>

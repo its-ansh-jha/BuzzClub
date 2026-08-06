@@ -63,9 +63,15 @@ export default function Footer() {
             <a href={`mailto:${CONTACT.emailNew}`} className="hover:text-[#ffc83d] transition-colors">
               {CONTACT.emailNew}
             </a>
+            <a href={`mailto:${CONTACT.emailPress}`} className="hover:text-[#ffc83d] transition-colors">
+              {CONTACT.emailPress}
+            </a>
+            <a href={`mailto:${CONTACT.emailHelp}`} className="hover:text-[#ffc83d] transition-colors">
+              {CONTACT.emailHelp}
+            </a>
             <span>{CONTACT.phone}</span>
             <span className="leading-5 mt-1">
-              {CONTACT.address.city} · {CONTACT.address2.city}
+              {CONTACT.address.city}
             </span>
           </div>
         </div>

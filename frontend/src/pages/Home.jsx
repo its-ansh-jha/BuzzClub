@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { LOGO_URL, TESTIMONIALS } from "../mock/mock";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkjwnepd";
+
 // --- Sub-components ---
 
 const ServiceCard = ({ image, title, description }) => (
@@ -30,6 +32,7 @@ const ContactModal = ({ isOpen, onClose }) => {
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -38,25 +41,31 @@ const ContactModal = ({ isOpen, onClose }) => {
     };
   }, [isOpen]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+    setError("");
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, company, message, _subject: "New Buzz Club enquiry" }),
+      });
+      if (!response.ok) throw new Error("Form submission failed");
       setIsSuccess(true);
-      // Save to localStorage (frontend-only mock)
-      const store = JSON.parse(localStorage.getItem("buzz_leads") || "[]");
-      store.push({ name, email, company, message, at: new Date().toISOString() });
-      localStorage.setItem("buzz_leads", JSON.stringify(store));
+      setName("");
+      setEmail("");
+      setCompany("");
+      setMessage("");
       setTimeout(() => {
         setIsSuccess(false);
-        setName("");
-        setEmail("");
-        setCompany("");
-        setMessage("");
         onClose();
       }, 2000);
-    }, 1200);
+    } catch {
+      setError("We couldn't send that just now. Please try again or email us directly.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -159,6 +168,7 @@ const ContactModal = ({ isOpen, onClose }) => {
                   </>
                 )}
               </button>
+              {error && <p className="text-red-300 text-xs text-center">{error}</p>}
             </form>
           </div>
         )}

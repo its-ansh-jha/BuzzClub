@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, Phone, MapPin } from "lucide-react";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
-import { CONTACT, SERVICES } from "../mock/mock";
+import { CONTACT } from "../mock/mock";
 
 const BUDGETS = ["< \u20b95L", "\u20b95L \u2013 \u20b915L", "\u20b915L \u2013 \u20b950L", "\u20b950L+"];
 
@@ -28,30 +28,32 @@ function Form() {
     name: "",
     email: "",
     company: "",
-    services: [],
     budget: "",
     message: "",
   });
   const [sent, setSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const toggleService = (s) => {
-    setForm((f) => ({
-      ...f,
-      services: f.services.includes(s)
-        ? f.services.filter((x) => x !== s)
-        : [...f.services, s],
-    }));
-  };
-
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    // Frontend-only mock — stash in localStorage so it feels real
-    const store = JSON.parse(localStorage.getItem("buzz_leads") || "[]");
-    store.push({ ...form, at: new Date().toISOString() });
-    localStorage.setItem("buzz_leads", JSON.stringify(store));
-    setSent(true);
-    setForm({ name: "", email: "", company: "", services: [], budget: "", message: "" });
-    setTimeout(() => setSent(false), 6000);
+    setIsSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch("https://formspree.io/f/xkjwnepd", {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, _subject: "New Buzz Club enquiry" }),
+      });
+      if (!response.ok) throw new Error("Form submission failed");
+      setSent(true);
+      setForm({ name: "", email: "", company: "", budget: "", message: "" });
+      setTimeout(() => setSent(false), 6000);
+    } catch {
+      setError("We couldn't send that just now. Please try again or email us directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -93,29 +95,6 @@ function Form() {
             </div>
 
             <div>
-              <label className="eyebrow block mb-4">What can we help with?</label>
-              <div className="flex flex-wrap gap-2">
-                {SERVICES.map((s) => {
-                  const active = form.services.includes(s.title);
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => toggleService(s.title)}
-                      className={`px-4 py-2 rounded-full text-sm border transition-colors ${
-                        active
-                          ? "bg-[#ffc83d] text-white border-[#ffc83d]"
-                          : "border-[#242842] text-white/70 hover:border-white/40"
-                      }`}
-                    >
-                      {s.title}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
               <label className="eyebrow block mb-4">Rough budget</label>
               <div className="flex flex-wrap gap-2">
                 {BUDGETS.map((b) => (
@@ -148,9 +127,10 @@ function Form() {
             </div>
 
             <div className="flex items-center gap-4">
-              <button type="submit" className="btn-primary">
+              <button type="submit" disabled={isSubmitting} className="btn-primary disabled:opacity-60">
                 Send enquiry <ArrowUpRight size={16} />
               </button>
+              {error && <div className="text-red-300 text-sm">{error}</div>}
               {sent && (
                 <div className="inline-flex items-center gap-2 text-[#ffc83d]">
                   <Check size={16} /> Got it — we'll be in touch within a business day.
@@ -181,7 +161,7 @@ function Form() {
               </a>
             </div>
             <div>
-              <div className="eyebrow">Press</div>
+              <div className="eyebrow">Careers</div>
               <a
                 href={`mailto:${CONTACT.emailPress}`}
                 className="text-lg mt-2 block text-white/80 hover:text-[#ffc83d] transition-colors"
@@ -189,9 +169,18 @@ function Form() {
                 {CONTACT.emailPress}
               </a>
             </div>
+            <div>
+              <div className="eyebrow">Help</div>
+              <a
+                href={`mailto:${CONTACT.emailHelp}`}
+                className="text-lg mt-2 block text-white/80 hover:text-[#ffc83d] transition-colors"
+              >
+                {CONTACT.emailHelp}
+              </a>
+            </div>
             <div className="divider" />
             <div className="grid grid-cols-1 gap-6">
-              {[CONTACT.address, CONTACT.address2].map((a) => (
+              {[CONTACT.address].map((a) => (
                 <div key={a.city} className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-full bg-[#ffc83d]/10 flex items-center justify-center shrink-0 mt-0.5">
                     <MapPin size={14} className="text-[#ffc83d]" />
