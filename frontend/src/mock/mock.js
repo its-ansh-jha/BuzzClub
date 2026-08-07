@@ -929,5 +929,6 @@ export const CONTACT = {
   },
   socials: [
     { label: "Instagram", url: "https://www.instagram.com/buzz.club.in?igsh=MXhvYzhzM3VwbXowMw==" },
+    { label: "WhatsApp", url: "https://wa.me/916203008542" },
   ],
 };
