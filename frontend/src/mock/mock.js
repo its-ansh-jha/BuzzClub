@@ -928,10 +928,6 @@ export const CONTACT = {
     ],
   },
   socials: [
-    { label: "Instagram", url: "#" },
-    { label: "LinkedIn", url: "#" },
-    { label: "YouTube", url: "#" },
-    { label: "X / Twitter", url: "#" },
-    { label: "TikTok", url: "#" },
+    { label: "Instagram", url: "https://www.instagram.com/buzz.club.in?igsh=MXhvYzhzM3VwbXowMw==" },
   ],
 };
