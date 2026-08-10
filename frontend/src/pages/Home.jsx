@@ -263,7 +263,6 @@ export default function Home() {
           <motion.video
             className="hero-honeycomb__media"
             autoPlay
-            loop
             muted
             playsInline
             disablePictureInPicture
