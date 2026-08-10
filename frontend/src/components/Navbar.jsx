@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@iconify/react";
+import { motion } from "framer-motion";
 import { LOGO_URL, NAV_LINKS } from "../mock/mock";
 
 const HOME_SECTIONS = [
@@ -26,7 +27,12 @@ export default function Navbar() {
   };
 
   return (
-    <header className="px-5 py-4 sm:py-5 border-b border-[#242842] sticky top-0 bg-[#05070f]/85 backdrop-blur-md z-40">
+    <motion.header
+      className="px-5 py-4 sm:py-5 border-b border-[#242842] sticky top-0 bg-[#05070f]/85 backdrop-blur-md z-40"
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
           <span className="w-10 h-10 rounded-xl bg-black flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
@@ -113,6 +119,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 }

@@ -1,9 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
+import { motion } from "framer-motion";
 import { LOGO_URL, TESTIMONIALS } from "../mock/mock";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkjwnepd";
+let hasPlayedHomeHeroEntrance = false;
 
 // --- Sub-components ---
 
@@ -244,51 +246,91 @@ const faqData = [
 export default function Home() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [activeFaqIndex, setActiveFaqIndex] = useState(null);
+  const [shouldAnimateHero] = useState(() => !hasPlayedHomeHeroEntrance);
 
   const handleContactClick = () => setIsContactModalOpen(true);
   const handleFaqToggle = (i) => setActiveFaqIndex(activeFaqIndex === i ? null : i);
+
+  useEffect(() => {
+    hasPlayedHomeHeroEntrance = true;
+  }, []);
 
   return (
     <div className="min-h-screen w-full bg-[#05070f] flex flex-col relative overflow-hidden text-[#f8f7ff]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <main id="top">
         {/* Hero */}
-        <section className="relative pt-12 sm:pt-16 md:pt-24 overflow-hidden">
-          <div className="relative px-5 max-w-4xl mx-auto text-center z-10">
-            <p className="text-[#ffc83d] text-[10px] sm:text-xs tracking-[0.24em] uppercase font-bold">
-              Buzz Club · Full-funnel marketing for ambitious brands
-            </p>
-            <h1 className="mt-5 text-[36px] sm:text-5xl md:text-6xl font-heading font-bold leading-[1.05] tracking-tight">
-              Make your brand<br />
-              <span className="text-[#ffc83d]">impossible to ignore.</span>
-            </h1>
-            <p className="max-w-xl mx-auto mt-5 text-[#a8abc0] text-sm md:text-base leading-6 px-2">
-              Strategy, content and campaigns designed to turn attention into lasting momentum.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-8 min-h-11 px-6 rounded-lg bg-[#ffc83d] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#ffc83d]/90 transition-all duration-300 hover:shadow-lg hover:shadow-[#ffc83d]/20"
-            >
-              Start a conversation
-              <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
-            </Link>
-          </div>
+        <section className="hero-honeycomb relative overflow-hidden">
+          <motion.video
+            className="hero-honeycomb__media"
+            autoPlay
+            loop
+            muted
+            playsInline
+            disablePictureInPicture
+            controlsList="nodownload nofullscreen noremoteplayback"
+            onContextMenu={(event) => event.preventDefault()}
+            tabIndex={-1}
+            aria-hidden="true"
+            initial={shouldAnimateHero ? { opacity: 0.12 } : false}
+            animate={{ opacity: 0.58 }}
+            transition={{ duration: 1.2, delay: shouldAnimateHero ? 5 : 0, ease: "easeOut" }}
+          >
+            <source src="/videos/honeycomb-matrix.mp4" type="video/mp4" />
+          </motion.video>
+          <div className="hero-honeycomb__veil" aria-hidden="true" />
 
-          <div className="hero-globe-video relative" aria-hidden="true">
-            <video
-              className="hero-globe-video__media"
-              autoPlay
-              loop
-              muted
-              playsInline
-              disablePictureInPicture
-              controlsList="nodownload nofullscreen noremoteplayback"
-              onContextMenu={(event) => event.preventDefault()}
-              tabIndex={-1}
+          <div className="hero-honeycomb__content relative px-5 max-w-4xl mx-auto text-center z-10">
+            <motion.p
+              initial={shouldAnimateHero ? { opacity: 0, y: -18 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: shouldAnimateHero ? 1 : 0, ease: "easeOut" }}
+              className="text-[#ffc83d] text-[10px] sm:text-xs tracking-[0.24em] uppercase font-bold"
             >
-              <source src="/videos/globe.mp4" type="video/mp4" />
-            </video>
-            <div className="hero-globe-video__tint" />
-            <div className="hero-globe-video__fade" />
+              Buzz Club · Full-funnel marketing for ambitious brands
+            </motion.p>
+            <h1 className="mt-5 text-[36px] sm:text-5xl md:text-6xl font-heading font-bold leading-[1.05] tracking-tight">
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={shouldAnimateHero ? { y: "115%" } : false}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, delay: shouldAnimateHero ? 2 : 0, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  Make your brand
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block text-[#FFE500]"
+                  initial={shouldAnimateHero ? { y: "115%" } : false}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, delay: shouldAnimateHero ? 2.16 : 0, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  impossible to ignore.
+                </motion.span>
+              </span>
+            </h1>
+            <motion.p
+              initial={shouldAnimateHero ? { opacity: 0, y: 16 } : false}
+              animate={{ opacity: 0.85, y: 0 }}
+              transition={{ duration: 0.6, delay: shouldAnimateHero ? 3.5 : 0, ease: "easeOut" }}
+              className="max-w-xl mx-auto mt-5 text-[#d7d9e5] text-sm md:text-base leading-6 px-2"
+            >
+              Strategy, content and campaigns designed to turn attention into lasting momentum.
+            </motion.p>
+            <motion.div
+              initial={shouldAnimateHero ? { opacity: 0, scale: 0.9 } : false}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={shouldAnimateHero ? { delay: 4.2, type: "spring", stiffness: 300, damping: 17, mass: 0.8 } : { duration: 0 }}
+            >
+              <Link
+                to="/contact"
+                className="mt-8 min-h-11 px-6 rounded-lg bg-[#FFE500] text-[#151100] text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#fff04a] transition-colors duration-300 hover:shadow-lg hover:shadow-[#FFE500]/20"
+              >
+                Start a conversation
+                <Icon icon="lucide:arrow-up-right" className="w-4 h-4" />
+              </Link>
+            </motion.div>
           </div>
         </section>
 

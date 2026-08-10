@@ -9,52 +9,41 @@
   text-transform: uppercase;
 }
 
-/* Hero globe: a presentational, non-interactive loop that carries into the next section. */
-.hero-globe-video {
-  margin-top: calc(3rem - 3.5cm);
-  height: clamp(270px, 43vw, 620px);
-  overflow: hidden;
-  pointer-events: none;
+/* Hero honeycomb: a dark, non-interactive ambient loop behind the entrance sequence. */
+.hero-honeycomb {
+  min-height: clamp(630px, 88vh, 850px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #05070f;
 }
 
-@media (min-width: 640px) {
-  .hero-globe-video { margin-top: calc(4rem - 3.5cm); }
+.hero-honeycomb__content {
+  padding-top: clamp(5rem, 11vh, 9rem);
+  padding-bottom: clamp(5rem, 12vh, 10rem);
 }
 
-@media (min-width: 768px) {
-  .hero-globe-video { margin-top: calc(5rem - 3.5cm); }
-}
-
-.hero-globe-video__media {
+.hero-honeycomb__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  /* Fade the footage itself into the page background as the glow rises. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 26%, #000 62%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 26%, #000 62%);
+  object-position: center;
+  pointer-events: none;
+  filter: saturate(0.86) contrast(1.08) brightness(0.72);
 }
 
-.hero-globe-video__tint {
+.hero-honeycomb__veil {
   position: absolute;
   inset: 0;
-  background: #ffc83d;
-  mix-blend-mode: color;
-  opacity: 0.34;
-}
-
-.hero-globe-video__fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 7, 15, 0.35) 0%,
-    transparent 52%,
-    transparent 64%,
-    transparent 76%,
-    #05070f 100%
-  );
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 229, 0, 0.09), transparent 38%),
+    linear-gradient(180deg, rgba(5, 7, 15, 0.52) 0%, rgba(5, 7, 15, 0.3) 46%, #05070f 100%);
 }
 
 /* Page container reveal */
