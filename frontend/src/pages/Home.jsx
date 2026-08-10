@@ -481,7 +481,7 @@ export default function Home() {
                 <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="p-5 bg-[#0b0e19] border border-[#242842] rounded-xl">
                     <p className="text-2xl sm:text-3xl font-heading font-bold text-[#ffc83d]">
-                      ₹15Cr+
+                      ₹20L+
                     </p>
                     <p className="mt-2 text-xs text-[#a8abc0]">Revenue tracked</p>
                   </div>
