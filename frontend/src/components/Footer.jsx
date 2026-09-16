@@ -34,7 +34,7 @@ export default function Footer() {
   const busy = status === "loading" || status === "success";
 
   return (
-    <footer className="px-5 py-12 border-t border-[#242842] bg-[#0b0e19]">
+    <footer className="prisma-footer px-5 py-12 border-t border-[#242842] bg-[#0b0e19]">
       <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-8 text-xs">
         <div>
           <div className="flex items-center gap-2">

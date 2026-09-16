@@ -70,6 +70,8 @@ function Hero() {
         <source src={HERO_VIDEO} type="video/mp4" />
         <source src="/videos/honeycomb-matrix.mp4" type="video/mp4" />
       </video>
+      <div className="noise-overlay" aria-hidden="true" />
+      <div className="cinematic-hero__gradient" aria-hidden="true" />
 
       <div className="cinematic-hero__content">
         <h1 id="hero-title" className="cinematic-hero__title animate-fade-rise">
@@ -104,7 +106,8 @@ function Intro() {
 
 function ServicesSection() {
   return (
-    <section className="cinematic-section cinematic-services">
+    <section className="cinematic-section cinematic-services relative">
+      <div className="bg-noise" aria-hidden="true" />
       <div className="cinematic-section__label">02 / What we do</div>
       <Reveal className="cinematic-section__heading">
         <h2 className="cinematic-display">One team.<br /><em>Many ways</em> to move.</h2>
@@ -222,7 +225,7 @@ function Closing() {
 
 export default function ModernHome() {
   return (
-    <main className="cinematic-home">
+    <main className="cinematic-home prisma-page">
       <Hero />
       <Intro />
       <ServicesSection />
