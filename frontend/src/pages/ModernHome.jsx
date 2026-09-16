@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { CONTACT, SERVICES, STATS, TESTIMONIALS, VALUES, WORK } from "../mock/mock";
 
 const HERO_VIDEO = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4";
@@ -32,6 +32,23 @@ function Reveal({ children, className = "", delay = 0 }) {
     >
       {children}
     </motion.div>
+  );
+}
+
+function MotionMarquee() {
+  const reduceMotion = useReducedMotion();
+  const items = ["Buzz Club", "Strategy", "Story", "Growth", "Content", "Campaigns"];
+  const content = [...items, ...items];
+  return (
+    <div className="cinematic-marquee" aria-label="Buzz Club capabilities">
+      <motion.div
+        className="cinematic-marquee__track"
+        animate={reduceMotion ? undefined : { x: ["0%", "-50%"] }}
+        transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+      >
+        {content.map((item, index) => <span key={item + index}>{item}<b aria-hidden="true"><Icon icon="lucide:asterisk" /></b></span>)}
+      </motion.div>
+    </div>
   );
 }
 
@@ -73,13 +90,14 @@ function Intro() {
   return (
     <section className="cinematic-section cinematic-intro">
       <div className="cinematic-section__label">01 / Who we are</div>
-      <div className="cinematic-intro__grid">
+      <Reveal className="cinematic-intro__grid">
         <h2 className="cinematic-display">Attention is <em>earned.</em></h2>
         <div>
           <p className="cinematic-lead">Buzz Club is a full-funnel creative team for ambitious brands that want to be noticed, remembered, and chosen.</p>
           <p className="cinematic-muted">From branding and content creation to social media and digital marketing, we bring strategy, creativity, and execution together to build brands that stand out.</p>
         </div>
-      </div>
+      </Reveal>
+      <MotionMarquee />
     </section>
   );
 }
@@ -88,10 +106,10 @@ function ServicesSection() {
   return (
     <section className="cinematic-section cinematic-services">
       <div className="cinematic-section__label">02 / What we do</div>
-      <div className="cinematic-section__heading">
+      <Reveal className="cinematic-section__heading">
         <h2 className="cinematic-display">One team.<br /><em>Many ways</em> to move.</h2>
         <p className="cinematic-muted">Every engagement is built around your next meaningful move, not a menu of disconnected deliverables.</p>
-      </div>
+      </Reveal>
       <div className="cinematic-list">
         {SERVICES.map((service) => (
           <Reveal key={service.id} className="cinematic-list__row">
@@ -114,10 +132,10 @@ function WorkSection() {
   return (
     <section className="cinematic-section cinematic-work">
       <div className="cinematic-section__label">03 / Selected work</div>
-      <div className="cinematic-section__heading">
+      <Reveal className="cinematic-section__heading">
         <h2 className="cinematic-display">Make work<br /><em>people feel.</em></h2>
         <p className="cinematic-muted">Real partnerships with education, hospitality, heritage, and growth-minded brands.</p>
-      </div>
+      </Reveal>
       <div className="cinematic-work__grid">
         {WORK.map((item, index) => (
           <Reveal key={item.id} className={"cinematic-work-card cinematic-work-card--" + (index + 1)} delay={index * 0.06}>
@@ -145,9 +163,9 @@ function ProofSection() {
   return (
     <section className="cinematic-section cinematic-proof">
       <div className="cinematic-section__label">04 / The signal</div>
-      <div className="cinematic-proof__heading">
+      <Reveal className="cinematic-proof__heading">
         <h2 className="cinematic-display">Good work leaves<br /><em>a signal.</em></h2>
-      </div>
+      </Reveal>
       <div className="cinematic-stats">
         {STATS.map((stat, index) => (
           <Reveal className="cinematic-stat" key={stat.label} delay={index * 0.05}>
@@ -170,10 +188,10 @@ function ValuesSection() {
   return (
     <section className="cinematic-section cinematic-values">
       <div className="cinematic-section__label">05 / What we stand for</div>
-      <div className="cinematic-section__heading">
+      <Reveal className="cinematic-section__heading">
         <h2 className="cinematic-display">Create with<br /><em>purpose.</em></h2>
         <p className="cinematic-muted">Creativity with a reason behind it, strategy that starts with the bigger picture, and a team that works beside you.</p>
-      </div>
+      </Reveal>
       <div className="cinematic-values__grid">
         {VALUES.slice(0, 4).map((value, index) => (
           <Reveal key={value.title} className="cinematic-value" delay={index * 0.06}>
@@ -190,14 +208,14 @@ function ValuesSection() {
 function Closing() {
   return (
     <section className="cinematic-closing">
-      <div className="cinematic-closing__inner">
+      <Reveal className="cinematic-closing__inner">
         <img src="/brand/buzz-club-logo.jpg" alt="Buzz Club" />
         <span>06 / Next chapter</span>
         <h2 className="cinematic-display">Let&apos;s make<br /><em>it happen.</em></h2>
         <p>Tell us where you want to go. We&apos;ll bring the momentum and strategic expertise to get you there.</p>
         <GlassButton>Start a conversation</GlassButton>
         <small>{CONTACT.emailGeneral} · {CONTACT.phone}</small>
-      </div>
+      </Reveal>
     </section>
   );
 }
