@@ -1104,3 +1104,10 @@ body:has(.cinematic-home) .App {
 .cinematic-button__icon { width: 2.7rem; height: 2.7rem; background: rgba(255,255,255,.1); color: var(--cinematic-fg); }
 .cinematic-button:hover, .cinematic-button:focus-visible { background: rgba(255,255,255,.08); }
 .cinematic-button:hover .cinematic-button__icon, .cinematic-button:focus-visible .cinematic-button__icon { background: rgba(255,255,255,.18); color: var(--cinematic-fg); }
+
+/* Preserve the complete source frame; never crop or stretch the hero video. */
+.cinematic-hero__video {
+  object-fit: contain;
+  object-position: center center;
+  background: var(--cinematic-bg);
+}
