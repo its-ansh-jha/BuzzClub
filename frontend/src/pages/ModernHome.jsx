@@ -45,7 +45,6 @@ function Hero() {
         muted
         playsInline
         preload="auto"
-        poster="/brand/buzz-club-logo.jpg"
         disablePictureInPicture
         controlsList="nodownload nofullscreen noremoteplayback"
         onContextMenu={(event) => event.preventDefault()}
@@ -56,13 +55,8 @@ function Hero() {
       </video>
 
       <div className="cinematic-hero__content">
-        <p className="cinematic-kicker animate-fade-rise">
-          <span className="cinematic-kicker__dot" aria-hidden="true" />
-          Buzz Club · Full-funnel marketing for ambitious brands
-        </p>
         <h1 id="hero-title" className="cinematic-hero__title animate-fade-rise">
-          Make your <em>brand</em><br />
-          <span>impossible to ignore.</span>
+          Make your <em>brand</em> <span>impossible to ignore.</span>
         </h1>
         <p className="cinematic-hero__subtitle animate-fade-rise-delay">
           We build the systems, stories, and campaigns that turn attention into measurable growth.
@@ -70,12 +64,6 @@ function Hero() {
         <div className="animate-fade-rise-delay-2">
           <GlassButton>Start a conversation</GlassButton>
         </div>
-      </div>
-
-      <div className="cinematic-hero__footer" aria-hidden="true">
-        <span>Independent creative studio</span>
-        <span>Scroll to explore <i /></span>
-        <span>01 / 06</span>
       </div>
     </section>
   );

@@ -1086,3 +1086,21 @@ body:has(.cinematic-home) .App {
   .cinematic-hero__footer i { animation: none; }
   .cinematic-nav__cta, .cinematic-button, .cinematic-button__icon, .cinematic-list__link, .cinematic-list__link > svg, .cinematic-work-card__media img, .cinematic-work-card__media > b { transition: none; }
 }
+
+/* Exact prompt alignment: quiet glass navigation, no poster artwork, and a centered cinematic hero. */
+.cinematic-nav__wordmark { display: inline-flex; align-items: flex-start; font-family: var(--font-display); font-size: 1.95rem; font-weight: 400; letter-spacing: -.035em; line-height: .95; }
+.cinematic-nav__wordmark sup { margin-left: .14rem; font-family: var(--font-body); font-size: .48em; line-height: 1; }
+.cinematic-nav__brand img { display: none; }
+.cinematic-nav__cta { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.01); }
+.cinematic-nav__cta:hover, .cinematic-nav__cta:focus-visible { border-color: rgba(255,255,255,.44); background: rgba(255,255,255,.07); }
+.cinematic-nav__cta svg { color: var(--cinematic-fg); }
+.cinematic-hero__video { background: var(--cinematic-bg); filter: brightness(.68) saturate(.84); }
+.cinematic-hero__content { max-width: 1280px; padding-top: 8rem; padding-bottom: 10rem; }
+.cinematic-hero__title { max-width: 1120px; margin-top: 0; font-size: clamp(3.7rem, 8.4vw, 9rem); line-height: .95; }
+.cinematic-hero__title em { color: var(--cinematic-muted); }
+.cinematic-hero__title span { color: var(--cinematic-muted); }
+.cinematic-hero__subtitle { max-width: 40rem; margin-top: 2rem; color: var(--cinematic-muted); font-size: clamp(1rem, 1.45vw, 1.18rem); }
+.cinematic-button { min-height: 3.8rem; padding: .55rem .65rem .55rem 3.5rem; background: rgba(255,255,255,.01); }
+.cinematic-button__icon { width: 2.7rem; height: 2.7rem; background: rgba(255,255,255,.1); color: var(--cinematic-fg); }
+.cinematic-button:hover, .cinematic-button:focus-visible { background: rgba(255,255,255,.08); }
+.cinematic-button:hover .cinematic-button__icon, .cinematic-button:focus-visible .cinematic-button__icon { background: rgba(255,255,255,.18); color: var(--cinematic-fg); }

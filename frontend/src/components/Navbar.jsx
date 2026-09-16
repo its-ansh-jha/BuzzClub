@@ -30,8 +30,7 @@ function CinematicNavigation({ open, setOpen }) {
     >
       <div className="cinematic-nav">
         <Link to="/" className="cinematic-nav__brand" onClick={() => setOpen(false)}>
-          <img src="/brand/buzz-club-logo.jpg" alt="Buzz Club" />
-          <span>Buzz Club</span>
+          <span className="cinematic-nav__wordmark">Buzz Club<sup>®</sup></span>
         </Link>
 
         <nav className="cinematic-nav__links" aria-label="Primary navigation">
