@@ -1,96 +1,229 @@
-import React, { useRef } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useAnimationFrame } from "framer-motion";
-import { CONTACT, LOGO_URL, SERVICES, STATS, TESTIMONIALS, VALUES, WORK } from "../mock/mock";
+import { motion } from "framer-motion";
+import { CONTACT, SERVICES, STATS, TESTIMONIALS, VALUES, WORK } from "../mock/mock";
 
-const ease = [0.22, 1, 0.36, 1];
-const reveal = { hidden: { opacity: 0, y: 40, filter: "blur(12px)" }, show: { opacity: 1, y: 0, filter: "blur(0px)" } };
+const HERO_VIDEO = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4";
 
-function MagneticLink({ children, to = "/contact", dark = false }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 260, damping: 18 });
-  const springY = useSpring(y, { stiffness: 260, damping: 18 });
-  const handleMove = (event) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    x.set((event.clientX - (box.left + box.width / 2)) * 0.16);
-    y.set((event.clientY - (box.top + box.height / 2)) * 0.16);
-  };
-  const reset = () => { x.set(0); y.set(0); };
-  return <motion.div style={{ x: springX, y: springY }} onMouseMove={handleMove} onMouseLeave={reset}>
-    <Link to={to} className={dark ? "studio-button studio-button--dark" : "studio-button"}>
-      <span>{children}</span><span className="studio-button__circle"><Icon icon="lucide:arrow-up-right" /></span>
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function GlassButton({ children, to = "/contact", className = "" }) {
+  return (
+    <Link to={to} className={"cinematic-glass cinematic-button " + className}>
+      <span>{children}</span>
+      <span className="cinematic-button__icon" aria-hidden="true"><Icon icon="lucide:arrow-up-right" /></span>
     </Link>
-  </motion.div>;
+  );
 }
 
-function ScrollMarquee({ items, reverse = false }) {
-  const track = useRef(null);
-  const x = useMotionValue(0);
-  const velocity = useMotionValue(0);
-  useAnimationFrame((_, delta) => {
-    const speed = reverse ? -0.055 : 0.055;
-    const next = x.get() + speed * delta + velocity.get() * 0.012;
-    x.set(next % 50);
-    velocity.set(velocity.get() * 0.92);
-  });
-  return <div className="studio-marquee" aria-hidden="true"><motion.div ref={track} className="studio-marquee__track" style={{ x: useTransform(x, (value) => value + "%") }}>{[...items, ...items].map((item, index) => <span key={item + "-" + index}>{item}<b>✳</b></span>)}</motion.div></div>;
-}
-
-function RevealText({ children, className = "" }) {
-  return <motion.div className={className} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-120px" }} variants={reveal} transition={{ duration: 0.9, ease }}>{children}</motion.div>;
-}
-
-function StudioNav() {
-  return <div className="studio-hero__utility"><span>Independent creative studio</span><span className="studio-hero__scroll"><i /> Scroll to explore</span></div>;
+function Reveal({ children, className = "", delay = 0 }) {
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.18 }}
+      variants={fadeUp}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 function Hero() {
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const mediaY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  return <section ref={heroRef} className="studio-hero">
-    <motion.video style={{ y: mediaY, scale: mediaScale }} className="studio-hero__media" autoPlay muted playsInline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" onContextMenu={(event) => event.preventDefault()} aria-hidden="true"><source src="/videos/honeycomb-matrix.mp4" type="video/mp4" /></motion.video>
-    <div className="studio-hero__wash" /><div className="studio-hero__grid" aria-hidden="true" /><StudioNav />
-    <motion.div style={{ y: titleY }} className="studio-hero__copy">
-      <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.8, ease }} className="studio-kicker"><span>●</span> Buzz Club / Patna, India / 2026</motion.div>
-      <motion.h1 initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.11 } } }} className="studio-display studio-hero__title">
-        {["Make", "your", "brand"].map((word) => <motion.span key={word} variants={reveal} transition={{ duration: 0.8, ease }}>{word}</motion.span>)}
-        <motion.span variants={reveal} transition={{ duration: 0.8, ease }} className="studio-display__accent">impossible to ignore.</motion.span>
-      </motion.h1>
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.8, ease }} className="studio-hero__footer"><p>We build the systems, stories and campaigns that turn attention into measurable growth.</p><MagneticLink>Start a conversation</MagneticLink></motion.div>
-    </motion.div>
-    <div className="studio-hero__counter">01 <span>/ 06</span></div>
-  </section>;
+  return (
+    <section className="cinematic-hero" aria-labelledby="hero-title">
+      <video
+        className="cinematic-hero__video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        poster="/brand/buzz-club-logo.jpg"
+        disablePictureInPicture
+        controlsList="nodownload nofullscreen noremoteplayback"
+        onContextMenu={(event) => event.preventDefault()}
+        aria-hidden="true"
+      >
+        <source src={HERO_VIDEO} type="video/mp4" />
+        <source src="/videos/honeycomb-matrix.mp4" type="video/mp4" />
+      </video>
+
+      <div className="cinematic-hero__content">
+        <p className="cinematic-kicker animate-fade-rise">
+          <span className="cinematic-kicker__dot" aria-hidden="true" />
+          Buzz Club · Full-funnel marketing for ambitious brands
+        </p>
+        <h1 id="hero-title" className="cinematic-hero__title animate-fade-rise">
+          Make your <em>brand</em><br />
+          <span>impossible to ignore.</span>
+        </h1>
+        <p className="cinematic-hero__subtitle animate-fade-rise-delay">
+          We build the systems, stories, and campaigns that turn attention into measurable growth.
+        </p>
+        <div className="animate-fade-rise-delay-2">
+          <GlassButton>Start a conversation</GlassButton>
+        </div>
+      </div>
+
+      <div className="cinematic-hero__footer" aria-hidden="true">
+        <span>Independent creative studio</span>
+        <span>Scroll to explore <i /></span>
+        <span>01 / 06</span>
+      </div>
+    </section>
+  );
 }
 
 function Intro() {
-  return <section className="studio-intro"><RevealText className="studio-intro__statement">Buzz Club is a full-funnel creative team for ambitious brands that want to be <em>noticed, remembered and chosen.</em></RevealText><div className="studio-intro__meta"><span>01 / Who we are</span><p>From branding and content creation to social media and digital marketing, we bring strategy, creativity and execution together.</p></div><ScrollMarquee items={["Strategy", "Content", "Social", "Production", "Design", "Growth"]} /></section>;
+  return (
+    <section className="cinematic-section cinematic-intro">
+      <div className="cinematic-section__label">01 / Who we are</div>
+      <div className="cinematic-intro__grid">
+        <h2 className="cinematic-display">Attention is <em>earned.</em></h2>
+        <div>
+          <p className="cinematic-lead">Buzz Club is a full-funnel creative team for ambitious brands that want to be noticed, remembered, and chosen.</p>
+          <p className="cinematic-muted">From branding and content creation to social media and digital marketing, we bring strategy, creativity, and execution together to build brands that stand out.</p>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-function ServicesRail() {
-  return <section className="studio-services"><div className="studio-section-head"><span>02 / What we do</span><h2 className="studio-display">One team.<br /><i>Many ways</i> to move.</h2><p>Every engagement is built around your next meaningful move, not a menu of disconnected deliverables.</p></div><div className="studio-services__list">{SERVICES.map((service) => <RevealText key={service.id} className="studio-service-row"><span className="studio-service-row__number">{service.id}</span><div><Link to={"/services/" + service.slug}><h3>{service.title}</h3><p>{service.tagline}</p></Link></div><span className="studio-service-row__arrow"><Icon icon="lucide:arrow-up-right" /></span></RevealText>)}</div></section>;
+function ServicesSection() {
+  return (
+    <section className="cinematic-section cinematic-services">
+      <div className="cinematic-section__label">02 / What we do</div>
+      <div className="cinematic-section__heading">
+        <h2 className="cinematic-display">One team.<br /><em>Many ways</em> to move.</h2>
+        <p className="cinematic-muted">Every engagement is built around your next meaningful move, not a menu of disconnected deliverables.</p>
+      </div>
+      <div className="cinematic-list">
+        {SERVICES.map((service) => (
+          <Reveal key={service.id} className="cinematic-list__row">
+            <span className="cinematic-list__number">{service.id}</span>
+            <Link to={"/services/" + service.slug} className="cinematic-list__link">
+              <span>
+                <strong>{service.title}</strong>
+                <small>{service.tagline}</small>
+              </span>
+              <Icon icon="lucide:arrow-up-right" aria-hidden="true" />
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
 }
 
-function WorkWall() {
-  return <section className="studio-work"><div className="studio-section-head"><span>03 / Selected work</span><h2 className="studio-display">Work that <i>moves</i><br />people.</h2><p>Real partnerships with education, hospitality and heritage brands.</p></div><div className="studio-work__wall">{WORK.map((item, index) => <RevealText key={item.id} className={"studio-work-card studio-work-card--" + (index + 1)}><Link to={"/work/" + item.slug}><div className="studio-work-card__image"><img src={item.image} alt={item.client + " project"} loading="lazy" /><span>{item.category}</span><b><Icon icon="lucide:arrow-up-right" /></b></div><div className="studio-work-card__caption"><span>{item.client}</span><h3>{item.title}</h3></div></Link></RevealText>)}</div><div className="studio-work__more"><MagneticLink to="/work" dark>View all work</MagneticLink></div></section>;
+function WorkSection() {
+  return (
+    <section className="cinematic-section cinematic-work">
+      <div className="cinematic-section__label">03 / Selected work</div>
+      <div className="cinematic-section__heading">
+        <h2 className="cinematic-display">Make work<br /><em>people feel.</em></h2>
+        <p className="cinematic-muted">Real partnerships with education, hospitality, heritage, and growth-minded brands.</p>
+      </div>
+      <div className="cinematic-work__grid">
+        {WORK.map((item, index) => (
+          <Reveal key={item.id} className={"cinematic-work-card cinematic-work-card--" + (index + 1)} delay={index * 0.06}>
+            <Link to={"/work/" + item.slug}>
+              <div className="cinematic-work-card__media">
+                <img src={item.image} alt={item.client + " project"} loading="lazy" />
+                <span>{item.category}</span>
+                <b aria-hidden="true"><Icon icon="lucide:arrow-up-right" /></b>
+              </div>
+              <div className="cinematic-work-card__caption">
+                <strong>{item.client}</strong>
+                <span>{item.title}</span>
+              </div>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+      <div className="cinematic-centered-link"><Link to="/work">View all work <Icon icon="lucide:arrow-up-right" /></Link></div>
+    </section>
+  );
 }
 
-function Impact() {
-  return <section className="studio-impact"><div className="studio-section-head"><span>04 / The signal</span><h2 className="studio-display">Good work leaves<br /><i>a signal.</i></h2></div><div className="studio-impact__stats">{STATS.map((stat, index) => <RevealText key={stat.label} className="studio-impact__stat"><span>0{index + 1}</span><strong>{stat.number}{stat.suffix}</strong><p>{stat.label}</p></RevealText>)}</div><div className="studio-impact__quote"><span>“</span><p>{TESTIMONIALS[0]?.reviews[0]}</p><small>{TESTIMONIALS[0]?.company} / Client partner</small></div></section>;
+function ProofSection() {
+  const quote = TESTIMONIALS[0];
+  return (
+    <section className="cinematic-section cinematic-proof">
+      <div className="cinematic-section__label">04 / The signal</div>
+      <div className="cinematic-proof__heading">
+        <h2 className="cinematic-display">Good work leaves<br /><em>a signal.</em></h2>
+      </div>
+      <div className="cinematic-stats">
+        {STATS.map((stat, index) => (
+          <Reveal className="cinematic-stat" key={stat.label} delay={index * 0.05}>
+            <span>0{index + 1}</span>
+            <strong>{stat.number}{stat.suffix}</strong>
+            <small>{stat.label}</small>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="cinematic-quote">
+        <span className="cinematic-quote__mark">“</span>
+        <blockquote>{quote && quote.reviews[0]}</blockquote>
+        <cite>{quote && quote.company} · Client partner</cite>
+      </Reveal>
+    </section>
+  );
 }
 
-function Values() {
-  return <section className="studio-values"><div className="studio-section-head"><span>05 / How we think</span><h2 className="studio-display">Make it matter.</h2></div><div className="studio-values__grid">{VALUES.slice(0, 4).map((value, index) => <RevealText key={value.title} className="studio-value"><span>0{index + 1}</span><h3>{value.title}</h3><p>{value.text}</p></RevealText>)}</div></section>;
+function ValuesSection() {
+  return (
+    <section className="cinematic-section cinematic-values">
+      <div className="cinematic-section__label">05 / What we stand for</div>
+      <div className="cinematic-section__heading">
+        <h2 className="cinematic-display">Create with<br /><em>purpose.</em></h2>
+        <p className="cinematic-muted">Creativity with a reason behind it, strategy that starts with the bigger picture, and a team that works beside you.</p>
+      </div>
+      <div className="cinematic-values__grid">
+        {VALUES.slice(0, 4).map((value, index) => (
+          <Reveal key={value.title} className="cinematic-value" delay={index * 0.06}>
+            <span>0{index + 1}</span>
+            <h3>{value.title}</h3>
+            <p>{value.text}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 function Closing() {
-  return <section className="studio-closing"><div className="studio-closing__orb" /><div className="studio-closing__content"><img src={LOGO_URL} alt="Buzz Club" /><span>06 / Next chapter</span><h2 className="studio-display">Let&apos;s make<br /><i>some noise.</i></h2><p>Tell us where you want to go. We&apos;ll bring the momentum and strategic expertise to get you there.</p><MagneticLink>Start a conversation</MagneticLink><small>{CONTACT.emailGeneral} · {CONTACT.phone}</small></div></section>;
+  return (
+    <section className="cinematic-closing">
+      <div className="cinematic-closing__inner">
+        <img src="/brand/buzz-club-logo.jpg" alt="Buzz Club" />
+        <span>06 / Next chapter</span>
+        <h2 className="cinematic-display">Let&apos;s make<br /><em>it happen.</em></h2>
+        <p>Tell us where you want to go. We&apos;ll bring the momentum and strategic expertise to get you there.</p>
+        <GlassButton>Start a conversation</GlassButton>
+        <small>{CONTACT.emailGeneral} · {CONTACT.phone}</small>
+      </div>
+    </section>
+  );
 }
 
 export default function ModernHome() {
-  return <main className="studio-home"><Hero /><Intro /><ServicesRail /><WorkWall /><Impact /><Values /><Closing /></main>;
+  return (
+    <main className="cinematic-home">
+      <Hero />
+      <Intro />
+      <ServicesSection />
+      <WorkSection />
+      <ProofSection />
+      <ValuesSection />
+      <Closing />
+    </main>
+  );
 }
