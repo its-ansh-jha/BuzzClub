@@ -4,8 +4,6 @@ import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { CONTACT } from "../mock/mock";
 
-const BUDGETS = ["< \u20b95L", "\u20b95L \u2013 \u20b915L", "\u20b915L \u2013 \u20b950L", "\u20b950L+"];
-
 function Header() {
   return (
     <section className="section pb-6">
@@ -16,7 +14,8 @@ function Header() {
           <span className="text-[#ffc83d]">some noise.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
-          Tell us what you're working on. We reply to every enquiry within one business day — usually with too many questions.
+          Tell us what you're working on. We reply to every enquiry within one
+          business day — usually with too many questions.
         </p>
       </Reveal>
     </section>
@@ -28,7 +27,6 @@ function Form() {
     name: "",
     email: "",
     company: "",
-    budget: "",
     message: "",
   });
   const [sent, setSent] = useState(false);
@@ -42,15 +40,20 @@ function Form() {
     try {
       const response = await fetch("https://formspree.io/f/xkjwnepd", {
         method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({ ...form, _subject: "New Buzz Club enquiry" }),
       });
       if (!response.ok) throw new Error("Form submission failed");
       setSent(true);
-      setForm({ name: "", email: "", company: "", budget: "", message: "" });
+      setForm({ name: "", email: "", company: "", message: "" });
       setTimeout(() => setSent(false), 6000);
     } catch {
-      setError("We couldn't send that just now. Please try again or email us directly.");
+      setError(
+        "We couldn't send that just now. Please try again or email us directly.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -63,9 +66,14 @@ function Form() {
           <form onSubmit={onSubmit} className="space-y-8">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <label className="eyebrow block mb-3">Your name</label>
+                <label htmlFor="contact-name" className="eyebrow block mb-3">
+                  Your name
+                </label>
                 <input
                   required
+                  id="contact-name"
+                  name="name"
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
@@ -73,10 +81,15 @@ function Form() {
                 />
               </div>
               <div>
-                <label className="eyebrow block mb-3">Your email</label>
+                <label htmlFor="contact-email" className="eyebrow block mb-3">
+                  Your email
+                </label>
                 <input
                   required
                   type="email"
+                  id="contact-email"
+                  name="email"
+                  autoComplete="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
@@ -85,8 +98,13 @@ function Form() {
               </div>
             </div>
             <div>
-              <label className="eyebrow block mb-3">Company</label>
+              <label htmlFor="contact-company" className="eyebrow block mb-3">
+                Company
+              </label>
               <input
+                id="contact-company"
+                name="company"
+                autoComplete="organization"
                 value={form.company}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
                 className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
@@ -95,30 +113,14 @@ function Form() {
             </div>
 
             <div>
-              <label className="eyebrow block mb-4">Rough budget</label>
-              <div className="flex flex-wrap gap-2">
-                {BUDGETS.map((b) => (
-                  <button
-                    key={b}
-                    type="button"
-                    onClick={() => setForm({ ...form, budget: b })}
-                    className={`px-4 py-2 rounded-full text-sm border transition-colors ${
-                      form.budget === b
-                        ? "bg-[#ffc83d] text-white border-[#ffc83d]"
-                        : "border-[#242842] text-white/70 hover:border-white/40"
-                    }`}
-                  >
-                    {b}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="eyebrow block mb-3">Tell us about the project</label>
+              <label htmlFor="contact-message" className="eyebrow block mb-3">
+                Tell us about the project
+              </label>
               <textarea
                 required
                 rows={5}
+                id="contact-message"
+                name="message"
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors resize-none"
@@ -126,14 +128,31 @@ function Form() {
               />
             </div>
 
-            <div className="flex items-center gap-4">
-              <button type="submit" disabled={isSubmitting} className="btn-primary disabled:opacity-60">
-                Send enquiry <ArrowUpRight size={16} />
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                disabled={isSubmitting || sent}
+                className="btn-primary disabled:opacity-60"
+              >
+                {isSubmitting
+                  ? "Sending…"
+                  : sent
+                    ? "Message sent"
+                    : "Send enquiry"}{" "}
+                <ArrowUpRight size={16} />
               </button>
-              {error && <div className="text-red-300 text-sm">{error}</div>}
+              {error && (
+                <div role="alert" className="text-red-300 text-sm">
+                  {error}
+                </div>
+              )}
               {sent && (
-                <div className="inline-flex items-center gap-2 text-[#ffc83d]">
-                  <Check size={16} /> Got it — we'll be in touch within a business day.
+                <div
+                  role="status"
+                  className="inline-flex items-center gap-2 text-[#ffc83d]"
+                >
+                  <Check size={16} /> Got it — we'll be in touch within a
+                  business day.
                 </div>
               )}
             </div>
@@ -188,7 +207,9 @@ function Form() {
                   <div>
                     <div className="font-medium">{a.city}</div>
                     {a.lines.map((l) => (
-                      <div key={l} className="text-white/60 text-sm">{l}</div>
+                      <div key={l} className="text-white/60 text-sm">
+                        {l}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -197,7 +218,9 @@ function Form() {
                 <div className="w-9 h-9 rounded-full bg-[#ffc83d]/10 flex items-center justify-center shrink-0">
                   <Phone size={14} className="text-[#ffc83d]" />
                 </div>
-                <div className="text-white/80">{CONTACT.phone}</div>
+                <a href="tel:+916203008542" className="text-white/80">
+                  {CONTACT.phone}
+                </a>
               </div>
             </div>
           </div>

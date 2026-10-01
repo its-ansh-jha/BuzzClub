@@ -1,124 +1,103 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Icon } from "@iconify/react";
-import { motion } from "framer-motion";
-import { LOGO_URL, NAV_LINKS } from "../mock/mock";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { NAV_LINKS } from "../mock/mock";
 
-const HOME_SECTIONS = [
-  { id: "approach", label: "Approach" },
-  { id: "results", label: "Results" },
-  { id: "faq", label: "FAQ" },
-];
-
-const PAGES = NAV_LINKS.filter((l) => l.path !== "/" && l.path !== "/contact");
-
+const links = NAV_LINKS.filter(
+  (link) => link.path !== "/" && link.path !== "/contact",
+);
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  const scrollTo = (e, id) => {
-    e.preventDefault();
+  const toggle = useRef(null);
+  useEffect(() => {
     setOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
-    <motion.header
-      className="px-5 py-4 sm:py-5 border-b border-[#242842] sticky top-0 bg-[#05070f]/85 backdrop-blur-md z-40"
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-    >
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
-          <span className="w-10 h-10 rounded-xl bg-black flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
-            <img src={LOGO_URL} alt="Buzz Club" className="w-full h-full object-contain" />
-          </span>
-          <span className="brand-wordmark">Buzz Club</span>
-        </Link>
-
-        <nav className="hidden lg:flex items-center gap-6 text-xs text-[#a8abc0] font-medium">
-          {PAGES.map((l) => (
-            <Link
-              key={l.path}
-              to={l.path}
-              className={
-                pathname.startsWith(l.path)
-                  ? "text-[#f8f7ff] transition-colors"
-                  : "hover:text-[#f8f7ff] transition-colors"
-              }
-            >
-              {l.label}
-            </Link>
-          ))}
-          {isHome && (
-            <>
-              <span className="w-px h-4 bg-[#242842]" />
-              <a href="#approach" onClick={(e) => scrollTo(e, "approach")} className="hover:text-[#f8f7ff] transition-colors">Approach</a>
-              <a href="#faq" onClick={(e) => scrollTo(e, "faq")} className="hover:text-[#f8f7ff] transition-colors">FAQ</a>
-            </>
-          )}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            to="/contact"
-            className="hidden sm:inline-flex min-h-11 px-4 sm:px-5 rounded-lg bg-[#f8f7ff] text-[#05070f] text-sm font-semibold hover:bg-white transition-all duration-300 hover:shadow-lg hover:shadow-white/20 items-center"
-          >
-            Get in touch
+    <>
+      <a className="studio-skip" href="#main-content">
+        Skip to content
+      </a>
+      <header className="studio-nav">
+        <div className="studio-container studio-nav-inner">
+          <Link className="studio-brand" to="/" aria-label="Buzz Club home">
+            <img
+              src="/brand/buzz-club-logo.jpg"
+              alt=""
+              width="40"
+              height="40"
+            />
+            <span>
+              BUZZ<span>CLUB®</span>
+            </span>
           </Link>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-lg border border-[#242842] text-[#f8f7ff]"
-            aria-label="Toggle menu"
-          >
-            <Icon icon={open ? "lucide:x" : "lucide:menu"} className="w-5 h-5" />
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <div className="lg:hidden mt-4 pt-4 border-t border-[#242842] animate-bcfade">
-          <div className="max-w-6xl mx-auto flex flex-col gap-1">
-            {PAGES.map((l) => (
+          <nav className="studio-desktop-nav" aria-label="Main navigation">
+            {links.map((link) => (
               <Link
-                key={l.path}
-                to={l.path}
-                onClick={() => setOpen(false)}
-                className="py-3 text-sm text-[#f8f7ff] hover:text-[#ffc83d] transition-colors"
+                key={link.path}
+                to={link.path}
+                aria-current={
+                  pathname.startsWith(link.path) ? "page" : undefined
+                }
               >
-                {l.label}
+                {link.label}
+                <span />
               </Link>
             ))}
-            {isHome && (
-              <>
-                <div className="h-px bg-[#242842] my-2" />
-                {HOME_SECTIONS.map((l) => (
-                  <a
-                    key={l.id}
-                    href={`#${l.id}`}
-                    onClick={(e) => scrollTo(e, l.id)}
-                    className="py-3 text-sm text-[#a8abc0] hover:text-[#f8f7ff] transition-colors"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </>
-            )}
-            <Link
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className="mt-3 min-h-11 rounded-lg bg-[#f8f7ff] text-[#05070f] text-sm font-semibold w-full sm:hidden flex items-center justify-center"
-            >
-              Get in touch
+          </nav>
+          <div className="studio-nav-actions">
+            <Link to="/contact" className="studio-nav-contact">
+              Let’s talk <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
+            <button
+              ref={toggle}
+              className="studio-menu-toggle"
+              onClick={() => setOpen(!open)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="studio-mobile-menu"
+            >
+              {open ? <X /> : <Menu />}
+            </button>
           </div>
         </div>
-      )}
-    </motion.header>
+        {open && (
+          <nav
+            id="studio-mobile-menu"
+            className="studio-mobile-menu"
+            aria-label="Mobile navigation"
+          >
+            {[...links, { path: "/contact", label: "Let’s talk" }].map(
+              (link, i) => (
+                <Link
+                  to={link.path}
+                  key={link.path}
+                  onClick={() => setOpen(false)}
+                  aria-current={
+                    pathname.startsWith(link.path) ? "page" : undefined
+                  }
+                >
+                  <span>0{i + 1}</span>
+                  {link.label}
+                  <ArrowUpRight />
+                </Link>
+              ),
+            )}
+            <p>Independent minds. Collective impact.</p>
+          </nav>
+        )}
+      </header>
+    </>
   );
 }

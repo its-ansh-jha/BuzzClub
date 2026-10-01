@@ -1,4 +1,5 @@
 import React from "react";
+import ClientLogo from "../components/ClientLogo";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 import PageShell from "../components/PageShell";
@@ -23,12 +24,14 @@ function Hero({ project, detail }) {
           <span className="text-white/50 text-sm">{project.year}</span>
         </div>
         <h1 className="heading-xl mt-6 max-w-5xl">{project.title}</h1>
-        <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">{detail.summary}</p>
+        <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
+          {detail.summary}
+        </p>
       </Reveal>
 
       <Reveal delay={0.08}>
         <div className="relative aspect-square w-full max-w-md mx-auto rounded-[32px] overflow-hidden bg-white mt-14">
-          <img
+          <ClientLogo
             src={project.image}
             alt={project.client}
             className="absolute inset-0 w-full h-full object-contain p-3"
@@ -51,7 +54,9 @@ function Meta({ detail }) {
           <div className="eyebrow">Services</div>
           <div className="flex flex-wrap gap-2 mt-3">
             {detail.services.map((s) => (
-              <span key={s} className="chip">{s}</span>
+              <span key={s} className="chip">
+                {s}
+              </span>
             ))}
           </div>
         </Reveal>
@@ -80,7 +85,9 @@ function Narrative({ detail }) {
             <div className="md:col-span-4">
               <div className="eyebrow">{b.label}</div>
             </div>
-            <p className="md:col-span-8 text-white/75 text-lg leading-relaxed">{b.text}</p>
+            <p className="md:col-span-8 text-white/75 text-lg leading-relaxed">
+              {b.text}
+            </p>
           </div>
         </Reveal>
       ))}
@@ -93,14 +100,20 @@ function Results({ detail }) {
     <section className="section pt-0">
       <Reveal>
         <div className="eyebrow">Results</div>
-        <h2 className="heading-lg mt-6 max-w-3xl">The numbers that mattered.</h2>
+        <h2 className="heading-lg mt-6 max-w-3xl">
+          The numbers that mattered.
+        </h2>
       </Reveal>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
         {detail.results.map((r, i) => (
           <Reveal key={r.label} delay={i * 0.06}>
             <div className="rounded-3xl border border-[#242842] bg-[#0b0e19] p-8 h-full">
-              <div className="font-display text-4xl md:text-5xl text-[#ffc83d]">{r.value}</div>
-              <div className="text-white/60 mt-3 text-sm leading-relaxed">{r.label}</div>
+              <div className="font-display text-4xl md:text-5xl text-[#ffc83d]">
+                {r.value}
+              </div>
+              <div className="text-white/60 mt-3 text-sm leading-relaxed">
+                {r.label}
+              </div>
             </div>
           </Reveal>
         ))}
@@ -115,17 +128,22 @@ function NextProject({ current }) {
   return (
     <section className="section pt-0">
       <Reveal>
-        <Link to={`/work/${next.slug}`} className="group block rounded-[32px] overflow-hidden relative aspect-[16/9] md:aspect-[16/6]">
-          <img
+        <Link
+          to={`/work/${next.slug}`}
+          className="group block rounded-[32px] overflow-hidden relative aspect-[16/9] md:aspect-[16/6]"
+        >
+          <ClientLogo
             src={next.image}
             alt={next.client}
-            className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform [transition-duration:800ms]"
+            className="absolute inset-0 w-full h-full object-contain bg-white p-8 transition-transform [transition-duration:800ms]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
           <div className="absolute inset-x-8 bottom-8 flex items-end justify-between gap-6">
             <div>
               <div className="eyebrow">Next project</div>
-              <div className="font-display text-2xl md:text-4xl mt-3 max-w-2xl">{next.title}</div>
+              <div className="font-display text-2xl md:text-4xl mt-3 max-w-2xl">
+                {next.title}
+              </div>
               <div className="text-white/60 mt-2">{next.client}</div>
             </div>
             <div className="shrink-0 w-14 h-14 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-[#ffc83d] group-hover:border-[#ffc83d] group-hover:text-white transition-all">

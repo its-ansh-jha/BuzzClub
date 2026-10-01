@@ -1,13 +1,15 @@
 import React from "react";
-import { motion } from "framer-motion";
-
+import { motion, useReducedMotion } from "framer-motion";
 export default function PageShell({ children }) {
+  const reduced = useReducedMotion();
   return (
     <motion.main
-      initial={{ opacity: 0, y: 10 }}
+      id="main-content"
+      className="studio-interior"
+      initial={reduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.28, ease: [0.22, 0.61, 0.36, 1] }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0 : 0.25 }}
     >
       {children}
     </motion.main>

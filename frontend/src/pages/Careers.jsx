@@ -15,8 +15,9 @@ function Header() {
           <span className="text-[#ffc83d]">of your career.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
-          We're not for everyone. We're small on purpose, high-standards on purpose, and honest to the point of awkward.
-          If that reads like your kind of studio, keep scrolling.
+          We're not for everyone. We're small on purpose, high-standards on
+          purpose, and honest to the point of awkward. If that reads like your
+          kind of studio, keep scrolling.
         </p>
       </Reveal>
     </section>
@@ -31,17 +32,26 @@ function Perks() {
           <div className="eyebrow">Life at BuzzClub</div>
           <h2 className="heading-lg mt-4">The people behind the creative.</h2>
           <p className="mt-6 text-white/70 leading-relaxed">
-            We believe great work comes from great people. We&apos;re building a team of creators, strategists, storytellers, and problem-solvers who love turning ideas into something people remember.
+            We believe great work comes from great people. We&apos;re building a
+            team of creators, strategists, storytellers, and problem-solvers who
+            love turning ideas into something people remember.
           </p>
         </Reveal>
         <div className="md:col-span-8 grid sm:grid-cols-2 gap-4">
           {PERKS.map((perk, i) => (
             <Reveal key={perk.title} delay={i * 0.04}>
               <div className="flex items-start gap-3 rounded-2xl border border-[#242842] p-6 h-full">
-                <div className="text-2xl leading-none shrink-0" aria-hidden="true">{perk.icon}</div>
+                <div
+                  className="text-2xl leading-none shrink-0"
+                  aria-hidden="true"
+                >
+                  {perk.icon}
+                </div>
                 <div>
                   <h3 className="font-medium text-white">{perk.title}</h3>
-                  <p className="mt-2 text-sm text-white/70 leading-relaxed">{perk.text}</p>
+                  <p className="mt-2 text-sm text-white/70 leading-relaxed">
+                    {perk.text}
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -58,12 +68,16 @@ function Roles() {
       <Reveal className="flex items-end justify-between mb-10 flex-wrap gap-4">
         <div>
           <div className="eyebrow">Open roles</div>
-          <h2 className="heading-lg mt-4">{JOBS.length} open positions. One growing creative team.</h2>
+          <h2 className="heading-lg mt-4">
+            {JOBS.length} open positions. One growing creative team.
+          </h2>
           <p className="mt-5 max-w-2xl text-white/70 leading-relaxed">
-            We&apos;re building a remote-first team of creators, storytellers, and creative minds. If you&apos;re passionate about your craft and ready to work on real brands, we&apos;d love to hear from you.
+            We&apos;re building a remote-first team of creators, storytellers,
+            and creative minds. If you&apos;re passionate about your craft and
+            ready to work on real brands, we&apos;d love to hear from you.
           </p>
         </div>
-        <a href="mailto:contact@buzzclub.in" className="btn-ghost">
+        <a href="mailto:careers@buzzclub.in" className="btn-ghost">
           Don't see your role? Say hello <ArrowUpRight size={14} />
         </a>
       </Reveal>
@@ -84,11 +98,15 @@ function Roles() {
                 {j.title}
               </div>
               <div className="md:col-span-3 text-white/70 text-sm">
-                <span className="mr-2 text-xs uppercase tracking-[0.14em] text-white/40 md:hidden">Salary</span>
+                <span className="mr-2 text-xs uppercase tracking-[0.14em] text-white/40 md:hidden">
+                  Salary
+                </span>
                 {j.salary}
               </div>
               <div className="md:col-span-3 text-white/60 text-sm">
-                <span className="mr-2 text-xs uppercase tracking-[0.14em] text-white/40 md:hidden">Type</span>
+                <span className="mr-2 text-xs uppercase tracking-[0.14em] text-white/40 md:hidden">
+                  Type
+                </span>
                 {j.type}
               </div>
               <div className="md:col-span-1 flex md:justify-end">
@@ -115,7 +133,8 @@ function CTA() {
               Freelancers, collaborators, misfits welcome.
             </div>
             <p className="mt-6 max-w-xl text-white/70 leading-relaxed">
-              We keep an open door for people we might want to work with someday. Send us a note and a link to your best work.
+              We keep an open door for people we might want to work with
+              someday. Send us a note and a link to your best work.
             </p>
           </div>
           <a href="mailto:careers@buzzclub.in" className="btn-primary">

@@ -1,12 +1,12 @@
 import React from "react";
 import "./App.css";
+import "./studio.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import CustomCursor from "./components/CustomCursor";
 import Seo from "./components/Seo";
-import Home from "./pages/Home";
+import Home from "./pages/StudioHome";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Work from "./pages/Work";
@@ -46,7 +46,10 @@ function AnimatedRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/privacy-policy" element={<Legal doc="privacy-policy" />} />
+        <Route
+          path="/privacy-policy"
+          element={<Legal doc="privacy-policy" />}
+        />
         <Route path="/terms" element={<Legal doc="terms" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -56,16 +59,17 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <div className="App">
-      <CustomCursor />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Seo />
-        <Navbar />
-        <AnimatedRoutes />
-        <Footer />
-      </BrowserRouter>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="App studio-app">
+        <BrowserRouter>
+          <ScrollToTop />
+          <Seo />
+          <Navbar />
+          <AnimatedRoutes />
+          <Footer />
+        </BrowserRouter>
+      </div>
+    </MotionConfig>
   );
 }
 

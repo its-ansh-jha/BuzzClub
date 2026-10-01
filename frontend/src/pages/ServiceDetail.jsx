@@ -17,7 +17,9 @@ function Hero({ service, detail }) {
         </Link>
         <div className="eyebrow mt-8">Service {service.id}</div>
         <h1 className="heading-xl mt-6 max-w-4xl">{service.title}</h1>
-        <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">{detail.hero}</p>
+        <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
+          {detail.hero}
+        </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link to="/contact" className="btn-primary">
             Enquire about this <ArrowUpRight size={16} />
@@ -29,11 +31,14 @@ function Hero({ service, detail }) {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <div className="relative aspect-[16/7] rounded-[32px] overflow-hidden border border-[#242842] mt-14">
-          <img src={service.image} alt={service.title} className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          <div className="absolute bottom-8 left-8 font-display text-2xl md:text-4xl max-w-2xl">
-            {service.tagline}
+        <div className="studio-service-banner">
+          <span className="studio-service-banner-index" aria-hidden="true">
+            {service.id}
+          </span>
+          <div className="studio-service-banner-orbit" aria-hidden="true" />
+          <div className="studio-service-banner-copy">
+            <span>BUZZ CLUB / {service.title}</span>
+            <p>{service.tagline}</p>
           </div>
         </div>
       </Reveal>
@@ -66,7 +71,9 @@ function Deliverables({ detail }) {
     <section className="section pt-0">
       <Reveal>
         <div className="eyebrow">What you get</div>
-        <h2 className="heading-lg mt-6 max-w-3xl">Deliverables, spelled out.</h2>
+        <h2 className="heading-lg mt-6 max-w-3xl">
+          Deliverables, spelled out.
+        </h2>
       </Reveal>
       <div className="grid md:grid-cols-2 gap-5 mt-12">
         {detail.deliverables.map((d, i) => (
@@ -90,7 +97,9 @@ function Process({ detail }) {
     <section className="section pt-0">
       <Reveal>
         <div className="eyebrow">How it runs</div>
-        <h2 className="heading-lg mt-6 max-w-3xl">A process you can plan around.</h2>
+        <h2 className="heading-lg mt-6 max-w-3xl">
+          A process you can plan around.
+        </h2>
       </Reveal>
       <div className="border-t border-[#242842] mt-12">
         {detail.process.map((p, i) => (
@@ -100,7 +109,9 @@ function Process({ detail }) {
                 {p.step}
               </div>
               <div className="md:col-span-4 heading-md">{p.title}</div>
-              <p className="md:col-span-6 text-white/70 leading-relaxed">{p.text}</p>
+              <p className="md:col-span-6 text-white/70 leading-relaxed">
+                {p.text}
+              </p>
             </div>
           </Reveal>
         ))}
@@ -128,13 +139,19 @@ function ServiceFaq({ detail }) {
                   className="w-full text-left border-b border-[#242842] py-6 group"
                 >
                   <div className="flex items-center justify-between gap-6">
-                    <div className="heading-md group-hover:text-[#ffc83d] transition-colors">{f.q}</div>
+                    <div className="heading-md group-hover:text-[#ffc83d] transition-colors">
+                      {f.q}
+                    </div>
                     <div className="shrink-0 w-10 h-10 rounded-full border border-[#242842] flex items-center justify-center">
                       {active ? <Minus size={16} /> : <Plus size={16} />}
                     </div>
                   </div>
-                  <div className={`overflow-hidden transition-all duration-500 ${active ? "max-h-48 mt-4" : "max-h-0"}`}>
-                    <p className="text-white/70 leading-relaxed max-w-2xl">{f.a}</p>
+                  <div
+                    className={`overflow-hidden transition-all duration-500 ${active ? "max-h-48 mt-4" : "max-h-0"}`}
+                  >
+                    <p className="text-white/70 leading-relaxed max-w-2xl">
+                      {f.a}
+                    </p>
                   </div>
                 </button>
               </Reveal>
@@ -157,7 +174,10 @@ function OtherServices({ current }) {
       <div className="grid md:grid-cols-3 gap-5 mt-12">
         {others.map((s, i) => (
           <Reveal key={s.slug} delay={i * 0.06}>
-            <Link to={`/services/${s.slug}`} className="group block rounded-3xl border border-[#242842] overflow-hidden">
+            <Link
+              to={`/services/${s.slug}`}
+              className="group block rounded-3xl border border-[#242842] overflow-hidden"
+            >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={s.image}
@@ -168,7 +188,9 @@ function OtherServices({ current }) {
               </div>
               <div className="p-6">
                 <div className="text-white/40 font-display">{s.id}</div>
-                <div className="heading-md mt-2 group-hover:text-[#ffc83d] transition-colors">{s.title}</div>
+                <div className="heading-md mt-2 group-hover:text-[#ffc83d] transition-colors">
+                  {s.title}
+                </div>
                 <div className="text-white/60 mt-3 text-sm">{s.tagline}</div>
               </div>
             </Link>
@@ -186,7 +208,9 @@ function CTA({ service }) {
         <div className="rounded-[32px] border border-[#242842] p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 bg-[#0b0e19]">
           <div>
             <div className="eyebrow">Next step</div>
-            <div className="heading-lg mt-4 max-w-xl">Let's talk about {service.title.toLowerCase()}.</div>
+            <div className="heading-lg mt-4 max-w-xl">
+              Let's talk about {service.title.toLowerCase()}.
+            </div>
           </div>
           <Link to="/contact" className="btn-primary">
             Start a project <ArrowUpRight size={16} />
