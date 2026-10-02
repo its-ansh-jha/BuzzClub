@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import AmbientVideo from "../components/AmbientVideo";
 import ClientLogo from "../components/ClientLogo";
 import { Link } from "react-router-dom";
 import {
@@ -10,12 +11,7 @@ import {
   Play,
   Asterisk,
 } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import {
   WORK,
   SERVICES,
@@ -307,6 +303,17 @@ function Approach() {
             <br />A process that keeps things moving.
           </p>
         </Rise>
+        <figure className="studio-process-film">
+          <AmbientVideo
+            src="/videos/studio/creative-process.mp4?v=20261002-131036"
+            poster="/videos/studio/creative-process-poster.jpg?v=20261002-131036"
+            label="creative process video"
+          />
+          <figcaption>
+            <span>FROM THE FIRST SKETCH TO THE FINAL CUT.</span>
+            <span>An AI-generated creative vignette.</span>
+          </figcaption>
+        </figure>
         <div className="studio-process-grid">
           {PROCESS.map((step, i) => (
             <Rise key={step.step} delay={(i % 3) * 0.06}>

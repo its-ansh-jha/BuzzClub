@@ -1,5 +1,6 @@
 import React from "react";
 import ClientLogo from "./ClientLogo";
+import AmbientVideo from "./AmbientVideo";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -85,7 +86,13 @@ export function ProjectCard({ project, index = 0 }) {
 }
 export function StudioCTA() {
   return (
-    <section className="studio-cta">
+    <section className="studio-cta studio-cta--film">
+      <AmbientVideo
+        src="/videos/studio/gold-particles.mp4?v=20261002-131246"
+        poster="/videos/studio/gold-particles-poster.jpg?v=20261002-131246"
+        label="gold particles video"
+        className="studio-cta-film"
+      />
       <div className="studio-container">
         <Rise>
           <div className="studio-cta-top">
