@@ -81,7 +81,20 @@ function Hero() {
               We turn brands into <strong>the ones people talk about.</strong>{" "}
               Strategy, design, content and campaigns. All in one creative club.
             </p>
-            <ArrowLink to="/contact">Let’s make it happen</ArrowLink>
+            <div className="studio-hero-actions">
+              <ArrowLink to="/contact">Let’s make it happen</ArrowLink>
+              <a href="#selected-work" className="studio-hero-secondary">Selected work <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
+            <div className="studio-hero-proof">
+              <div className="studio-proof-logos">
+                {WORK.map(project => (
+                  <Link key={project.id} to={"/work/" + project.slug} aria-label={"View our work for " + project.client}>
+                    <ClientLogo src={project.image} alt="" width="44" height="44" />
+                  </Link>
+                ))}
+              </div>
+              <p>Different brands.<br /><strong>One creative partner.</strong></p>
+            </div>
           </Rise>
         </div>
         <div
@@ -234,9 +247,10 @@ function SelectedWork() {
               <span>REAL BUZZ.</span>
             </h2>
           </div>
-          <ArrowLink to="/work" light>
-            Explore our work
-          </ArrowLink>
+          <div className="studio-work-heading-aside">
+            <p>Different worlds. Shared ambition.<br />A closer look at what we build together.</p>
+            <ArrowLink to="/work" light>Explore our work</ArrowLink>
+          </div>
         </Rise>
         <div className="studio-project-grid">
           {WORK.map((project, i) => (
@@ -277,7 +291,7 @@ function Capabilities() {
                 <h3>{service.title}</h3>
                 <p>{service.tagline}</p>
               </div>
-              <ArrowUpRight aria-hidden="true" />
+              <span className="studio-service-arrow"><ArrowUpRight aria-hidden="true" /></span>
             </Link>
           </Rise>
         ))}
@@ -310,8 +324,11 @@ function Approach() {
             label="creative process video"
           />
           <figcaption>
-            <span>FROM THE FIRST SKETCH TO THE FINAL CUT.</span>
-            <span>An AI-generated creative vignette.</span>
+            <div className="studio-film-label"><span aria-hidden="true" /> THE MAKING OF A GOOD IDEA</div>
+            <h3>From the first sketch<br />to the <em>final cut.</em></h3>
+            <p>Strategy on the table. Creativity in motion. Every detail, considered.</p>
+            <Link to="/about" className="studio-text-link">Inside the club <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <small>An AI-generated creative vignette.</small>
           </figcaption>
         </figure>
         <div className="studio-process-grid">
@@ -337,46 +354,31 @@ function Voices() {
   const review = TESTIMONIALS[active];
   return (
     <section className="studio-container studio-voices" id="results">
-      <Rise>
+      <Rise className="studio-voices-intro">
         <SectionLabel number="05">Straight from our partners</SectionLabel>
-        <div className="studio-quote-mark" aria-hidden="true">
-          “
+        <h2>GOOD WORK.<br /><span>GREAT COMPANY.</span></h2>
+        <p>The best part of what we do?<br />The people we get to do it with.</p>
+        <Link to="/work" className="studio-text-link">Meet our collaborators <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </Rise>
+      <Rise className="studio-review-card">
+        <div className="studio-review-card-top">
+          <span className="studio-quote-mark" aria-hidden="true">“</span>
+          <span>THE CLIENT PERSPECTIVE / 0{active + 1}</span>
         </div>
-        <motion.blockquote
-          key={active}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        >
-          “{review.reviews[0]}”
-        </motion.blockquote>
-        <div className="studio-review-byline">
-          <ClientLogo
-            src={review.logo}
-            alt=""
-            width="58"
-            height="58"
-            loading="lazy"
-          />
-          <div>
-            <strong>{review.company}</strong>
-            <span>{review.detail}</span>
+        <div aria-live="polite" aria-atomic="true">
+          <motion.blockquote key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            “{review.reviews[0]}”
+          </motion.blockquote>
+          <div className="studio-review-byline">
+            <ClientLogo src={review.logo} alt="" width="58" height="58" loading="lazy" />
+            <div><strong>{review.company}</strong><span>{review.detail}</span></div>
           </div>
         </div>
-        <div
-          className="studio-review-controls"
-          aria-label="Choose a client review"
-        >
+        <div className="studio-review-controls" aria-label="Choose a client review">
           {TESTIMONIALS.map((item, i) => (
-            <button
-              key={item.id}
-              type="button"
-              className={active === i ? "is-active" : ""}
-              onClick={() => setActive(i)}
-              aria-label={`Read review from ${item.company}`}
-              aria-pressed={active === i}
-            >
-              <span />0{i + 1}
+            <button key={item.id} type="button" className={active === i ? "is-active" : ""}
+              onClick={() => setActive(i)} aria-label={"Read review from " + item.company} aria-pressed={active === i}>
+              <span aria-hidden="true">0{i + 1}</span>{item.company}
             </button>
           ))}
         </div>
@@ -401,7 +403,7 @@ function FAQ() {
       </Rise>
       <div>
         {FAQS.map((faq, i) => (
-          <div className="studio-faq-item" key={faq.q}>
+          <div className={"studio-faq-item" + (open === i ? " is-open" : "")} key={faq.q}>
             <h3>
               <button
                 onClick={() => setOpen(open === i ? -1 : i)}

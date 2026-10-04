@@ -1,11 +1,11 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-export default function PageShell({ children }) {
+export default function PageShell({ children, className = "" }) {
   const reduced = useReducedMotion();
   return (
     <motion.main
       id="main-content"
-      className="studio-interior"
+      className={`studio-interior ${className}`}
       initial={reduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}

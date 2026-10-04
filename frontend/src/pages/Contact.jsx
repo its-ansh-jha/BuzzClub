@@ -1,240 +1,260 @@
-import React, { useState } from "react";
-import { ArrowUpRight, Check, Phone, MapPin } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  ArrowUpRight, ArrowRight, Check, Clock3, Loader2, Mail,
+  MapPin, MessageSquare, Phone, Plus, Send,
+} from "lucide-react";
 import PageShell from "../components/PageShell";
-import Reveal from "../components/Reveal";
-import { CONTACT } from "../mock/mock";
+import { Rise, SectionLabel } from "../components/StudioElements";
+import { CONTACT, JOBS } from "../mock/mock";
 
-function Header() {
+const EMPTY_FORM = { name: "", email: "", company: "", message: "" };
+const LABELS = { name: "Your name", email: "Email address", message: "Your message" };
+
+export function validateEnquiry(values) {
+  const errors = {};
+  if (!values.name.trim()) errors.name = "Please tell us your name.";
+  if (!values.email.trim()) errors.email = "Please enter your email address.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    errors.email = "Enter a valid email, such as you@company.com.";
+  }
+  if (!values.message.trim()) errors.message = "Tell us a little about what you have in mind.";
+  return errors;
+}
+
+function ContactDetails() {
+  const emails = [
+    ["New projects", CONTACT.emailNew],
+    ["General enquiries", CONTACT.emailGeneral],
+    ["Join the team", CONTACT.emailPress],
+    ["Need a hand?", CONTACT.emailHelp],
+  ];
   return (
-    <section className="section pb-6">
-      <Reveal>
-        <div className="eyebrow">Say hello</div>
-        <h1 className="heading-xl mt-6">
-          Let's make <br />
-          <span className="text-[#ffc83d]">some noise.</span>
-        </h1>
-        <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
-          Tell us what you're working on. We reply to every enquiry within one
-          business day — usually with too many questions.
-        </p>
-      </Reveal>
-    </section>
+    <aside className="contact-sidebar" aria-label="Other ways to reach Buzz Club">
+      <Rise className="contact-direct">
+        <span className="contact-kicker">GOOD CONVERSATIONS, ANYWHERE.</span>
+        <h2>More of a<br /><span>hello person?</span></h2>
+        <p>So are we. Drop us a line, give us a call, or start with a message.</p>
+        <a className="contact-call" href={"tel:" + CONTACT.phone.replace(/\s/g, "")}>
+          <span className="contact-icon"><Phone size={20} aria-hidden="true" /></span>
+          <span><small>LET’S TALK</small><strong>{CONTACT.phone}</strong></span>
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+        <a className="contact-whatsapp" href="https://wa.me/916203008542" target="_blank" rel="noopener noreferrer">
+          <MessageSquare size={17} aria-hidden="true" /> Say hello on WhatsApp
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </Rise>
+      <Rise className="contact-email-list" delay={0.05}>
+        {emails.map(([label, email]) => (
+          <a href={"mailto:" + email} key={email}>
+            <span><small>{label}</small><strong>{email}</strong></span>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </a>
+        ))}
+      </Rise>
+      <Rise className="contact-location" delay={0.1}>
+        <MapPin size={22} aria-hidden="true" />
+        <div>
+          <span className="contact-kicker">ROOTED IN PATNA. WORKING EVERYWHERE.</span>
+          <h3>{CONTACT.address.city}</h3>
+          <address>{CONTACT.address.lines.map(line => <span key={line}>{line}</span>)}</address>
+          <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONTACT.address.lines.join(", "))}
+            target="_blank" rel="noopener noreferrer">
+            Find us on the map <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </Rise>
+    </aside>
   );
 }
 
-function Form() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    company: "",
-    message: "",
-  });
-  const [sent, setSent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
+function EnquiryForm({ role }) {
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle");
+  const [attempted, setAttempted] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const errorSummary = useRef(null);
+  const successPanel = useRef(null);
+  const formStart = useRef(null);
+  const request = useRef(null);
+  const mounted = useRef(true);
+  const submitting = status === "sending";
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setError("");
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      request.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (status === "success") successPanel.current?.focus();
+  }, [status]);
+
+  useEffect(() => {
+    if (serverError) errorSummary.current?.focus();
+  }, [serverError]);
+
+  const updateField = (name, value) => {
+    const next = { ...form, [name]: value };
+    setForm(next);
+    if (errors[name]) setErrors(current => ({ ...current, [name]: validateEnquiry(next)[name] }));
+  };
+
+  const checkField = name => {
+    setErrors(current => ({ ...current, [name]: validateEnquiry(form)[name] }));
+  };
+
+  const submit = async event => {
+    event.preventDefault();
+    if (request.current) return;
+    setAttempted(true);
+    const validation = validateEnquiry(form);
+    setErrors(validation);
+    setServerError("");
+    if (Object.keys(validation).length) {
+      requestAnimationFrame(() => errorSummary.current?.focus());
+      return;
+    }
+    const controller = new AbortController();
+    request.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    setStatus("sending");
     try {
+      const values = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim()]));
       const response = await fetch("https://formspree.io/f/xkjwnepd", {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ ...form, _subject: "New Buzz Club enquiry" }),
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          ...(role ? { role } : {}),
+          _subject: role ? "Buzz Club application: " + role : "New Buzz Club enquiry",
+        }),
+        signal: controller.signal,
       });
-      if (!response.ok) throw new Error("Form submission failed");
-      setSent(true);
-      setForm({ name: "", email: "", company: "", message: "" });
-      setTimeout(() => setSent(false), 6000);
-    } catch {
-      setError(
-        "We couldn't send that just now. Please try again or email us directly.",
-      );
+      if (!response.ok) throw new Error("Submission failed");
+      if (mounted.current) {
+        setForm(EMPTY_FORM);
+        setStatus("success");
+      }
+    } catch (error) {
+      if (mounted.current) {
+        setStatus("idle");
+        setServerError(error.name === "AbortError"
+          ? "We couldn’t confirm your message was sent because the request timed out. Try again, or email us directly."
+          : "We couldn’t send your message just now. Your details are still here — please try again, or email us directly.");
+      }
     } finally {
-      setIsSubmitting(false);
+      clearTimeout(timeout);
+      request.current = null;
     }
   };
 
-  return (
-    <section className="section pt-4">
-      <div className="grid md:grid-cols-12 gap-10">
-        <Reveal className="md:col-span-7">
-          <form onSubmit={onSubmit} className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <label htmlFor="contact-name" className="eyebrow block mb-3">
-                  Your name
-                </label>
-                <input
-                  required
-                  id="contact-name"
-                  name="name"
-                  autoComplete="name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
-                  placeholder="Ada Lovelace"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="eyebrow block mb-3">
-                  Your email
-                </label>
-                <input
-                  required
-                  type="email"
-                  id="contact-email"
-                  name="email"
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
-                  placeholder="Your email address"
-                />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="contact-company" className="eyebrow block mb-3">
-                Company
-              </label>
-              <input
-                id="contact-company"
-                name="company"
-                autoComplete="organization"
-                value={form.company}
-                onChange={(e) => setForm({ ...form, company: e.target.value })}
-                className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors"
-                placeholder="Buzz-worthy Co."
-              />
-            </div>
+  const reset = () => {
+    setStatus("idle");
+    setErrors({});
+    setAttempted(false);
+    requestAnimationFrame(() => formStart.current?.focus());
+  };
 
-            <div>
-              <label htmlFor="contact-message" className="eyebrow block mb-3">
-                Tell us about the project
-              </label>
-              <textarea
-                required
-                rows={5}
-                id="contact-message"
-                name="message"
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="w-full bg-transparent border-b border-[#242842] pb-3 text-lg focus:outline-none focus:border-[#ffc83d] transition-colors resize-none"
-                placeholder="We're launching a new... "
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="submit"
-                disabled={isSubmitting || sent}
-                className="btn-primary disabled:opacity-60"
-              >
-                {isSubmitting
-                  ? "Sending…"
-                  : sent
-                    ? "Message sent"
-                    : "Send enquiry"}{" "}
-                <ArrowUpRight size={16} />
-              </button>
-              {error && (
-                <div role="alert" className="text-red-300 text-sm">
-                  {error}
-                </div>
-              )}
-              {sent && (
-                <div
-                  role="status"
-                  className="inline-flex items-center gap-2 text-[#ffc83d]"
-                >
-                  <Check size={16} /> Got it — we'll be in touch within a
-                  business day.
-                </div>
-              )}
-            </div>
-          </form>
-        </Reveal>
-
-        <Reveal className="md:col-span-5" delay={0.1}>
-          <div className="rounded-3xl border border-[#242842] p-8 md:p-10 space-y-8">
-            <div>
-              <div className="eyebrow">New business</div>
-              <a
-                href={`mailto:${CONTACT.emailNew}`}
-                className="heading-md mt-3 block hover:text-[#ffc83d] transition-colors"
-              >
-                {CONTACT.emailNew}
-              </a>
-            </div>
-            <div>
-              <div className="eyebrow">General</div>
-              <a
-                href={`mailto:${CONTACT.emailGeneral}`}
-                className="text-lg mt-2 block text-white/80 hover:text-[#ffc83d] transition-colors"
-              >
-                {CONTACT.emailGeneral}
-              </a>
-            </div>
-            <div>
-              <div className="eyebrow">Careers</div>
-              <a
-                href={`mailto:${CONTACT.emailPress}`}
-                className="text-lg mt-2 block text-white/80 hover:text-[#ffc83d] transition-colors"
-              >
-                {CONTACT.emailPress}
-              </a>
-            </div>
-            <div>
-              <div className="eyebrow">Help</div>
-              <a
-                href={`mailto:${CONTACT.emailHelp}`}
-                className="text-lg mt-2 block text-white/80 hover:text-[#ffc83d] transition-colors"
-              >
-                {CONTACT.emailHelp}
-              </a>
-            </div>
-            <div className="divider" />
-            <div className="grid grid-cols-1 gap-6">
-              {[CONTACT.address].map((a) => (
-                <div key={a.city} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#ffc83d]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin size={14} className="text-[#ffc83d]" />
-                  </div>
-                  <div>
-                    <div className="font-medium">{a.city}</div>
-                    {a.lines.map((l) => (
-                      <div key={l} className="text-white/60 text-sm">
-                        {l}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#ffc83d]/10 flex items-center justify-center shrink-0">
-                  <Phone size={14} className="text-[#ffc83d]" />
-                </div>
-                <a href="tel:+916203008542" className="text-white/80">
-                  {CONTACT.phone}
-                </a>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+  if (status === "success") {
+    return (
+      <div className="contact-form-card contact-success" role="status" tabIndex={-1} ref={successPanel}>
+        <span className="contact-success-icon"><Check size={32} strokeWidth={1.5} aria-hidden="true" /></span>
+        <span className="contact-kicker">THE CONVERSATION HAS STARTED.</span>
+        <h2>You’re on<br />our radar.</h2>
+        <p>Thanks for reaching out. Your {role ? "application" : "message"} is with the Buzz Club team. We’ll get back to you by email.</p>
+        <button className="contact-submit" type="button" onClick={reset}>Send another message <Plus size={19} aria-hidden="true" /></button>
+        <Link className="contact-success-link" to="/work">Get to know our work <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
-    </section>
+    );
+  }
+
+  const errorFields = Object.entries(errors).filter(([, error]) => error);
+  const fields = [
+    { name: "name", label: "Your name", placeholder: "What should we call you?", autoComplete: "name", maxLength: 120 },
+    { name: "email", label: "Email address", placeholder: "you@company.com", type: "email", autoComplete: "email", maxLength: 254 },
+    { name: "company", label: "Company", placeholder: "Your brand or business", autoComplete: "organization", optional: true, maxLength: 200 },
+  ];
+  return (
+    <form className="contact-form-card" onSubmit={submit} noValidate aria-busy={submitting} aria-labelledby="enquiry-title">
+      <div className="contact-form-heading">
+        <div>
+          <span className="contact-kicker">{role ? "JOIN THE CLUB" : "START SOMETHING GOOD"}</span>
+          <h2 id="enquiry-title">{role ? "Your next chapter." : "Tell us your idea."}</h2>
+          <p>{role ? "A little about you. A link to your work. Let’s connect." : "Big plans or a first thought. We’re all ears."}</p>
+        </div>
+        <span className="contact-form-symbol"><ArrowUpRight size={27} strokeWidth={1.5} aria-hidden="true" /></span>
+      </div>
+      {role && <p className="contact-role-note"><span>Applying for</span> {role}</p>}
+      {((attempted && errorFields.length > 0) || serverError) && (
+        <div className="contact-error-summary" ref={errorSummary} role="alert" tabIndex={-1}>
+          {serverError ? <><p>{serverError}</p><a href={"mailto:" + (role ? CONTACT.emailPress : CONTACT.emailGeneral)}>Email {role ? CONTACT.emailPress : CONTACT.emailGeneral}</a></>
+            : <><strong>A quick check before we send.</strong><ul>{errorFields.map(([name, error]) => (
+              <li key={name}><a href={"#contact-" + name} onClick={event => { event.preventDefault(); document.getElementById("contact-" + name)?.focus(); }}>{LABELS[name]}: {error}</a></li>
+            ))}</ul></>}
+        </div>
+      )}
+      <div className="contact-fields">
+        {fields.map(field => (
+          <div key={field.name} className={"contact-field" + (field.optional ? " contact-field--wide" : "")}>
+            <label htmlFor={"contact-" + field.name}>{field.label}<span>{field.optional ? "Optional" : "Required"}</span></label>
+            <input id={"contact-" + field.name} name={field.name} ref={field.name === "name" ? formStart : undefined}
+              type={field.type || "text"} autoComplete={field.autoComplete} required={!field.optional}
+              placeholder={field.placeholder} maxLength={field.maxLength} disabled={submitting} value={form[field.name]}
+              onChange={event => updateField(field.name, event.target.value)} onBlur={() => checkField(field.name)}
+              aria-invalid={Boolean(errors[field.name])} aria-describedby={errors[field.name] ? "contact-" + field.name + "-error" : undefined} />
+            {errors[field.name] && <p className="contact-field-error" id={"contact-" + field.name + "-error"}>{errors[field.name]}</p>}
+          </div>
+        ))}
+        <div className="contact-field contact-field--wide">
+          <label htmlFor="contact-message">{role ? "Tell us about yourself" : "What do you have in mind?"}<span>Required</span></label>
+          <textarea id="contact-message" name="message" required rows={5} maxLength={5000} disabled={submitting}
+            placeholder={role ? "A little about you, your experience, and a link to your portfolio…" : "Tell us about your brand, your idea, or the challenge you’d like to solve…"}
+            value={form.message} onChange={event => updateField("message", event.target.value)} onBlur={() => checkField("message")}
+            aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : "contact-message-hint"} />
+          {errors.message ? <p className="contact-field-error" id="contact-message-error">{errors.message}</p>
+            : <p className="contact-field-hint" id="contact-message-hint">{role ? "Include a portfolio link if you have one." : "No formal brief needed. Start wherever you are."}</p>}
+        </div>
+      </div>
+      <div className="contact-form-bottom">
+        <button type="submit" className="contact-submit" disabled={submitting}>
+          {submitting ? "Sending your message…" : role ? "Send application" : "Send your message"}
+          <span>{submitting ? <Loader2 size={19} className="animate-spin" aria-hidden="true" /> : <Send size={18} aria-hidden="true" />}</span>
+        </button>
+        <p>By sending this form, you acknowledge our <Link to="/privacy-policy">privacy policy</Link>.</p>
+      </div>
+    </form>
   );
 }
 
 export default function Contact() {
+  const [params] = useSearchParams();
+  const role = JOBS.find(job => job.title === params.get("role"))?.title;
   return (
-    <PageShell>
-      <Header />
-      <Form />
+    <PageShell className="contact-page">
+      <section className="studio-container contact-hero">
+        <Rise>
+          <SectionLabel number="SAY HELLO">A good place to begin</SectionLabel>
+          <h1>GOOD THINGS.<br /><span>START HERE.</span></h1>
+        </Rise>
+        <Rise className="contact-hero-aside" delay={0.08}>
+          <p>A new brand. A bigger ambition. An idea you can’t stop thinking about. Let’s see where it takes us.</p>
+          <span><Clock3 size={16} aria-hidden="true" /> We aim to reply within one business day.</span>
+        </Rise>
+      </section>
+      <section className="studio-container contact-layout" aria-label="Get in touch">
+        <Rise><EnquiryForm role={role} /></Rise>
+        <ContactDetails />
+      </section>
+      <section className="studio-container contact-signoff">
+        <Mail size={23} aria-hidden="true" />
+        <p>Small team. Big ideas.<br /><span>A real conversation on the other side.</span></p>
+        <Link to="/about">Meet Buzz Club <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </section>
     </PageShell>
   );
 }

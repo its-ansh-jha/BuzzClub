@@ -1,0 +1,259 @@
+/* Contact & Careers: one editorial system, with a calm, high-contrast form. */
+.contact-page, .careers-page { --connect-paper: #efede3; --connect-ink: #1a1d17; --connect-subtle: #59604f; }
+.contact-page h1, .careers-page h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(52px, 7.3vw, 112px); font-weight: 500; letter-spacing: -.065em; line-height: .99; margin-top: 30px; }
+.contact-page h1 span, .careers-page h1 span { color: var(--studio-yellow); }
+.contact-page h2, .careers-page h2 { font-family: "Space Grotesk", sans-serif; font-weight: 500; letter-spacing: -.05em; line-height: 1.1; }
+.contact-hero { display: grid; grid-template-columns: 1.35fr .65fr; gap: 70px; align-items: end; padding-block: 84px 64px; }
+.contact-hero > *, .contact-layout > *, .contact-fields > *, .careers-culture > *, .careers-role > * { min-width: 0; }
+.contact-hero-aside { padding-bottom: 6px; }
+.contact-hero-aside p { font-size: 16px; line-height: 1.8; color: var(--studio-muted); max-width: 340px; }
+.contact-hero-aside > span { display: flex; align-items: start; gap: 9px; font-size: 11px; line-height: 1.6; margin-top: 24px; color: var(--studio-ink); }
+.contact-hero-aside svg { flex-shrink: 0; color: var(--studio-yellow); margin-top: 1px; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .85fr); gap: 70px; align-items: start; padding-bottom: 76px; }
+.contact-form-card { background: var(--connect-paper); color: var(--connect-ink); padding: 42px; border-radius: 24px; border: 1px solid #fff8; box-shadow: 0 18px 65px #00000018; }
+.contact-form-card :focus-visible { outline: 2px solid var(--connect-ink); outline-offset: 5px; }
+.contact-kicker { font-family: monospace; font-size: 10px; letter-spacing: 1px; line-height: 1.7; display: block; }
+.contact-form-card .contact-kicker { color: var(--connect-subtle); }
+.contact-form-heading { display: flex; justify-content: space-between; align-items: start; gap: 20px; padding-bottom: 32px; border-bottom: 1px solid #cbd0c0; margin-bottom: 30px; }
+.contact-form-heading h2 { font-size: clamp(31px, 3vw, 46px); margin-top: 16px; }
+.contact-form-heading p { color: var(--connect-subtle); font-size: 13px; line-height: 1.8; margin-top: 12px; }
+.contact-form-symbol { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border: 1px solid #aeb5a0; border-radius: 50%; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+.contact-field--wide { grid-column: 1 / -1; }
+.contact-field label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px; font-size: 13px; font-weight: 600; margin-bottom: 11px; }
+.contact-field label > span { font-size: 10px; font-weight: 400; color: var(--connect-subtle); }
+.contact-page .contact-field input, .contact-page .contact-field textarea { width: 100%; color: var(--connect-ink); background: #f9f8f2; border: 1px solid #838c77; border-radius: 9px; font: inherit; font-size: 15px; line-height: 1.65; padding: 14px; min-height: 52px; transition: border-color .2s, background .2s, box-shadow .2s; }
+.contact-page .contact-field input::placeholder, .contact-page .contact-field textarea::placeholder { color: #68705e; opacity: 1; }
+.contact-page .contact-field textarea { min-height: 158px; resize: vertical; }
+.contact-page .contact-field input:focus, .contact-page .contact-field textarea:focus { outline: 2px solid #424c35; outline-offset: 3px; border-color: #424c35; background: #fffef8; }
+.contact-page .contact-field [aria-invalid="true"] { border-color: #973e32; }
+.contact-field-hint { font-size: 11px; line-height: 1.6; color: var(--connect-subtle); margin-top: 9px; }
+.contact-field-error { font-size: 12px; line-height: 1.65; color: #842d24; margin-top: 8px; }
+.contact-error-summary { padding: 18px; background: #f4ded4; border: 1px solid #ba7164; border-radius: 10px; color: #702b21; font-size: 12px; line-height: 1.8; margin-bottom: 25px; }
+.contact-error-summary strong { font-weight: 600; display: block; margin-bottom: 4px; }
+.contact-error-summary ul { padding-left: 16px; list-style: disc; }
+.contact-error-summary a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-error-summary li + li { margin-top: 5px; }
+.contact-form-bottom { margin-top: 29px; }
+.contact-submit { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; min-height: 60px; border-radius: 11px; padding: 9px 10px 9px 23px; background: var(--connect-ink); color: var(--connect-paper); font-size: 14px; font-weight: 500; transition: background .2s, box-shadow .2s; }
+.contact-submit > span { display: grid; place-items: center; width: 40px; height: 40px; background: var(--studio-yellow); color: var(--connect-ink); border-radius: 7px; flex-shrink: 0; }
+.contact-submit:hover:not(:disabled) { background: #303927; box-shadow: 0 4px 14px #11121020; }
+.contact-submit:disabled { opacity: .65; cursor: wait; }
+.contact-field input:disabled, .contact-field textarea:disabled { opacity: .7; cursor: wait; }
+.contact-form-bottom > p { font-size: 11px; color: var(--connect-subtle); line-height: 1.75; max-width: 360px; margin: 16px auto 0; text-align: center; }
+.contact-form-bottom > p a { color: var(--connect-ink); text-decoration: underline; text-underline-offset: 3px; }
+.contact-role-note { background: #dce2ce; border: 1px solid #abb796; padding: 14px 16px; border-radius: 9px; margin-bottom: 27px; font-size: 14px; font-weight: 600; }
+.contact-role-note span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; font-weight: 400; margin-bottom: 5px; color: var(--connect-subtle); }
+.contact-success { display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: 660px; }
+.contact-success-icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #d8dec8; margin-bottom: 32px; }
+.contact-success h2 { font-size: clamp(48px, 5vw, 72px); margin-block: 20px; }
+.contact-success > p { color: var(--connect-subtle); font-size: 15px; line-height: 1.85; max-width: 400px; margin-bottom: 30px; }
+.contact-success .contact-submit { padding-right: 22px; }
+.contact-success-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-size: 13px; margin-top: 18px; }
+.contact-sidebar { padding-top: 20px; }
+.contact-direct > .contact-kicker { color: var(--studio-yellow); }
+.contact-direct h2 { font-size: clamp(34px, 3.4vw, 51px); margin-top: 21px; }
+.contact-direct h2 span { color: var(--studio-muted); }
+.contact-direct > p { font-size: 14px; line-height: 1.8; color: var(--studio-muted); margin-top: 22px; max-width: 350px; }
+.contact-call { display: flex; align-items: center; gap: 15px; margin-top: 28px; min-height: 64px; }
+.contact-call .contact-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #626b4f; color: var(--studio-yellow); flex-shrink: 0; }
+.contact-call small { display: block; font-size: 9px; letter-spacing: 1px; color: var(--studio-muted); margin-bottom: 5px; }
+.contact-call strong { font-size: clamp(18px, 1.8vw, 25px); font-weight: 400; letter-spacing: -.04em; }
+.contact-call > svg { margin-left: auto; flex-shrink: 0; }
+.contact-whatsapp { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 12px; color: var(--studio-muted); margin: 14px 0 25px; }
+.contact-whatsapp:hover, .contact-call:hover, .contact-email-list a:hover { color: var(--studio-yellow); }
+.contact-email-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; border-top: 1px solid var(--studio-line); transition: color .2s; }
+.contact-email-list a:last-child { border-bottom: 1px solid var(--studio-line); }
+.contact-email-list a > span { min-width: 0; }
+.contact-email-list small { display: block; font-size: 11px; color: var(--studio-muted); margin-bottom: 7px; }
+.contact-email-list strong { display: block; font-size: clamp(16px, 1.45vw, 21px); font-weight: 400; overflow-wrap: anywhere; }
+.contact-email-list svg { flex-shrink: 0; }
+.contact-location { display: flex; gap: 17px; padding: 23px; border: 1px solid var(--studio-line); border-radius: 14px; margin-top: 32px; background: #ffffff03; }
+.contact-location > svg { flex-shrink: 0; color: var(--studio-yellow); }
+.contact-location .contact-kicker { font-size: 8px; color: var(--studio-muted); letter-spacing: .4px; }
+.contact-location h3 { font-size: 16px; font-weight: 500; margin-top: 14px; }
+.contact-location address { font-style: normal; font-size: 12px; line-height: 1.85; color: var(--studio-muted); margin-top: 9px; }
+.contact-location address span { display: block; }
+.contact-location a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--studio-yellow); font-size: 11px; margin-top: 12px; }
+.contact-signoff { display: flex; align-items: center; gap: 20px; border-top: 1px solid var(--studio-line); padding-block: 30px; }
+.contact-signoff > svg { color: var(--studio-yellow); flex-shrink: 0; }
+.contact-signoff p { font-size: 14px; line-height: 1.7; }
+.contact-signoff p span { font-size: 12px; color: var(--studio-muted); }
+.contact-signoff > a { display: inline-flex; align-items: center; gap: 15px; min-height: 44px; margin-left: auto; font-size: 13px; }
+.careers-hero { padding-block: 83px 0; }
+.careers-hero h1 { font-size: clamp(52px, 7.6vw, 114px); }
+.careers-hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-top: 35px; }
+.careers-hero-bottom p { max-width: 540px; color: var(--studio-muted); font-size: 16px; line-height: 1.8; }
+.careers-principles { display: flex; align-items: center; gap: 45px; padding-block: 26px; border-block: 1px solid var(--studio-line); margin-top: 52px; }
+.careers-principles span { display: inline-flex; align-items: center; gap: 11px; font-size: 12px; color: var(--studio-muted); }
+.careers-principles svg { color: var(--studio-yellow); }
+.careers-culture { display: grid; grid-template-columns: .9fr 1.4fr; gap: 78px; padding-block: 95px; align-items: start; }
+.careers-culture-intro h2 { font-size: clamp(35px, 4vw, 61px); margin-top: 25px; }
+.careers-culture-intro h2 span { color: var(--studio-yellow); }
+.careers-culture-intro > p { font-size: 15px; line-height: 1.9; color: var(--studio-muted); margin-top: 25px; max-width: 350px; }
+.careers-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.careers-perk { padding: 26px; border: 1px solid var(--studio-line); border-radius: 16px; background: #ffffff03; height: 100%; transition: background .3s, border-color .3s; }
+.careers-perk:hover { background: #f5d54706; border-color: #f5d54750; }
+.careers-perk-top { display: flex; align-items: center; justify-content: space-between; }
+.careers-perk-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; border: 1px solid #e6d56a38; color: var(--studio-yellow); background: #f5d54708; }
+.careers-perk-top > span:last-child { color: var(--studio-muted); font: 10px monospace; }
+.careers-perk h3 { font-family: "Space Grotesk", sans-serif; font-size: 21px; letter-spacing: -.025em; font-weight: 500; margin-top: 25px; line-height: 1.25; }
+.careers-perk p { color: var(--studio-muted); font-size: 13px; line-height: 1.85; margin-top: 13px; }
+.careers-open { background: var(--connect-paper); color: var(--connect-ink); border-radius: 28px; padding-block: 80px; }
+.careers-open :focus-visible { outline-color: var(--connect-ink); }
+.careers-roles-heading { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: end; margin-bottom: 45px; }
+.careers-roles-heading h2 { font-size: clamp(33px, 3.5vw, 54px); margin-top: 24px; }
+.careers-roles-heading h2 span { color: var(--connect-subtle); }
+.careers-roles-heading > p { font-size: 14px; color: var(--connect-subtle); line-height: 1.85; }
+.careers-role, .careers-role-labels { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, .75fr) minmax(0, 1fr) 46px; gap: 30px; align-items: center; }
+.careers-role-labels { font-family: monospace; font-size: 10px; letter-spacing: .5px; color: var(--connect-subtle); padding: 20px; border-bottom: 1px solid #c4c9b9; }
+.careers-role { padding: 26px 20px; min-height: 104px; border-bottom: 1px solid #c4c9b9; border-radius: 8px; transition: background .25s; }
+.careers-role:hover { background: #e2e3d7; }
+.careers-role-title { display: flex; align-items: baseline; gap: 18px; }
+.careers-role-title > span { font-family: monospace; font-size: 10px; color: var(--connect-subtle); flex-shrink: 0; }
+.careers-role h3 { font-family: "Space Grotesk", sans-serif; font-size: clamp(20px, 2vw, 27px); font-weight: 500; letter-spacing: -.04em; line-height: 1.25; }
+.careers-role-salary, .careers-role-type { font-size: 13px; line-height: 1.6; color: #424b38; }
+.careers-role-salary { font-variant-numeric: tabular-nums; }
+.careers-role small { display: none; }
+.careers-role-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #727c64; transition: background .25s, color .25s, transform .3s; }
+.careers-role:hover .careers-role-arrow { color: var(--connect-paper); background: var(--connect-ink); transform: rotate(45deg); }
+.careers-location-note { font-size: 11px; line-height: 1.75; color: var(--connect-subtle); padding-top: 23px; }
+.careers-invitation { padding-block: 90px; }
+.careers-invitation > div { position: relative; padding: 50px; border: 1px solid #f5d54738; border-radius: 22px; background: #f5d54704; }
+.careers-invitation h2 { font-size: clamp(35px, 4vw, 61px); margin-top: 28px; max-width: 800px; }
+.careers-invitation h2 span { color: var(--studio-muted); }
+.careers-invitation p { color: var(--studio-muted); font-size: 15px; line-height: 1.85; max-width: 570px; margin-block: 25px; }
+.careers-invitation-mark { position: absolute; top: 38px; right: 38px; color: var(--studio-yellow); }
+/* The same finishing details carry through the retained inner pages. */
+.studio-work-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 24px; margin-bottom: 38px; border-bottom: 1px solid var(--studio-line); }
+.studio-work-toolbar .studio-work-filters { margin: 0; padding: 0; border: 0; }
+.studio-work-count { color: var(--studio-muted); font-size: 11px; font-family: monospace; margin: 0; }
+.studio-service-faq details { border: 1px solid var(--studio-line); border-radius: 12px; padding: 0 22px; margin-bottom: 10px; background: #ffffff02; }
+.studio-service-faq summary { padding: 22px 24px 22px 0; position: relative; font-size: 16px; line-height: 1.6; list-style: none; }
+.studio-service-faq summary::-webkit-details-marker { display: none; }
+.studio-service-faq summary::after { content: '+'; position: absolute; right: 0; top: 22px; color: var(--studio-yellow); font-size: 21px; font-weight: 300; line-height: 1.25; }
+.studio-service-faq details[open] { background: #f5d54705; border-color: #f5d54745; }
+.studio-service-faq details[open] summary::after { content: '−'; }
+.studio-service-faq details p { margin: 0; padding-bottom: 24px; font-size: 14px; }
+.studio-value-card { position: relative; padding: 34px; height: 100%; border: 1px solid var(--studio-line); border-radius: 18px; background: #ffffff03; }
+.studio-value-card-index { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid #f5d54745; border-radius: 50%; color: var(--studio-yellow); font: 10px monospace; margin-bottom: 25px; }
+.studio-value-card h3 { font-family: "Space Grotesk", sans-serif; font-size: clamp(23px, 2.5vw, 35px); letter-spacing: -.04em; line-height: 1.2; }
+.studio-value-card p { color: var(--studio-muted); font-size: 15px; line-height: 1.85; margin-top: 17px; }
+.studio-footer-links a, .studio-footer-socials a, .studio-nav-contact, .studio-menu-toggle { touch-action: manipulation; }
+.studio-footer-bottom a:hover, .studio-footer-bottom a:focus-visible { color: var(--studio-ink); }
+@media (min-width: 1101px) {
+  .careers-culture-intro { position: sticky; top: 120px; }
+}
+@media (max-width: 1100px) {
+  .contact-hero, .contact-layout { gap: 40px; }
+  .contact-form-card { padding: 30px; }
+  .contact-fields { gap: 24px 16px; }
+  .contact-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); }
+  .careers-culture { grid-template-columns: .8fr 1.25fr; gap: 40px; }
+  .careers-perk { padding: 23px; }
+  .careers-role, .careers-role-labels { gap: 20px; grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr) 42px; }
+}
+@media (max-width: 900px) {
+  .contact-hero { grid-template-columns: 1fr; gap: 26px; }
+  .contact-hero-aside { display: flex; justify-content: space-between; align-items: end; gap: 25px; }
+  .contact-hero-aside p { max-width: 410px; }
+  .contact-hero-aside > span { max-width: 190px; margin: 0; }
+  .contact-fields { grid-template-columns: 1fr; }
+  .contact-form-symbol { width: 42px; height: 42px; }
+  .contact-form-heading { gap: 12px; }
+  .careers-culture { grid-template-columns: 1fr; gap: 35px; }
+  .careers-culture-intro > p { max-width: 640px; }
+  .careers-culture-intro h2 br { display: none; }
+  .careers-roles-heading { grid-template-columns: 1fr; gap: 23px; }
+  .careers-roles-heading > p { max-width: 600px; }
+}
+@media (max-width: 760px) {
+  .contact-hero, .careers-hero { padding-top: 50px; }
+  .contact-hero { padding-bottom: 36px; gap: 25px; }
+  .contact-page h1 { font-size: clamp(40px, 10.7vw, 68px); margin-top: 25px; line-height: 1.04; }
+  .careers-page h1 { font-size: clamp(35px, 8.8vw, 64px); line-height: 1.05; margin-top: 26px; }
+  .contact-hero-aside { display: block; }
+  .contact-hero-aside p { font-size: 15px; line-height: 1.8; }
+  .contact-hero-aside > span { max-width: none; font-size: 11px; margin-top: 18px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 42px; padding-bottom: 48px; }
+  .contact-form-card { padding: 27px 23px; border-radius: 18px; }
+  .contact-form-heading { padding-bottom: 25px; margin-bottom: 25px; }
+  .contact-form-heading h2 { font-size: 32px; margin-top: 13px; }
+  .contact-form-heading p { font-size: 12px; }
+  .contact-form-symbol { width: 38px; height: 38px; }
+  .contact-form-symbol svg { width: 21px; }
+  .contact-kicker { font-size: 9px; letter-spacing: .7px; }
+  .contact-page .contact-field input, .contact-page .contact-field textarea { font-size: 16px; padding: 13px; }
+  .contact-fields { gap: 23px; }
+  .contact-field label { font-size: 13px; }
+  .contact-form-bottom { margin-top: 25px; }
+  .contact-submit { min-height: 58px; font-size: 13px; padding-left: 17px; }
+  .contact-form-bottom > p { font-size: 10px; }
+  .contact-success { min-height: 540px; }
+  .contact-success h2 { font-size: 51px; }
+  .contact-sidebar { padding-top: 0; }
+  .contact-direct h2 { font-size: 39px; }
+  .contact-direct h2 br { display: none; }
+  .contact-direct h2 span::before { content: ' '; }
+  .contact-direct > p { font-size: 15px; max-width: 440px; }
+  .contact-call strong { font-size: 23px; }
+  .contact-email-list strong { font-size: 20px; }
+  .contact-location { margin-top: 28px; padding: 23px 20px; }
+  .contact-location address { font-size: 13px; }
+  .contact-signoff { flex-wrap: wrap; gap: 14px; padding-block: 25px; }
+  .contact-signoff p { font-size: 13px; }
+  .contact-signoff p span { font-size: 11px; }
+  .contact-signoff > a { margin-left: 37px; font-size: 12px; }
+  .careers-hero-bottom { flex-direction: column; align-items: start; gap: 23px; margin-top: 25px; }
+  .careers-hero-bottom p { font-size: 15px; }
+  .careers-principles { flex-wrap: wrap; gap: 16px 22px; padding-block: 23px; margin-top: 35px; }
+  .careers-principles span { font-size: 11px; }
+  .careers-culture { padding-block: 62px; }
+  .careers-culture-intro h2 { font-size: 39px; margin-top: 22px; }
+  .careers-culture-intro > p { font-size: 15px; margin-top: 21px; }
+  .careers-perks { gap: 12px; }
+  .careers-perk { padding: 21px 17px; border-radius: 13px; }
+  .careers-perk-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .careers-perk-icon svg { width: 21px; height: 21px; }
+  .careers-perk h3 { font-size: 20px; margin-top: 22px; }
+  .careers-perk p { font-size: 13px; line-height: 1.8; }
+  .careers-open { padding-block: 57px; border-radius: 20px; }
+  .careers-roles-heading { gap: 22px; margin-bottom: 28px; }
+  .careers-roles-heading h2 { font-size: 35px; }
+  .careers-roles-heading > p { font-size: 14px; }
+  .careers-role-labels { display: none; }
+  .careers-role-table { border-top: 1px solid #c4c9b9; }
+  .careers-role { position: relative; grid-template-columns: 1fr 1fr; padding: 25px 7px; gap: 18px 20px; }
+  .careers-role-title { grid-column: 1 / -1; padding-right: 43px; gap: 12px; }
+  .careers-role h3 { font-size: 24px; }
+  .careers-role-salary, .careers-role-type { font-size: 12px; }
+  .careers-role small { display: block; font-size: 10px; color: var(--connect-subtle); margin-bottom: 5px; }
+  .careers-role-arrow { position: absolute; top: 24px; right: 5px; width: 35px; height: 35px; }
+  .careers-role-arrow svg { width: 19px; height: 19px; }
+  .careers-location-note { font-size: 11px; }
+  .careers-invitation { padding-block: 62px; }
+  .careers-invitation > div { padding: 29px 24px; border-radius: 18px; }
+  .careers-invitation .studio-label { max-width: 80%; flex-wrap: wrap; }
+  .careers-invitation h2 { font-size: 34px; margin-top: 25px; }
+  .careers-invitation p { font-size: 14px; }
+  .careers-invitation-mark { top: 25px; right: 22px; }
+  .careers-invitation-mark svg { width: 33px; height: 33px; }
+  .careers-invitation .studio-button { font-size: 12px; gap: 10px; padding-left: 17px; }
+  .studio-work-toolbar { gap: 16px; margin-bottom: 30px; }
+  .studio-work-count { font-size: 10px; }
+  .studio-service-faq summary { font-size: 14px; }
+  .studio-value-card { padding: 27px; }
+  .studio-value-card h3 { font-size: 27px; }
+  .studio-value-card p { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .careers-perks { grid-template-columns: 1fr; }
+  .careers-perk { padding: 25px; }
+  .careers-perk h3 { font-size: 23px; }
+  .careers-perk p { font-size: 14px; }
+  .contact-form-card { padding: 25px 20px; }
+  .contact-form-heading h2 { font-size: 29px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .careers-role:hover .careers-role-arrow { transform: none; }
+}

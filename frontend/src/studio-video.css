@@ -53,20 +53,6 @@
 .studio-process-film figcaption {
   padding-bottom: 8px;
 }
-.studio-process-film figcaption span:first-child {
-  display: block;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(25px, 3vw, 43px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  max-width: 340px;
-}
-.studio-process-film figcaption span:last-child {
-  display: block;
-  color: var(--studio-muted);
-  font-size: 11px;
-  margin-top: 22px;
-}
 .studio-cta--film {
   position: relative;
   isolation: isolate;
@@ -135,13 +121,6 @@
     grid-template-columns: 1fr;
     gap: 19px;
     margin-bottom: 32px;
-  }
-  .studio-process-film figcaption span:first-child {
-    max-width: 350px;
-    font-size: 26px;
-  }
-  .studio-process-film figcaption span:last-child {
-    margin-top: 12px;
   }
   .studio-cta--film {
     padding-bottom: 82px;

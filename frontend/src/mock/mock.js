@@ -390,32 +390,32 @@ export const JOBS = [
 
 export const PERKS = [
   {
-    icon: "🎨",
+    icon: "creative",
     title: "Creative freedom",
     text: "Bring your ideas to the table. We believe the best work happens when creativity isn’t boxed in.",
   },
   {
-    icon: "🚀",
+    icon: "learning",
     title: "Learn & grow",
     text: "Work on real brands, real campaigns, and real projects — and grow your skills along the way.",
   },
   {
-    icon: "🤝",
+    icon: "team",
     title: "One team, one vision",
     text: "No unnecessary hierarchy. We collaborate, share ideas, and build better work together.",
   },
   {
-    icon: "🎥",
+    icon: "production",
     title: "Create every day",
     text: "From shoots and reels to branding and campaigns, every day brings something new to create.",
   },
   {
-    icon: "⚡",
+    icon: "momentum",
     title: "Fast-moving environment",
     text: "Trends change fast. So do we. We experiment, adapt, and keep moving forward.",
   },
   {
-    icon: "🌱",
+    icon: "growth",
     title: "Grow with us",
     text: "We’re building something from the ground up — and there’s plenty of room for you to grow with it.",
   },

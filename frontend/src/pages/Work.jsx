@@ -34,6 +34,7 @@ export default function Work() {
           </Rise>
         </section>
         <section className="studio-container">
+          <div className="studio-work-toolbar">
           <div className="studio-work-filters" aria-label="Filter projects">
             {categories.map((category) => (
               <button
@@ -46,7 +47,11 @@ export default function Work() {
               </button>
             ))}
           </div>
-          <div className="studio-project-grid">
+          <p className="studio-work-count" role="status" aria-live="polite">
+            {String(projects.length).padStart(2, "0")} {projects.length === 1 ? "COLLABORATION" : "COLLABORATIONS"} / {active.toUpperCase()}
+          </p>
+          </div>
+          <div className="studio-project-grid" aria-label={projects.length + " selected collaborations"}>
             {projects.map((project, i) => (
               <ProjectCard project={project} index={i} key={project.id} />
             ))}

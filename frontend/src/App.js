@@ -2,6 +2,8 @@ import React from "react";
 import "./App.css";
 import "./studio.css";
 import "./studio-video.css";
+import "./studio-refined.css";
+import "./studio-connect.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";

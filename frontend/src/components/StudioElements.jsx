@@ -48,7 +48,7 @@ export function ProjectCard({ project, index = 0 }) {
           className={`studio-project-art studio-project-art--${project.slug}`}
         >
           <div className="studio-project-top">
-            <span>{project.year}</span>
+            <span className="studio-project-industry">{project.year}</span>
             <span>0{project.id} / BUZZ CLUB</span>
           </div>
           <div className="studio-project-lines" aria-hidden="true" />
@@ -72,14 +72,15 @@ export function ProjectCard({ project, index = 0 }) {
             />
           </div>
           <span className="studio-project-view">
-            Explore project <ArrowUpRight size={18} aria-hidden="true" />
+            <span>View collaboration</span><span className="studio-project-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
           </span>
         </div>
         <div className="studio-project-caption">
           <h3>{project.client}</h3>
-          <span>{project.category}</span>
+          <ArrowUpRight size={22} aria-hidden="true" />
         </div>
         <p className="studio-project-description">{project.title}</p>
+        <div className="studio-project-tags">{project.category.split(" · ").map(tag => <span key={tag}>{tag}</span>)}</div>
       </Link>
     </Rise>
   );

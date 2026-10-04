@@ -95,9 +95,10 @@ function Values() {
       <div className="grid md:grid-cols-2 gap-4">
         {VALUES.map((v, i) => (
           <Reveal key={v.title} delay={i * 0.06}>
-            <div className="rounded-3xl border border-[#242842] p-8 h-full hover:border-[#ffc83d]/40 transition-colors">
-              <div className="heading-md">{v.title}</div>
-              <p className="text-white/70 mt-4 leading-relaxed max-w-lg">
+            <div className="studio-value-card">
+              <span className="studio-value-card-index" aria-hidden="true">0{i + 1}</span>
+              <h3>{v.title}</h3>
+              <p>
                 {v.text}
               </p>
             </div>

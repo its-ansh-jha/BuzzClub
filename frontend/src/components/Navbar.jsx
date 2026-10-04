@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { motion, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { NAV_LINKS } from "../mock/mock";
 
 const links = NAV_LINKS.filter(
@@ -8,6 +9,10 @@ const links = NAV_LINKS.filter(
 );
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  useMotionValueEvent(scrollY, "change", value => setScrolled(value > 24));
   const { pathname } = useLocation();
   const toggle = useRef(null);
   useEffect(() => {
@@ -29,7 +34,8 @@ export default function Navbar() {
       <a className="studio-skip" href="#main-content">
         Skip to content
       </a>
-      <header className="studio-nav">
+      <header className={"studio-nav" + (scrolled ? " is-scrolled" : "")}>
+        <motion.div className="studio-reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
         <div className="studio-container studio-nav-inner">
           <Link className="studio-brand" to="/" aria-label="Buzz Club home">
             <img
@@ -68,7 +74,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="studio-mobile-menu"
             >
-              {open ? <X /> : <Menu />}
+              {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -78,6 +84,7 @@ export default function Navbar() {
             className="studio-mobile-menu"
             aria-label="Mobile navigation"
           >
+            <div className="studio-menu-eyebrow">A LITTLE LOOK AROUND</div>
             {[...links, { path: "/contact", label: "Let’s talk" }].map(
               (link, i) => (
                 <Link
