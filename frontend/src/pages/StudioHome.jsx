@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import AmbientVideo from "../components/AmbientVideo";
 import ClientLogo from "../components/ClientLogo";
+import CreativeSculpture from "../components/CreativeSculpture";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -112,11 +113,7 @@ function Hero() {
             style={{ rotateX, rotateY }}
             aria-hidden="true"
           >
-            <div className="studio-sculpture">
-              {Array.from({ length: 18 }, (_, i) => (
-                <span key={i} style={{ "--sculpture-ring": i }} />
-              ))}
-            </div>
+            <CreativeSculpture />
           </motion.div>
           <span
             className="studio-art-cross studio-art-cross--top"

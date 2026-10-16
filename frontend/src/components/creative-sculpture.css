@@ -1,0 +1,25 @@
+.studio-buzz-sculpture {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  left: -5%;
+  top: -8%;
+  overflow: visible;
+}
+
+.studio-buzz-sculpture-spin {
+  transform-origin: 300px 300px;
+  animation: buzz-sculpture-turn 65s linear infinite;
+}
+
+.is-paused .studio-buzz-sculpture-spin {
+  animation-play-state: paused;
+}
+
+@keyframes buzz-sculpture-turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-buzz-sculpture-spin { animation: none; }
+}
