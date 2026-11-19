@@ -1,0 +1,86 @@
+.elastic-contact {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  isolation: isolate;
+  border-radius: 999px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.elastic-contact__face {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 23px;
+  border: 1px solid #998552;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 55% 65% at var(--shine-x, 30%) -10%, #ebe6ce66, transparent),
+    linear-gradient(175deg, #343631 0%, #191a17 36%, #0c0d0b 68%, #23231e 100%);
+  box-shadow: inset 0 1px 1px #fff8, inset 0 -2px 3px #000a, 0 4px 8px #0004;
+  color: var(--studio-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
+  pointer-events: none;
+}
+
+.elastic-contact__face svg {
+  flex: none;
+  color: var(--studio-yellow);
+}
+
+.elastic-contact--compact .elastic-contact__face {
+  min-height: 46px;
+  gap: 12px;
+  padding: 0 17px;
+  font-size: 13px;
+}
+
+.elastic-contact__threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.elastic-contact__threads g {
+  visibility: hidden;
+  fill: #39382d;
+  stroke: #c5ad6e;
+  stroke-width: 0.85;
+  stroke-linejoin: round;
+}
+
+.elastic-contact:focus-visible {
+  outline: 2px solid var(--studio-yellow);
+  outline-offset: 4px;
+}
+
+.elastic-contact:active .elastic-contact__face {
+  box-shadow: inset 0 2px 5px #000b, 0 1px 2px #0004;
+  border-color: var(--studio-yellow);
+}
+
+@media (max-width: 760px) {
+  .elastic-contact--compact .elastic-contact__face {
+    min-height: 44px;
+    gap: 7px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elastic-contact__threads { display: none; }
+  .elastic-contact__face { transform: none; }
+}

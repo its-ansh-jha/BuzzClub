@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
+import ElasticContactLink from "./ElasticContactLink";
 import { NAV_LINKS } from "../mock/mock";
 
 const links = NAV_LINKS.filter(
@@ -63,9 +64,7 @@ export default function Navbar() {
             ))}
           </nav>
           <div className="studio-nav-actions">
-            <Link to="/contact" className="studio-nav-contact">
-              Let’s talk <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
+            <ElasticContactLink compact>Let’s talk</ElasticContactLink>
             <button
               ref={toggle}
               className="studio-menu-toggle"

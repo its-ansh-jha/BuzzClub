@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import ElasticContactLink from "../components/ElasticContactLink";
 import AmbientVideo from "../components/AmbientVideo";
 import ClientLogo from "../components/ClientLogo";
 import CreativeSculpture from "../components/CreativeSculpture";
@@ -83,7 +84,7 @@ function Hero() {
               Strategy, design, content and campaigns. All in one creative club.
             </p>
             <div className="studio-hero-actions">
-              <ArrowLink to="/contact">Let’s make it happen</ArrowLink>
+              <ElasticContactLink>Let’s collaborate</ElasticContactLink>
               <a href="#selected-work" className="studio-hero-secondary">Selected work <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
             <div className="studio-hero-proof">
