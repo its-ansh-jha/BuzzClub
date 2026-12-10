@@ -1,13 +1,21 @@
-import React from "react";
-import { Link, Navigate } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { LEGAL, CONTACT } from "../mock/mock";
 
 export default function Legal({ doc }) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (doc === "privacy-policy" && hash === "#privacy-rights") {
+      document.getElementById("privacy-rights")?.focus();
+    }
+  }, [doc, hash]);
   const content = LEGAL[doc];
   if (!content) return <Navigate to="/" replace />;
+  const isPrivacy = doc === "privacy-policy";
+  const documentEmail = isPrivacy ? CONTACT.emailHelp : CONTACT.emailGeneral;
 
   return (
     <PageShell>
@@ -38,10 +46,10 @@ export default function Legal({ doc }) {
                 Questions about this document?
               </div>
               <a
-                href={`mailto:${CONTACT.emailGeneral}`}
+                href={`mailto:${documentEmail}`}
                 className="inline-flex items-center gap-2 mt-3 text-[#ffc83d] hover-underline text-sm"
               >
-                {CONTACT.emailGeneral} <ArrowUpRight size={14} />
+                {documentEmail} <ArrowUpRight size={14} />
               </a>
             </div>
           </Reveal>
@@ -59,6 +67,15 @@ export default function Legal({ doc }) {
               </Reveal>
             ))}
 
+            {isPrivacy && <section id="privacy-rights" tabIndex={-1} className="mb-8 scroll-mt-28">
+              <h2 className="heading-md">Privacy requests and complaints</h2>
+              <p className="mt-5 text-white/70">Email <a className="underline" href="mailto:help@buzzclub.in?subject=Privacy%20request">help@buzzclub.in</a> to withdraw consent, request access, correction, completion, updating or erasure, nominate someone to act in the circumstances set out by law, or raise a grievance. Include the email used to contact us and describe your request. We may ask for information to verify your identity. We aim to respond to grievances within 30 days.</p>
+              <p className="mt-3 text-white/70">If our grievance process does not resolve your concern, you may complain to the Data Protection Board of India when its complaint process is available. See <a className="underline" href="https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa">MeitY’s official notices</a> for updates.</p>
+              <details className="mt-3 text-white/70" lang="hi">
+                <summary>अधिकार और शिकायत</summary>
+                <p>सहमति वापस लेने, डेटा देखने, सुधारने, पूरा करने, अपडेट करने या मिटाने, किसी को नामित करने या शिकायत के लिए <a className="underline" href="mailto:help@buzzclub.in?subject=Privacy%20request">help@buzzclub.in</a> पर लिखें। संपर्क में इस्तेमाल किया गया ईमेल और अनुरोध बताएं। हम पहचान की पुष्टि कर सकते हैं। शिकायत का जवाब देने का हमारा लक्ष्य 30 दिन है। समाधान न मिलने पर, शिकायत प्रक्रिया उपलब्ध होने पर भारतीय डेटा संरक्षण बोर्ड से संपर्क करें।</p>
+              </details>
+            </section>}
             <Reveal>
               <div className="flex flex-wrap gap-4 text-sm">
                 <Link to="/privacy-policy" className="text-white/60 hover:text-[#ffc83d] transition-colors">

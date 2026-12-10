@@ -841,37 +841,24 @@ export const POST_BODIES = {
 export const LEGAL = {
   "privacy-policy": {
     title: "Privacy Policy",
-    updated: "Last updated: 1 June 2026",
-    intro:
-      "This policy explains what information Buzz Club Studio Ltd collects when you use our website or work with us, why we collect it, and the choices you have.",
+    updated: "Last updated 10 December 2026",
+    intro: "Buzz Club is responsible for the personal data described here. This policy covers our website, enquiries, job applications and newsletter.",
     sections: [
       {
-        heading: "Information we collect",
-        body: "We collect information you give us directly — your name, email address, company and anything you write in an enquiry form. We also collect limited technical information automatically, including your IP address, browser type, referring page and how you move through the site.",
+        heading: "Enquiries and applications",
+        body: "For enquiries we use your name, email, optional company and message to get back to you. If you apply for a role we use those details, the role and any portfolio link you provide to review and respond to your application. Please avoid including identity documents or anyone else’s personal data.",
       },
       {
-        heading: "How we use it",
-        body: "We use your information to respond to enquiries, deliver work you have commissioned, send you the newsletter if you asked for it, and improve the website. We do not sell your personal information, and we do not share it with third parties for their own marketing purposes.",
+        heading: "Newsletter",
+        body: "If you subscribe, we use your email to send Buzz Club news and updates. Subscribing is optional and separate from other forms. Use the unsubscribe link beside the signup or email help@buzzclub.in to stop future emails.",
       },
       {
-        heading: "Cookies and analytics",
-        body: "We use a small number of cookies to keep the site working and to understand aggregate usage. You can refuse non-essential cookies through the banner or your browser settings without losing access to any part of the site.",
+        heading: "Website and service providers",
+        body: "Vercel hosts the website and may receive technical information such as your IP address and request details to serve and secure it. Formspree delivers our website form submissions. The site loads fonts from Google. If you open a WhatsApp, social media or maps link, that service handles your activity under its own privacy information.",
       },
       {
-        heading: "Data retention",
-        body: "Enquiry records are kept for twenty-four months. Client project data is retained for the duration of our engagement plus seven years where required for legal and accounting purposes. Newsletter subscriptions are kept until you unsubscribe.",
-      },
-      {
-        heading: "Your rights",
-        body: "You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Write to help@buzzclub.in and we will respond within thirty days.",
-      },
-      {
-        heading: "Third-party services",
-        body: "We use reputable third parties for hosting, email delivery and analytics. Each processes data on our instructions under a written agreement, and we review these arrangements annually.",
-      },
-      {
-        heading: "Changes to this policy",
-        body: "If we make material changes we will update the date at the top of this page and, where the change affects you directly, tell you by email.",
+        heading: "Retention",
+        body: "We keep records as needed to handle your request, manage an engagement or send the newsletter until you unsubscribe. We may keep records longer for legal, security, accounting or dispute-resolution needs where applicable.",
       },
     ],
   },

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
 import { NAV_LINKS, CONTACT } from "../mock/mock";
+import PrivacyNotice, { privacyNoticeVersion } from "./PrivacyNotice";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -18,6 +19,8 @@ export default function Footer() {
         },
         body: JSON.stringify({
           email,
+          consent: "newsletter",
+          privacy_notice_version: privacyNoticeVersion,
           _subject: "Buzz Club newsletter signup",
         }),
       });
@@ -96,6 +99,7 @@ export default function Footer() {
             <label htmlFor="footer-newsletter">
               Ideas and updates, in your inbox.
             </label>
+            <PrivacyNotice purpose="newsletter" id="newsletter-privacy-notice" />
             <form onSubmit={submit}>
               <input
                 id="footer-newsletter"
@@ -112,15 +116,17 @@ export default function Footer() {
               />
               <button
                 type="submit"
+                style={{ width: "auto", paddingInline: "0.65rem", whiteSpace: "nowrap" }}
                 disabled={status === "loading"}
                 aria-label="Subscribe to newsletter"
+                aria-describedby="newsletter-privacy-notice"
               >
                 {status === "loading" ? (
                   <Loader2 className="animate-spin" size={18} />
                 ) : status === "success" ? (
                   <Check size={18} />
                 ) : (
-                  <ArrowUpRight size={18} />
+                  "Subscribe"
                 )}
               </button>
             </form>

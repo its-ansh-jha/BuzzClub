@@ -7,6 +7,7 @@ import {
 import PageShell from "../components/PageShell";
 import { Rise, SectionLabel } from "../components/StudioElements";
 import { CONTACT, JOBS } from "../mock/mock";
+import PrivacyNotice, { privacyNoticeVersion } from "../components/PrivacyNotice";
 
 const EMPTY_FORM = { name: "", email: "", company: "", message: "" };
 const LABELS = { name: "Your name", email: "Email address", message: "Your message" };
@@ -111,6 +112,7 @@ function EnquiryForm({ role }) {
   const submit = async event => {
     event.preventDefault();
     if (request.current) return;
+    if (!event.currentTarget.elements.namedItem("privacy-consent").reportValidity()) return;
     setAttempted(true);
     const validation = validateEnquiry(form);
     setErrors(validation);
@@ -131,6 +133,8 @@ function EnquiryForm({ role }) {
         body: JSON.stringify({
           ...values,
           ...(role ? { role } : {}),
+          consent: role ? "application" : "enquiry",
+          privacy_notice_version: privacyNoticeVersion,
           _subject: role ? "Buzz Club application: " + role : "New Buzz Club enquiry",
         }),
         signal: controller.signal,
@@ -220,12 +224,16 @@ function EnquiryForm({ role }) {
             : <p className="contact-field-hint" id="contact-message-hint">{role ? "Include a portfolio link if you have one." : "No formal brief needed. Start wherever you are."}</p>}
         </div>
       </div>
+      <PrivacyNotice purpose={role ? "application" : "enquiry"} id="contact-privacy-notice" />
+      <label className="mb-4 flex items-start gap-2 text-sm">
+        <input type="checkbox" name="privacy-consent" required aria-describedby="contact-privacy-notice" className="mt-1 accent-[#ffc83d]" />
+        <span>I agree to Buzz Club using these details to {role ? "review and respond to my application" : "respond to my enquiry"}.</span>
+      </label>
       <div className="contact-form-bottom">
         <button type="submit" className="contact-submit" disabled={submitting}>
           {submitting ? "Sending your message…" : role ? "Send application" : "Send your message"}
           <span>{submitting ? <Loader2 size={19} className="animate-spin" aria-hidden="true" /> : <Send size={18} aria-hidden="true" />}</span>
         </button>
-        <p>By sending this form, you acknowledge our <Link to="/privacy-policy">privacy policy</Link>.</p>
       </div>
     </form>
   );
