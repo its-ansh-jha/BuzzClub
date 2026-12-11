@@ -149,6 +149,7 @@ export default function Footer() {
           <span>BASED IN PATNA. THINKING BEYOND.</span>
           <div>
             <Link to="/privacy-policy">Privacy policy</Link>
+            <button type="button" className="site-privacy-link" data-cookie-preferences>Cookie settings</button>
             <Link to="/terms">Terms</Link>
             <a href="#main-content">Back to top ↑</a>
           </div>

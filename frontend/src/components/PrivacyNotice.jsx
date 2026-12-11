@@ -26,11 +26,11 @@ export default function PrivacyNotice({ purpose, id }) {
 
   return (
     <div id={id} className="mb-4 text-sm leading-relaxed">
-      <div>{english} Formspree delivers the submission. <a className="underline" href={email}>{purpose === "newsletter" ? "Unsubscribe by email" : "Withdraw consent or make a privacy request"}</a>. <Link className="underline" to="/privacy-policy#privacy-rights">Your rights and complaints</Link>.</div>
-      <details lang="hi">
-        <summary>हिन्दी में सूचना</summary>
-        <div>{hindi} Formspree आपका फ़ॉर्म भेजता है। <a className="underline" href={email}>{purpose === "newsletter" ? "ईमेल से सदस्यता रद्द करें" : "सहमति वापस लें या गोपनीयता अनुरोध भेजें"}</a>। <Link className="underline" to="/privacy-policy#privacy-rights">अधिकार और शिकायत</Link>।</div>
-      </details>
+      <div data-privacy-language>
+        <div data-privacy-copy="en"><div>{english} Formspree delivers the submission. <a className="underline" href={email}>{purpose === "newsletter" ? "Unsubscribe by email" : "Withdraw consent or make a privacy request"}</a>. <Link className="underline" to="/privacy-policy#privacy-rights">Your rights and complaints</Link>.</div></div>
+        <div data-privacy-copy="hi" lang="hi" hidden><div>{hindi} Formspree आपका फ़ॉर्म भेजता है। <a className="underline" href={email}>{purpose === "newsletter" ? "ईमेल से सदस्यता रद्द करें" : "सहमति वापस लें या गोपनीयता अनुरोध भेजें"}</a>। <Link className="underline" to="/privacy-policy#privacy-rights">अधिकार और शिकायत</Link>।</div></div>
+        <button type="button" className="site-privacy-link" data-privacy-language-toggle>View in Hindi</button>
+      </div>
     </div>
   );
 }
