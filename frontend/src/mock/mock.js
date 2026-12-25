@@ -854,7 +854,7 @@ export const LEGAL = {
       },
       {
         heading: "Website and service providers",
-        body: "Vercel hosts the website and may receive technical information such as your IP address and request details to serve and secure it. Formspree delivers our website form submissions. The site loads fonts from Google. If you open a WhatsApp, social media or maps link, that service handles your activity under its own privacy information.",
+        body: "Vercel hosts the website and may receive technical information such as your IP address and request details to serve and secure it. Formspree delivers our website form submissions. The site loads fonts from Google. If you open a WhatsApp or social media link, that service handles your activity under its own privacy information.",
       },
       {
         heading: "Retention",
@@ -906,7 +906,6 @@ export const CONTACT = {
   emailPress: "careers@buzzclub.in",
   emailHelp: "help@buzzclub.in",
   phone: "+91 62030 08542",
-  mapsUrl: "https://maps.app.goo.gl/bhy4CvPCsLxGe8Mi8",
   address: {
     city: "Buzz Club Studio",
     lines: [

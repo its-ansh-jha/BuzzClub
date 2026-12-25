@@ -60,10 +60,6 @@ function ContactDetails() {
           <span className="contact-kicker">ROOTED IN PATNA. WORKING EVERYWHERE.</span>
           <h3>{CONTACT.address.city}</h3>
           <address>{CONTACT.address.lines.map(line => <span key={line}>{line}</span>)}</address>
-          <a href={CONTACT.mapsUrl} aria-label="Find BuzzClub on Google Maps"
-            target="_blank" rel="noopener noreferrer">
-            Find us on the map <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
         </div>
       </Rise>
     </aside>
