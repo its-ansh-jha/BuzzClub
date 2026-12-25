@@ -15,7 +15,7 @@
 
 Buzz Club works with education, hospitality, e-commerce, real estate, healthcare, local businesses, D2C brands, SaaS, finance, automotive, and other growing organizations in India and remotely worldwide.
 
-## Verified client work
+## Selected published client work
 
 - Chartered Commerce — educational video editing and high-retention reels.
 - Photon Classes — social video production, motion graphics, and clean audio polish.
@@ -26,10 +26,26 @@ Buzz Club works with education, hospitality, e-commerce, real estate, healthcare
 
 - Home: https://www.buzzclub.in/
 - Services: https://www.buzzclub.in/services
+- Industries: https://www.buzzclub.in/industries
+- Education marketing: https://www.buzzclub.in/industries/education-marketing
+- Restaurant marketing: https://www.buzzclub.in/industries/restaurant-marketing
+- Hospitality marketing: https://www.buzzclub.in/industries/hospitality-marketing
 - Work: https://www.buzzclub.in/work
 - About: https://www.buzzclub.in/about
 - Careers: https://www.buzzclub.in/careers
 - Contact: https://www.buzzclub.in/contact
+
+## Marketing and SEO resources
+
+- Insights: https://www.buzzclub.in/insights
+- SEO audit checklist: https://www.buzzclub.in/insights/seo-audit-checklist
+- Google Business Profile checklist: https://www.buzzclub.in/insights/google-business-profile-local-seo-checklist
+- Agency proposal scorecard: https://www.buzzclub.in/insights/marketing-agency-proposal-scorecard
+- Website development brief: https://www.buzzclub.in/insights/website-development-project-brief
+- Lead quality checklist: https://www.buzzclub.in/insights/meta-ads-lead-quality-checklist
+- Coaching admissions marketing plan: https://www.buzzclub.in/insights/coaching-institute-admissions-marketing
+- Restaurant content calendar: https://www.buzzclub.in/insights/restaurant-social-media-content-calendar
+- Brand identity handoff checklist: https://www.buzzclub.in/insights/brand-identity-design-handoff-checklist
 
 ## Contact
 

@@ -1,4 +1,5 @@
 import { INSIGHTS } from "./insightData";
+import { INDUSTRIES } from "./industryData";
 import { AGENCY_QUESTIONS, getLocalServiceFAQs } from "./localQuestions";
 import { FAQS, SERVICES, SERVICE_DETAILS, WORK } from "../mock/mock";
 
@@ -15,6 +16,7 @@ export const HOME_META = {
 export const PAGE_META = {
   "/services": {title: "Digital Marketing Services in Patna | Buzz Club", description: "Explore Buzz Club's social media management, performance marketing, video production, branding, websites and SEO services in Patna and Bihar.", label:"Services"},
   "/work": {title: "Our Work & Marketing Case Studies | Buzz Club", description: "Explore selected Buzz Club work for education, hospitality and heritage brands, including videos, social campaigns, branding and digital creative.", label:"Work"},
+  "/industries": {title:"Industry Marketing Services in Patna | Buzz Club",description:"Explore Buzz Club marketing for education, restaurants and hospitality, including content, search, branding, websites and campaigns.",label:"Industries"},
   "/insights": {title:"Marketing & SEO Insights | Buzz Club Patna",description:"Practical Buzz Club guides to SEO audits, digital marketing budgets, paid search and social media planning for businesses.",label:"Insights"},
   "/about": {title: "About Buzz Club | Growth Marketing Team in Patna", description: "Meet Buzz Club, a strategy, creative and growth marketing team based in Patna, Bihar. Discover our approach, team and work.", label:"About"},
   "/careers": {title: "Careers at Buzz Club | Join Our Marketing Team", description: "Explore careers at Buzz Club and help build brands, campaigns and digital growth systems that make an impact.", label:"Careers"},
@@ -31,17 +33,19 @@ const SERVICE_META = {
   "seo-content-marketing": ["SEO Services & Content Marketing in Patna | Buzz Club", "Technical and local SEO, keyword research, editorial strategy, internal linking and ethical authority building for businesses in Patna."],
 };
 export function normalizePath(path) { return path === "/" ? "/" : path.replace(/\/+$/, "") || "/"; }
-export const PUBLIC_PATHS = ["/", "/services", ...SERVICES.map(s=>"/services/"+s.slug), "/work", ...WORK.map(p=>"/work/"+p.slug), "/insights", ...INSIGHTS.map(i=>"/insights/"+i.slug), "/about","/careers","/contact","/privacy-policy","/terms"];
+export const PUBLIC_PATHS = ["/", "/services", ...SERVICES.map(s=>"/services/"+s.slug), "/work", ...WORK.map(p=>"/work/"+p.slug), "/insights", ...INSIGHTS.map(i=>"/insights/"+i.slug), "/industries", ...INDUSTRIES.map(i=>"/industries/"+i.slug), "/about","/careers","/contact","/privacy-policy","/terms"];
 export function getPageSEO(input) {
   const path = normalizePath(input);
   const service = SERVICES.find(s=>path==="/services/"+s.slug);
   const insight = INSIGHTS.find(i=>path==="/insights/"+i.slug);
+  const industry = INDUSTRIES.find(i=>path==="/industries/"+i.slug);
   const project = WORK.find(p=>path==="/work/"+p.slug);
   let page = path === "/" ? HOME_META : PAGE_META[path];
   if (service) {
     const specific = SERVICE_META[service.slug];
     page = { title:specific?.[0] || service.title+" Services | Buzz Club",description:specific?.[1] || service.description,label:service.title };
   }
+  if (industry) page={title:industry.title,description:industry.description,label:industry.name};
   if (project) page = {title:project.client+" | "+project.title+" | Buzz Club",description:project.client+": "+project.title+". A Buzz Club "+project.category.toLowerCase()+" case study.", label:project.client};
   if(insight) page = {title:insight.title+" | Buzz Club",description:insight.short,label:insight.title};
   const notFound = !page;
@@ -54,13 +58,15 @@ export function getPageSEO(input) {
       const items = [{name:"Home",item:SITE_URL+"/"}];
       if (service) items.push({name:"Services",item:SITE_URL+"/services"});
       if (project) items.push({name:"Work",item:SITE_URL+"/work"});
+      if (industry) items.push({name:"Industries",item:SITE_URL+"/industries"});
       if (insight) items.push({name:"Insights",item:SITE_URL+"/insights"});
       items.push({name:page.label,item:canonical});
       graph.push({"@type":"BreadcrumbList","@id":canonical+"#breadcrumbs",itemListElement:items.map((x,i)=>({"@type":"ListItem",position:i+1,...x}))});
     }
     if(service) graph.push({"@type":"Service","@id":canonical+"#service",name:service.title,serviceType:service.title,description:service.description,url:canonical,provider:{"@id":SITE_URL+"/#organization"},areaServed:["Patna","Bihar","India"]});
+    if(industry) graph.push({"@type":"Service","@id":canonical+"#service",name:industry.heading,serviceType:industry.name,description:industry.description,url:canonical,provider:{"@id":SITE_URL+"/#organization"},areaServed:["Patna","Bihar","India"]});
     if(insight) graph.push({"@type":"Article","@id":canonical+"#article",headline:insight.title,description:insight.short,datePublished:insight.published,author:{"@id":SITE_URL+"/#organization"},publisher:{"@id":SITE_URL+"/#organization"},mainEntityOfPage:{"@id":canonical+"#webpage"},inLanguage:"en-IN"});
-    const faqs=path==="/" ? FAQS : path==="/services" ? [...FAQS,...AGENCY_QUESTIONS] : service ? [...(SERVICE_DETAILS[service.slug]?.faqs||[]),...getLocalServiceFAQs(service.slug)] : null;
+    const faqs=industry ? industry.faqs : path==="/" ? FAQS : path==="/services" ? [...FAQS,...AGENCY_QUESTIONS] : service ? [...(SERVICE_DETAILS[service.slug]?.faqs||[]),...getLocalServiceFAQs(service.slug)] : null;
     if(faqs?.length) graph.push({"@type":"FAQPage","@id":canonical+"#faq",mainEntity:faqs.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))});
   }
   return {...page,path,canonical,notFound,robots:page.noindex?NOINDEX_ROBOTS:INDEX_ROBOTS,schema:{"@context":"https://schema.org","@graph":graph}};

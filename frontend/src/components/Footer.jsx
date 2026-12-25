@@ -76,6 +76,7 @@ export default function Footer() {
                 </Link>
               ))}
               <Link to="/insights">Insights</Link>
+              <Link to="/industries">Industries</Link>
             </nav>
           </div>
           <div>

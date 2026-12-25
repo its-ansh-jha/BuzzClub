@@ -6,6 +6,7 @@ import Reveal from "../components/Reveal";
 import { SectionLabel, StudioCTA } from "../components/StudioElements";
 import { INSIGHTS, getInsight } from "../seo/insightData";
 import { SERVICES } from "../mock/mock";
+import { industryForGuide } from "../seo/industryData";
 import NotFound from "./NotFound";
 
 export function Insights(){
@@ -43,7 +44,7 @@ export function InsightDetail(){
       {section.points?.length>0&&<ul className="list-disc pl-5 mt-5 space-y-2 text-white/75">{section.points.map(point=><li key={point}>{point}</li>)}</ul>}
     </section></Reveal>)}
     {guide.sources.length>0&&<section className="border-t border-[#242842] py-10"><h2 className="heading-md">Recommended reference material</h2><ul className="mt-5 space-y-3">{guide.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="studio-text-link">{source.title}</a></li>)}</ul></section>}
-    <section className="border-t border-[#242842] py-10"><h2 className="heading-md">Explore the related Buzz Club service</h2><p className="text-white/70 mt-4">If you want help planning this for your business, explore our <Link to={"/services/"+service.slug} className="studio-text-link">{service.title}</Link> service or <Link to="/contact" className="studio-text-link">contact us in Patna</Link>.</p><div className="mt-6"><Link to="/insights" className="studio-text-link">More practical guides <ArrowUpRight size={16}/></Link></div></section>
+    <section className="border-t border-[#242842] py-10"><h2 className="heading-md">Explore the related Buzz Club service</h2><p className="text-white/70 mt-4">If you want help planning this for your business, explore our <Link to={"/services/"+service.slug} className="studio-text-link">{service.title}</Link> service or <Link to="/contact" className="studio-text-link">contact us in Patna</Link>.</p>{industryForGuide(slug).length>0 && <ul className="mt-6 space-y-3">{industryForGuide(slug).map(i=><li key={i.slug}><Link to={"/industries/"+i.slug} className="studio-text-link">Explore {i.name.toLowerCase()}</Link></li>)}</ul>}<div className="mt-6"><Link to="/insights" className="studio-text-link">More practical guides <ArrowUpRight size={16}/></Link></div></section>
     </div>
    </article>
    <StudioCTA/>

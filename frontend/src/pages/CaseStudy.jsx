@@ -6,6 +6,7 @@ import NotFound from "./NotFound";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { WORK, WORK_DETAILS } from "../mock/mock";
+import { industryForWork } from "../seo/industryData";
 
 function Hero({ project, detail }) {
   return (
@@ -179,6 +180,7 @@ export default function CaseStudy() {
       <Meta detail={detail} />
       <Narrative detail={detail} />
       <Results detail={detail} />
+      {industryForWork(slug) && <section className="section pt-0"><Reveal><Link className="studio-text-link" to={"/industries/"+industryForWork(slug).slug}>Explore {industryForWork(slug).name.toLowerCase()} <ArrowUpRight size={16} aria-hidden="true"/></Link></Reveal></section>}
       <NextProject current={project} />
     </PageShell>
   );

@@ -20,6 +20,7 @@ import Contact from "./pages/Contact";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 import { Insights, InsightDetail } from "./pages/Insights";
+import { Industries, IndustryDetail } from "./pages/Industries";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -57,6 +58,8 @@ function AnimatedRoutes() {
         <Route path="/work" element={<Work />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
         <Route path="/insights" element={<Insights />} />
+        <Route path="/industries" element={<Industries />} />
+        <Route path="/industries/:slug" element={<IndustryDetail />} />
         <Route path="/insights/:slug" element={<InsightDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/careers" element={<Careers />} />

@@ -62,6 +62,7 @@ export default function Services() {
         ))}
       </section>
       <LocalSearchQuestions />
+      <section className="studio-container py-10"><h2 className="heading-md">Marketing for different industries</h2><p className="text-white/70 mt-4 max-w-3xl">Explore how these capabilities can work together for education, restaurant and hospitality brands.</p><Link to="/industries" className="studio-text-link mt-5">Explore industry marketing <ArrowUpRight size={16} aria-hidden="true"/></Link></section>
       <StudioCTA />
     </PageShell>
   );
