@@ -34,7 +34,7 @@ function ContactDetails() {
     <aside className="contact-sidebar" aria-label="Other ways to reach Buzz Club">
       <Rise className="contact-direct">
         <span className="contact-kicker">GOOD CONVERSATIONS, ANYWHERE.</span>
-        <h2>More of a<br /><span>hello person?</span></h2>
+        <h2>More of a<br />{" "}<span>hello person?</span></h2>
         <p>So are we. Drop us a line, give us a call, or start with a message.</p>
         <a className="contact-call" href={"tel:" + CONTACT.phone.replace(/\s/g, "")}>
           <span className="contact-icon"><Phone size={20} aria-hidden="true" /></span>

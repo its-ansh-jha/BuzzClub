@@ -32,7 +32,7 @@ function Perks() {
     <section className="studio-container careers-culture">
       <Rise className="careers-culture-intro">
         <SectionLabel number="01">Life at BuzzClub</SectionLabel>
-        <h2>The people<br />behind the <span>creative.</span></h2>
+        <h2>The people<br />{" "}behind the <span>creative.</span></h2>
         <p>We believe great work comes from great people. We’re building a team of creators, strategists, storytellers, and problem-solvers who love turning ideas into something people remember.</p>
       </Rise>
       <div className="careers-perks">

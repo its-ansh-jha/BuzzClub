@@ -194,7 +194,6 @@
   .contact-sidebar { padding-top: 0; }
   .contact-direct h2 { font-size: 39px; }
   .contact-direct h2 br { display: none; }
-  .contact-direct h2 span::before { content: ' '; }
   .contact-direct > p { font-size: 15px; max-width: 440px; }
   .contact-call strong { font-size: 23px; }
   .contact-email-list strong { font-size: 20px; }
