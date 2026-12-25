@@ -6,7 +6,6 @@ import NotFound from "./NotFound";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { SERVICES, SERVICE_DETAILS } from "../mock/mock";
-import { INSIGHTS } from "../seo/insightData";
 
 function Hero({ service, detail }) {
   return (
@@ -222,11 +221,6 @@ function OtherServices({ current }) {
   );
 }
 
-function RelatedGuides({ service }) {
-  const guides = INSIGHTS.filter(g=>g.service===service.slug || (service.slug==="video-reel-production" && g.slug==="restaurant-social-media-content-calendar"));
-  return guides.length>0 && <section className="section pt-0"><Reveal><h2 className="heading-md">Practical guides for your project</h2><ul className="mt-6 space-y-4 max-w-3xl">{guides.map(g=><li key={g.slug}><Link className="studio-text-link" to={"/insights/"+g.slug}>{g.title} <ArrowUpRight size={16} aria-hidden="true"/></Link><p className="mt-2 text-white/70">{g.short}</p></li>)}</ul></Reveal></section>;
-}
-
 function CTA({ service }) {
   return (
     <section className="section pt-0">
@@ -262,7 +256,6 @@ export default function ServiceDetail() {
       <Process detail={detail} />
       <ServiceFaq detail={detail} />
       <LocalSearchQuestions service={service} />
-      <RelatedGuides service={service} />
       <OtherServices current={service} />
       <CTA service={service} />
     </PageShell>

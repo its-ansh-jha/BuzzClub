@@ -585,7 +585,7 @@ export const SERVICE_DETAILS = {
       { step: "04", title: "Build authority", text: "Earned coverage and links that make the whole domain rank better." },
     ],
     faqs: [
-      { q: "How long until we rank?", a: "Meaningful movement in three to four months; compounding returns from month six onward." },
+      { q: "How long until we rank?", a: "SEO improvements often take months to appear in search results. Timing varies with the site, competition, crawl and indexing, and earned authority. We establish a baseline and review actual search visibility as the work progresses." },
       { q: "Do you write the content yourselves?", a: "Yes, with your subject-matter experts. We interview them rather than guess." },
       { q: "Is this worth it if we already run ads?", a: "Usually, yes. Organic lowers your blended acquisition cost as it grows." },
     ],
