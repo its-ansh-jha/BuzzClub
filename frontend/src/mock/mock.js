@@ -915,7 +915,7 @@ export const CONTACT = {
     ],
   },
   socials: [
-    { label: "Instagram", url: "https://www.instagram.com/buzz.club.in?igsh=MXhvYzhzM3VwbXowMw==" },
+    { label: "Instagram", url: "https://www.instagram.com/buzz.club.in/" },
     { label: "Facebook", url: "https://www.facebook.com/share/1BgRpPUQJ6/?mibextid=wwXIfr" },
     { label: "WhatsApp", url: "https://wa.me/916203008542" },
   ],
