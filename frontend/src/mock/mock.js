@@ -906,6 +906,7 @@ export const CONTACT = {
   emailPress: "careers@buzzclub.in",
   emailHelp: "help@buzzclub.in",
   phone: "+91 62030 08542",
+  mapsUrl: "https://maps.app.goo.gl/bhy4CvPCsLxGe8Mi8",
   address: {
     city: "Buzz Club Studio",
     lines: [
