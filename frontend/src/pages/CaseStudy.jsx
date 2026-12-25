@@ -44,6 +44,15 @@ function Hero({ project, detail }) {
   );
 }
 
+// A case study links only to work it actually describes. Keep the existing service labels.
+const SERVICE_CHIP_LINKS = {
+  "Video editing": "/services/video-reel-production",
+  "Reels": "/services/video-reel-production",
+  "Motion graphics": "/services/video-reel-production",
+  "Social media": "/services/social-media-management",
+  "Branding": "/services/branding-design",
+};
+
 function Meta({ detail }) {
   return (
     <section className="section pt-0">
@@ -55,12 +64,15 @@ function Meta({ detail }) {
         <Reveal delay={0.05}>
           <div className="eyebrow">Services</div>
           <div className="flex flex-wrap gap-2 mt-3">
-            {detail.services.map((s) => (
-              <span key={s} className="chip">
-                {s}
-              </span>
-            ))}
+            {detail.services.map((s, i) => {
+              const route = SERVICE_CHIP_LINKS[s];
+              const linkedEarlier = detail.services.slice(0, i).some(name => SERVICE_CHIP_LINKS[name] === route);
+              return route && !linkedEarlier ? (
+                <Link key={s} to={route} className="chip underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{s}</Link>
+              ) : <span key={s} className="chip">{s}</span>;
+            })}
           </div>
+          <Link to="/services" className="studio-text-link mt-4 inline-flex">Explore all marketing services <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="eyebrow">Headline result</div>

@@ -40,6 +40,8 @@ export function InsightDetail(){
     {guide.download && <div className="mt-8"><a className="btn-ghost inline-flex" href={guide.download.file} download>{guide.download.label} <ArrowUpRight size={16} aria-hidden="true"/></a></div>}
     {slug==="digital-marketing-budget-checklist" && <CampaignEconomics/>}
     {["meta-ads-lead-quality-checklist","seo-vs-google-ads","marketing-agency-proposal-scorecard"].includes(slug) && <p className="mt-8 max-w-3xl text-white/75">Estimate the cost and conversion assumptions in your plan with our <Link to="/insights/digital-marketing-budget-checklist#campaign-budget-calculator" className="studio-text-link">marketing budget and lead cost calculator</Link>.</p>}
+    {slug === "seo-vs-google-ads" && <p className="mt-6 max-w-3xl text-white/75">Compare the practical work involved in <Link to="/services/seo-content-marketing" className="studio-text-link">SEO and content marketing</Link> before deciding how it should complement paid search.</p>}
+    {slug === "digital-marketing-budget-checklist" && <p className="mt-6 max-w-3xl text-white/75">Build your estimate around the actual scope of <Link to="/services" className="studio-text-link">digital marketing services</Link>, including <Link to="/services/seo-content-marketing" className="studio-text-link">SEO and content marketing</Link> and <Link to="/services/website-landing-pages" className="studio-text-link">website and landing page development</Link> where needed.</p>}
     <div className="max-w-4xl mt-16">
     {guide.sections.map((section,index)=><Reveal key={section.heading} delay={0.04}><section className="border-t border-[#242842] py-10" id={"step-"+(index+1)}>
       <h2 className="heading-md">{section.heading}</h2>
