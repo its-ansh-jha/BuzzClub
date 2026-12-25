@@ -433,6 +433,7 @@ export default function StudioHome() {
         <div className="max-w-3xl pb-12">
           <h2 className="heading-md">A digital marketing agency in Patna for your next big idea.</h2>
           <p className="text-white/70 mt-4 leading-relaxed">From our studio in Digha, Buzz Club brings together social media, SEO, content production, design, websites and paid campaigns for businesses in Patna and beyond. <Link className="studio-text-link" to="/services#patna-marketing-guide">How to choose the right marketing agency <ArrowUpRight size={16} aria-hidden="true" /></Link></p>
+          <Link className="studio-text-link mt-3" to="/insights">Read practical marketing and SEO guides <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
       <Approach />

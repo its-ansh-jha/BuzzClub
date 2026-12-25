@@ -75,6 +75,7 @@ export default function Footer() {
                   {link.label}
                 </Link>
               ))}
+              <Link to="/insights">Insights</Link>
             </nav>
           </div>
           <div>

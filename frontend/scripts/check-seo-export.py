@@ -9,7 +9,7 @@ import json,re,csv,sys
 BASE='https://www.buzzclub.in'
 root=Path(sys.argv[1] if len(sys.argv)>1 else 'build')
 out=Path(sys.argv[2]) if len(sys.argv)>2 else None
-EXPECTED=['/','/services','/services/social-media-management','/services/performance-marketing','/services/video-reel-production','/services/branding-design','/services/website-landing-pages','/services/seo-content-marketing','/work','/work/chartered-commerce','/work/photon-classes','/work/swadhh-restaurant','/work/mithila-heritage','/about','/careers','/contact','/privacy-policy','/terms']
+EXPECTED=['/','/services','/services/social-media-management','/services/performance-marketing','/services/video-reel-production','/services/branding-design','/services/website-landing-pages','/services/seo-content-marketing','/work','/work/chartered-commerce','/work/photon-classes','/work/swadhh-restaurant','/work/mithila-heritage','/about','/careers','/contact','/privacy-policy','/terms','/insights','/insights/seo-audit-checklist','/insights/seo-vs-google-ads','/insights/digital-marketing-budget-checklist','/insights/restaurant-social-media-content-calendar']
 class HTML(HTMLParser):
  def __init__(self):
   super().__init__(convert_charrefs=True);self.title=[];self.intitle=False;self.inmain=0;self.main=[];self.h1=0;self.canon=[];self.meta={};self.ids=[];self.links=[];self.schemas=[];self.schema=None;self.ignore=0

@@ -19,17 +19,27 @@ import Careers from "./pages/Careers";
 import Contact from "./pages/Contact";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+import { Insights, InsightDetail } from "./pages/Insights";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   React.useEffect(() => {
     if (hash) {
-      // wait a frame so the freshly-mounted route has painted its anchors
-      const id = requestAnimationFrame(() => {
-        const el = document.getElementById(hash.slice(1));
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      return () => cancelAnimationFrame(id);
+      // AnimatePresence waits for the outgoing route; the new anchor may mount
+      // well after the first frame. Resolve it only once present, with a bounded retry.
+      let targetId;
+      try { targetId = decodeURIComponent(hash.slice(1)); } catch { return; }
+      let frame, attempts = 0;
+      const seek = () => {
+        const el = document.getElementById(targetId);
+        if (el && el.isConnected) {
+          const navHeight = document.querySelector(".studio-nav")?.getBoundingClientRect().height || 0;
+          const top = window.scrollY + el.getBoundingClientRect().top - navHeight - 20;
+          window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+        } else if (++attempts < 150) frame = requestAnimationFrame(seek);
+      };
+      frame = requestAnimationFrame(seek);
+      return () => cancelAnimationFrame(frame);
     }
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname, hash]);
@@ -46,6 +56,8 @@ function AnimatedRoutes() {
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/work" element={<Work />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route path="/insights" element={<Insights />} />
+        <Route path="/insights/:slug" element={<InsightDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/contact" element={<Contact />} />
