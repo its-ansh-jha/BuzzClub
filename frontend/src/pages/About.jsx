@@ -1,5 +1,6 @@
 import React from "react";
 import PageShell from "../components/PageShell";
+import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import { StudioCTA } from "../components/StudioElements";
 import { STATS, VALUES, INDUSTRIES } from "../mock/mock";
@@ -15,9 +16,7 @@ function Header() {
             <span className="text-[#ffc83d]">refuse to be ignored.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
-            Buzz Club is an independent creative studio helping challenger
-            brands and category leaders show up sharper across every channel
-            that matters — from search to social to storefront.
+            Buzz Club (BuzzClub) is an independent digital marketing agency and creative studio based in Digha, Patna, Bihar. We help challenger brands and category leaders show up sharper across every channel that matters, from search to social to storefront. Explore our <Link className="studio-text-link" to="/services">digital marketing services</Link> and <Link className="studio-text-link" to="/work">selected client work</Link>.
           </p>
         </Reveal>
       </div>

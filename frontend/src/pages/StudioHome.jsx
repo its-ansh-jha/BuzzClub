@@ -81,7 +81,7 @@ function Hero() {
           <Rise delay={0.25} className="studio-hero-description">
             <p>
               We turn brands into <strong>the ones people talk about.</strong>{" "}
-              Strategy, design, content and campaigns. A digital marketing agency in Patna, all in one creative club.
+              Strategy, design, content and campaigns. Buzz Club is a digital marketing agency in Patna, all in one creative club.
             </p>
             <div className="studio-hero-actions">
               <ElasticContactLink>Let’s collaborate</ElasticContactLink>
