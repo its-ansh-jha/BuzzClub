@@ -81,7 +81,7 @@ function Hero() {
           <Rise delay={0.25} className="studio-hero-description">
             <p>
               We turn brands into <strong>the ones people talk about.</strong>{" "}
-              Strategy, design, content and campaigns. All in one creative club.
+              Strategy, design, content and campaigns. A digital marketing agency in Patna, all in one creative club.
             </p>
             <div className="studio-hero-actions">
               <ElasticContactLink>Let’s collaborate</ElasticContactLink>
@@ -91,7 +91,8 @@ function Hero() {
               <div className="studio-proof-logos">
                 {WORK.map(project => (
                   <Link key={project.id} to={"/work/" + project.slug} aria-label={"View our work for " + project.client}>
-                    <ClientLogo src={project.image} alt="" width="44" height="44" />
+                    <ClientLogo src={project.image} alt={project.client + " project"} width="44" height="44" />
+                    <span className="sr-only">{project.client} project</span>
                   </Link>
                 ))}
               </div>
@@ -221,10 +222,10 @@ function Intro() {
       <div className="studio-stats">
         {STATS.map((stat, i) => (
           <Rise key={stat.label} delay={i * 0.06}>
-            <strong>
+            <span className="studio-stat-number">
               {stat.number}
               <span>{stat.suffix}</span>
-            </strong>
+            </span>
             <p>{stat.label}</p>
           </Rise>
         ))}
@@ -277,23 +278,20 @@ function Capabilities() {
         </p>
         <ArrowLink to="/services">Our capabilities</ArrowLink>
       </Rise>
-      <div className="studio-service-list">
+      <ul className="studio-service-list">
         {SERVICES.map((service, i) => (
-          <Rise key={service.id} delay={i * 0.035}>
-            <Link
-              to={`/services/${service.slug}`}
-              className="studio-service-row"
-            >
+          <Rise as="li" key={service.id} delay={i * 0.035}>
+            <div className="studio-service-row">
               <span className="studio-service-number">{service.id}</span>
               <div>
-                <h3>{service.title}</h3>
+                <div className="studio-service-title"><Link className="studio-service-name" to={`/services/${service.slug}`}>{service.title}</Link></div>
                 <p>{service.tagline}</p>
               </div>
               <span className="studio-service-arrow"><ArrowUpRight aria-hidden="true" /></span>
-            </Link>
+            </div>
           </Rise>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -329,20 +327,20 @@ function Approach() {
             <small>An AI-generated creative vignette.</small>
           </figcaption>
         </figure>
-        <div className="studio-process-grid">
+        <ol className="studio-process-grid">
           {PROCESS.map((step, i) => (
-            <Rise key={step.step} delay={(i % 3) * 0.06}>
+            <Rise as="li" key={step.step} delay={(i % 3) * 0.06}>
               <div className="studio-process-card">
                 <span>
                   {step.step}
                   <ArrowUpRight size={19} aria-hidden="true" />
                 </span>
-                <h3>{step.title}</h3>
+                <div className="studio-process-title">{step.title}</div>
                 <p>{step.text}</p>
               </div>
             </Rise>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -432,8 +430,11 @@ export default function StudioHome() {
       <section className="studio-container" aria-label="Digital marketing in Patna">
         <div className="max-w-3xl pb-12">
           <h2 className="heading-md">A digital marketing agency in Patna for your next big idea.</h2>
-          <p className="text-white/70 mt-4 leading-relaxed">From our studio in Digha, Buzz Club brings together social media, SEO, content production, design, websites and paid campaigns for businesses in Patna and beyond. <Link className="studio-text-link" to="/services#patna-marketing-guide">How to choose the right marketing agency <ArrowUpRight size={16} aria-hidden="true" /></Link></p>
-          <Link className="studio-text-link mt-3" to="/insights">Read practical marketing and SEO guides <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <p className="text-white/70 mt-4 leading-relaxed">Good ideas make a loud impact when strategy, creative production and measurement work together. From our studio in Digha, Buzz Club brings together social media, SEO, content production, design, websites and paid campaigns for businesses in Patna and beyond. <Link className="studio-text-link" to="/services#patna-marketing-guide">Choosing a marketing agency <ArrowUpRight size={16} aria-hidden="true" /></Link></p>
+          <p className="text-white/70 mt-4 leading-relaxed">Whether you are launching a brand, planning a campaign or improving an existing website, start by defining the audience, business goal and resources you can commit. Explore our <Link to="/services/seo-content-marketing" className="studio-text-link">SEO services</Link> for organic discovery, <Link to="/services/performance-marketing" className="studio-text-link">paid media services</Link> for measurable campaigns, and <Link to="/services/website-landing-pages" className="studio-text-link">web design services</Link> for a clear enquiry journey.</p>
+          <p className="text-white/70 mt-4 leading-relaxed">Different businesses need different plans. An education brand may need admissions-focused creative, a restaurant may need food-led Reels and local campaigns, and a hospitality brand may need a consistent identity across its digital channels. See how these needs differ in our <Link to="/work/chartered-commerce" className="studio-text-link">education portfolio</Link>, <Link to="/work/swadhh-restaurant" className="studio-text-link">restaurant campaigns</Link> and <Link to="/work/mithila-heritage" className="studio-text-link">heritage branding work</Link>.</p>
+          <p className="text-white/70 mt-4 leading-relaxed">If you are comparing the best digital marketing agencies in Patna for your business, use our <Link to="/insights/marketing-agency-proposal-scorecard" className="studio-text-link">agency proposal scorecard</Link> to compare the actual work, portfolio, reporting and account ownership before you decide.</p>
+          <Link className="studio-text-link mt-3" to="/insights">Marketing and SEO guides <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
       <Approach />

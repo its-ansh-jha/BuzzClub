@@ -34,7 +34,7 @@ export default function Services() {
                 className="studio-text-link"
                 to={`/services/${service.slug}`}
               >
-                Explore the possibilities <ArrowUpRight size={18} />
+                Explore {service.title.toLowerCase()} <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
             <div>

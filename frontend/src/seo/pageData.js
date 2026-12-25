@@ -8,7 +8,7 @@ export const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet
 export const NOINDEX_ROBOTS = "noindex, follow";
 export const HOME_META = {
   title: "Buzz Club | Digital Marketing Agency in Patna, Bihar",
-  description: "Buzz Club is a Patna, Bihar-based full-funnel digital marketing agency for ambitious brands. We combine brand strategy, social media, performance marketing, SEO, content, video and high-converting websites.",
+  description: "Buzz Club is a digital marketing agency in Patna, Bihar. Explore SEO, social media, paid ads, branding, video and web design services.",
   label: "Home",
 };
 // Retain the existing home search title, recognizable brand wording, and every existing slug.

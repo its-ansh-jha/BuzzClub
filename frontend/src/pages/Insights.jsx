@@ -33,8 +33,9 @@ export function InsightDetail(){
      <div className="eyebrow mt-8">Buzz Club insights / {guide.reading}</div>
      <h1 className="heading-xl mt-6 max-w-5xl">{guide.title}</h1>
      <p className="mt-8 max-w-3xl text-lg text-white/70 leading-relaxed">{guide.intro}</p>
-     <p className="text-white/50 mt-4">Published <time dateTime={guide.published}>25 December 2026</time> · Buzz Club</p>
+     <p className="text-white/50 mt-4">Published <time dateTime={guide.published}>{new Date(guide.published + "T00:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</time> · Buzz Club</p>
     </Reveal>
+    {guide.download && <div className="mt-8"><a className="btn-ghost inline-flex" href={guide.download.file} download>{guide.download.label} <ArrowUpRight size={16} aria-hidden="true"/></a></div>}
     <div className="max-w-4xl mt-16">
     {guide.sections.map((section,index)=><Reveal key={section.heading} delay={0.04}><section className="border-t border-[#242842] py-10" id={"step-"+(index+1)}>
       <h2 className="heading-md">{section.heading}</h2>

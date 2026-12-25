@@ -1,5 +1,6 @@
 // Original editorial guides, grounded in publicly documented platform guidance.
 // These are distinct resource intents rather than clones of local service pages.
+import { ADVANCED_INSIGHTS } from "./advancedInsights";
 export const INSIGHTS = [
  {slug:"seo-audit-checklist",title:"SEO audit checklist: how to protect and improve an existing website",short:"A practical way to inspect crawlability, index signals, content, internal links and performance before changing a site.",service:"seo-content-marketing", published:"2026-12-25",reading:"6 min read",intro:"An SEO audit should begin with what is already working. The purpose is to find genuine obstacles to discovery and conversion without accidentally removing URLs, links or content that existing customers use.",
  sections:[
@@ -29,6 +30,7 @@ export const INSIGHTS = [
  {heading:"Batch production, but preserve authenticity",paragraphs:["Organize a shoot around dishes, angles, plating and the lighting at your location. Capture vertical footage for short videos, and take stills where they help tell the same story. Plan what needs permission before people appear. Avoid misleading food photos or offers that do not match what customers can actually get."]},
  {heading:"Example four-week structure",paragraphs:["Week one introduces the food and location. Week two answers common menu and experience questions. Week three shares a real dining moment or seasonal item. Week four reviews what performed, refreshes the strongest concept and communicates upcoming plans. Adjust the mix to your restaurant's capacity rather than treating this as a fixed posting quota."]},
  {heading:"Measure the decisions the content supports",paragraphs:["Track meaningful profile visits, location clicks, calls, messages or bookings alongside reach and engagement. Where possible, agree on how enquiries will be attributed before a promotion starts. A Reel can earn attention, but the information and offer still need to help someone choose a visit."]}
- ],sources:[]}
+ ],sources:[]},
+ ...ADVANCED_INSIGHTS
 ];
 export const getInsight = slug => INSIGHTS.find(i=>i.slug===slug);

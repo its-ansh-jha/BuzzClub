@@ -550,14 +550,14 @@ button {
   border: 0;
   padding-left: 0;
 }
-.studio-stats strong {
+.studio-stats .studio-stat-number {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(42px, 5vw, 70px);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -4px;
 }
-.studio-stats strong span {
+.studio-stats .studio-stat-number span {
   color: var(--studio-yellow);
 }
 .studio-stats p {
@@ -765,7 +765,7 @@ button {
     padding 0.25s,
     color 0.25s;
 }
-.studio-service-list > div:first-child .studio-service-row {
+.studio-service-list > li:first-child .studio-service-row {
   border-top: 1px solid var(--studio-line);
 }
 .studio-service-number {
@@ -775,7 +775,7 @@ button {
   align-self: start;
   margin-top: 7px;
 }
-.studio-service-row h3 {
+.studio-service-row .studio-service-title {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(21px, 2vw, 30px);
   font-weight: 500;
@@ -810,7 +810,7 @@ button {
   border-top: 1px solid #424438;
   border-left: 1px solid #424438;
 }
-.studio-process-grid > div {
+.studio-process-grid > li {
   border-bottom: 1px solid #424438;
   border-right: 1px solid #424438;
 }
@@ -831,7 +831,7 @@ button {
   font-family: monospace;
   font-size: 12px;
 }
-.studio-process-card h3 {
+.studio-process-card .studio-process-title {
   font-size: 21px;
   font-family: "Space Grotesk", sans-serif;
   line-height: 1.2;
@@ -1422,7 +1422,7 @@ button {
     grid-template-columns: 1fr 1fr;
     gap: 30px 20px;
   }
-  .studio-stats strong {
+  .studio-stats .studio-stat-number {
     font-size: 49px;
     letter-spacing: -3px;
   }
@@ -1493,7 +1493,7 @@ button {
     gap: 15px;
     padding-block: 23px;
   }
-  .studio-service-row h3 {
+  .studio-service-row .studio-service-title {
     font-size: 22px;
   }
   .studio-service-row p {
@@ -1512,7 +1512,7 @@ button {
     padding: 22px 18px;
     min-height: 265px;
   }
-  .studio-process-card h3 {
+  .studio-process-card .studio-process-title {
     font-size: 20px;
     margin-top: 25px;
   }

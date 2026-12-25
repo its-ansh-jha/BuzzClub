@@ -5,10 +5,11 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
-export function Rise({ children, className = "", delay = 0 }) {
+export function Rise({ children, className = "", delay = 0, as = "div" }) {
+  const Element = as === "li" ? motion.li : motion.div;
   const reduced = useReducedMotion() || typeof window === "undefined";
   return (
-    <motion.div
+    <Element
       className={className}
       initial={reduced ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -16,7 +17,7 @@ export function Rise({ children, className = "", delay = 0 }) {
       transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Element>
   );
 }
 export function ArrowLink({ to, children, light = false, className = "" }) {
@@ -43,7 +44,7 @@ export function SectionLabel({ number, children }) {
 export function ProjectCard({ project, index = 0 }) {
   return (
     <Rise className="studio-project" delay={(index % 2) * 0.1}>
-      <Link to={`/work/${project.slug}`} className="studio-project-link">
+      <div className="studio-project-link">
         <div
           className={`studio-project-art studio-project-art--${project.slug}`}
         >
@@ -76,12 +77,12 @@ export function ProjectCard({ project, index = 0 }) {
           </span>
         </div>
         <div className="studio-project-caption">
-          <h3>{project.client}</h3>
+          <h3><Link className="studio-project-name" to={`/work/${project.slug}`}>{project.client} <span className="sr-only">case study</span></Link></h3>
           <ArrowUpRight size={22} aria-hidden="true" />
         </div>
         <p className="studio-project-description">{project.title}</p>
         <div className="studio-project-tags">{project.category.split(" · ").map(tag => <span key={tag}>{tag}</span>)}</div>
-      </Link>
+      </div>
     </Rise>
   );
 }
