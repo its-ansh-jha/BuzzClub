@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check } from "lucide-react";
+import LocalSearchQuestions from "../components/LocalSearchQuestions";
 import PageShell from "../components/PageShell";
 import { SERVICES, FAQS } from "../mock/mock";
 import { Rise, SectionLabel, StudioCTA } from "../components/StudioElements";
@@ -60,6 +61,7 @@ export default function Services() {
           </details>
         ))}
       </section>
+      <LocalSearchQuestions />
       <StudioCTA />
     </PageShell>
   );

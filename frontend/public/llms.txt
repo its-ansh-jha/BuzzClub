@@ -24,12 +24,12 @@ Buzz Club works with education, hospitality, e-commerce, real estate, healthcare
 
 ## Important pages
 
-- Home: https://buzzclub.in/
-- Services: https://buzzclub.in/services
-- Work: https://buzzclub.in/work
-- About: https://buzzclub.in/about
-- Careers: https://buzzclub.in/careers
-- Contact: https://buzzclub.in/contact
+- Home: https://www.buzzclub.in/
+- Services: https://www.buzzclub.in/services
+- Work: https://www.buzzclub.in/work
+- About: https://www.buzzclub.in/about
+- Careers: https://www.buzzclub.in/careers
+- Contact: https://www.buzzclub.in/contact
 
 ## Contact
 

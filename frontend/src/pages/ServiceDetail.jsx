@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowUpRight, ArrowLeft, Check, Plus, Minus } from "lucide-react";
+import LocalSearchQuestions from "../components/LocalSearchQuestions";
+import NotFound from "./NotFound";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { SERVICES, SERVICE_DETAILS } from "../mock/mock";
@@ -136,6 +138,8 @@ function ServiceFaq({ detail }) {
               <Reveal key={f.q} delay={i * 0.04}>
                 <button
                   onClick={() => setOpen(active ? -1 : i)}
+                  aria-expanded={active}
+                  aria-controls={`service-faq-answer-${i}`}
                   className="w-full text-left border-b border-[#242842] py-6 group"
                 >
                   <div className="flex items-center justify-between gap-6">
@@ -147,6 +151,8 @@ function ServiceFaq({ detail }) {
                     </div>
                   </div>
                   <div
+                    id={`service-faq-answer-${i}`}
+                    aria-hidden={!active}
                     className={`overflow-hidden transition-all duration-500 ${active ? "max-h-48 mt-4" : "max-h-0"}`}
                   >
                     <p className="text-white/70 leading-relaxed max-w-2xl">
@@ -164,7 +170,15 @@ function ServiceFaq({ detail }) {
 }
 
 function OtherServices({ current }) {
-  const others = SERVICES.filter((s) => s.slug !== current.slug).slice(0, 3);
+  const relations = {
+    "social-media-management": ["video-reel-production", "performance-marketing", "branding-design"],
+    "performance-marketing": ["website-landing-pages", "social-media-management", "video-reel-production"],
+    "video-reel-production": ["social-media-management", "branding-design", "performance-marketing"],
+    "branding-design": ["video-reel-production", "social-media-management", "website-landing-pages"],
+    "website-landing-pages": ["seo-content-marketing", "performance-marketing", "branding-design"],
+    "seo-content-marketing": ["website-landing-pages", "performance-marketing", "social-media-management"],
+  };
+  const others = (relations[current.slug] || []).map(slug => SERVICES.find(s=>s.slug===slug)).filter(Boolean);
   return (
     <section className="section pt-0">
       <Reveal>
@@ -182,6 +196,8 @@ function OtherServices({ current }) {
                 <img
                   src={s.image}
                   alt={s.title}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform [transition-duration:800ms]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
@@ -226,7 +242,7 @@ export default function ServiceDetail() {
   const service = SERVICES.find((s) => s.slug === slug);
   const detail = SERVICE_DETAILS[slug];
 
-  if (!service || !detail) return <Navigate to="/services" replace />;
+  if (!service || !detail) return <NotFound />;
 
   return (
     <PageShell>
@@ -235,6 +251,7 @@ export default function ServiceDetail() {
       <Deliverables detail={detail} />
       <Process detail={detail} />
       <ServiceFaq detail={detail} />
+      <LocalSearchQuestions service={service} />
       <OtherServices current={service} />
       <CTA service={service} />
     </PageShell>

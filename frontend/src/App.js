@@ -60,20 +60,20 @@ function AnimatedRoutes() {
   );
 }
 
-function App() {
+// Reused by the browser router and build-time static rendering. Both render the same pages.
+export function SiteContent() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="App studio-app">
-        <BrowserRouter>
-          <ScrollToTop />
-          <Seo />
-          <Navbar />
-          <AnimatedRoutes />
-          <Footer />
-        </BrowserRouter>
+        <ScrollToTop />
+        <Seo />
+        <Navbar />
+        <AnimatedRoutes />
+        <Footer />
       </div>
     </MotionConfig>
   );
 }
-
-export default App;
+export default function App() {
+  return <BrowserRouter><SiteContent /></BrowserRouter>;
+}

@@ -1,7 +1,8 @@
 import React from "react";
 import ClientLogo from "../components/ClientLogo";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import NotFound from "./NotFound";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { WORK, WORK_DETAILS } from "../mock/mock";
@@ -170,7 +171,7 @@ export default function CaseStudy() {
   const project = WORK.find((w) => w.slug === slug);
   const detail = WORK_DETAILS[slug];
 
-  if (!project || !detail) return <Navigate to="/work" replace />;
+  if (!project || !detail) return <NotFound />;
 
   return (
     <PageShell>

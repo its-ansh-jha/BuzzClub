@@ -16,7 +16,7 @@ export default function AmbientVideo({
   const saveData =
     typeof navigator !== "undefined" && navigator.connection?.saveData;
   const [visible, setVisible] = useState(false);
-  const [tabVisible, setTabVisible] = useState(() => !document.hidden);
+  const [tabVisible, setTabVisible] = useState(() => typeof document === "undefined" || !document.hidden);
   const [loaded, setLoaded] = useState(false);
   const [userPaused, setUserPaused] = useState(null);
   const [playing, setPlaying] = useState(false);

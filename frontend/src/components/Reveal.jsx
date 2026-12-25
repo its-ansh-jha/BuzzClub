@@ -6,7 +6,7 @@ export default function Reveal({
   y = 24,
   className = "",
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() || typeof window === "undefined";
   return (
     <motion.div
       initial={reduced ? false : { opacity: 0, y }}

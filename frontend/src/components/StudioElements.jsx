@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 export function Rise({ children, className = "", delay = 0 }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() || typeof window === "undefined";
   return (
     <motion.div
       className={className}

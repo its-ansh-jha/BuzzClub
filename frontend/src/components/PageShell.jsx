@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 export default function PageShell({ children, className = "" }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() || typeof window === "undefined";
   return (
     <motion.main
       id="main-content"
