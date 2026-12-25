@@ -29,8 +29,8 @@ const SERVICE_META = {
   "performance-marketing": ["Performance Marketing & Meta Ads in Patna | Buzz Club", "Paid campaigns across Meta, Google and YouTube, creative testing, landing page optimization and conversion reporting for growing brands."],
   "video-reel-production": ["Video & Reel Production in Patna | Buzz Club", "Plan and produce brand films, short-form Reels, motion graphics and campaign videos with Buzz Club's creative production team in Patna."],
   "branding-design": ["Branding & Graphic Design Agency in Patna | Buzz Club", "Brand positioning, visual identity, logo design, brand guidelines and creative assets for businesses with Buzz Club in Patna."],
-  "website-landing-pages": ["Website Design & Development in Patna | Buzz Club", "Website and landing-page design, UX, responsive front-end development and measurement for businesses in Patna and beyond."],
-  "seo-content-marketing": ["SEO Services & Content Marketing in Patna | Buzz Club", "Technical and local SEO, keyword research, editorial strategy, internal linking and ethical authority building for businesses in Patna."],
+  "website-landing-pages": ["Website Development Company in Patna | Buzz Club", "Website design and development in Patna for business sites, redesigns and landing pages. Explore responsive design, SEO-ready builds and project scope."],
+  "seo-content-marketing": ["SEO Company in Patna | SEO Services | Buzz Club", "SEO services in Patna: technical audits, local SEO, keyword research, content marketing, internal linking and ethical authority building. Discuss your project."],
 };
 export function normalizePath(path) { return path === "/" ? "/" : path.replace(/\/+$/, "") || "/"; }
 export const PUBLIC_PATHS = ["/", "/services", ...SERVICES.map(s=>"/services/"+s.slug), "/work", ...WORK.map(p=>"/work/"+p.slug), "/insights", ...INSIGHTS.map(i=>"/insights/"+i.slug), "/industries", ...INDUSTRIES.map(i=>"/industries/"+i.slug), "/about","/careers","/contact","/privacy-policy","/terms"];

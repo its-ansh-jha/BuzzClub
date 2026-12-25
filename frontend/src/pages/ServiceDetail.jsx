@@ -7,6 +7,49 @@ import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { SERVICES, SERVICE_DETAILS } from "../mock/mock";
 
+const commercialScope = {
+  "seo-content-marketing": {
+    heading: "SEO Services in Patna",
+    intro: "Buzz Club is an SEO company in Patna offering technical SEO, local search, keyword research and content marketing for businesses that want more relevant organic enquiries.",
+    rows: [
+      ["Audit an existing site", "An inventory of important URLs, indexing status, existing query visibility, broken links and priority fixes. Preserve useful pages before changing them."],
+      ["Build a search plan", "Match actual customer searches to the right service pages, improve their content and link related pages so visitors can find what they need."],
+      ["Implement and measure", "Agree the technical changes, editorial scope and legitimate authority opportunities. Review impressions, clicks and relevant enquiries against the starting baseline."]
+    ],
+    resource: ["/insights/seo-audit-checklist", "See our SEO audit checklist"],
+    extra: ["/insights/seo-vs-google-ads", "Compare SEO and paid search"]
+  },
+  "website-landing-pages": {
+    heading: "Website Design & Development in Patna",
+    intro: "Looking for a website development company in Patna? Buzz Club combines web design, responsive development, search-ready content and clear enquiry paths for business websites and campaign landing pages.",
+    rows: [
+      ["New business website", "Agree the site structure, service pages, brand direction, real photographs, contact options and mobile layouts before development."],
+      ["Website redesign", "Review current URLs and search visibility, preserve useful content and map any necessary redirects before launching the replacement."],
+      ["Campaign landing page", "Create a focused page around one offer, audience and enquiry goal; agree form, call or WhatsApp handling and appropriate measurement."]
+    ],
+    resource: ["/insights/website-development-project-brief", "Prepare your website development brief"],
+    extra: ["/insights/seo-audit-checklist", "Protect search visibility during a redesign"]
+  }
+};
+
+function BuyerScope({ service }) {
+  const scope = commercialScope[service.slug];
+  if (!scope) return null;
+  return (
+    <section className="section pt-0" aria-labelledby="project-scope-title">
+      <div className="eyebrow">Planning your project</div>
+      <h2 id="project-scope-title" className="heading-md mt-6">Choose the scope that fits your business.</h2>
+      <p className="mt-4 max-w-3xl text-white/70 leading-relaxed">These are starting points for discussing a proposal, not fixed packages or guaranteed outcomes. The work and quote depend on your current website, goals and required deliverables.</p>
+      <div className="grid md:grid-cols-3 gap-5 mt-8">
+        {scope.rows.map(([title, text]) => <article key={title} className="rounded-3xl border border-[#242842] bg-[#0b0e19] p-6"><h3 className="heading-md">{title}</h3><p className="text-white/70 mt-4 leading-relaxed">{text}</p></article>)}
+      </div>
+      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+        {[scope.resource, scope.extra].map(([url,label]) => <Link key={url} className="studio-text-link" to={url}>{label} <ArrowUpRight size={16} aria-hidden="true"/></Link>)}
+      </div>
+    </section>
+  );
+}
+
 function Hero({ service, detail }) {
   return (
     <section className="section pb-10">
@@ -18,10 +61,11 @@ function Hero({ service, detail }) {
           <ArrowLeft size={14} /> All services
         </Link>
         <div className="eyebrow mt-8">Service {service.id}</div>
-        <h1 className="heading-xl mt-6 max-w-4xl">{service.title}</h1>
+        <h1 className="heading-xl mt-6 max-w-4xl">{commercialScope[service.slug]?.heading || service.title}</h1>
         <p className="mt-8 max-w-2xl text-white/70 text-lg leading-relaxed">
           {detail.hero}
         </p>
+        {commercialScope[service.slug] && <p className="mt-4 max-w-2xl text-white/70 leading-relaxed">{commercialScope[service.slug].intro}</p>}
         <div className="mt-10 flex flex-wrap gap-3">
           <Link to="/contact" className="btn-primary">
             Enquire about this <ArrowUpRight size={16} />
@@ -253,6 +297,7 @@ export default function ServiceDetail() {
       <Hero service={service} detail={detail} />
       <Overview detail={detail} />
       <Deliverables detail={detail} />
+      <BuyerScope service={service} />
       <Process detail={detail} />
       <ServiceFaq detail={detail} />
       <LocalSearchQuestions service={service} />

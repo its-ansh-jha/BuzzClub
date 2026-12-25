@@ -489,7 +489,7 @@ export const SERVICE_DETAILS = {
       { step: "04", title: "Defend efficiency", text: "Continuous creative refresh to fight fatigue as spend increases." },
     ],
     faqs: [
-      { q: "What's the minimum media spend?", a: "We work best from about ₹8L per month in media. Below that, organic and content usually give you a better return." },
+      { q: "What's the minimum media spend?", a: "The appropriate media budget depends on your offer, audience size, location and campaign objectives. Share your expected budget so we can discuss a realistic test plan and separate advertising spend from agency fees." },
       { q: "Do you charge a percentage of spend?", a: "No. We charge a flat monthly fee so our incentives don't push you to spend more than you should." },
       { q: "How fast do we see results?", a: "Qualified traffic within days. A reliable cost-per-acquisition read usually takes four to six weeks." },
     ],
