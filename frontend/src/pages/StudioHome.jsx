@@ -321,7 +321,7 @@ function Approach() {
           />
           <figcaption>
             <div className="studio-film-label"><span aria-hidden="true" /> THE MAKING OF A GOOD IDEA</div>
-            <h3>From the first sketch<br />to the <em>final cut.</em></h3>
+            <h3>From the first sketch<br />{" "}to the <em>final cut.</em></h3>
             <p>Strategy on the table. Creativity in motion. Every detail, considered.</p>
             <Link to="/about" className="studio-text-link">Inside the club <ArrowUpRight size={18} aria-hidden="true" /></Link>
             <small>An AI-generated creative vignette.</small>

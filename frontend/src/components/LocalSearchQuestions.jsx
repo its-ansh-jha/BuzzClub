@@ -7,7 +7,7 @@ import { AGENCY_QUESTIONS, getLocalServiceFAQs } from "../seo/localQuestions";
 export default function LocalSearchQuestions({service}) {
  const questions=service?getLocalServiceFAQs(service.slug):AGENCY_QUESTIONS;
  if(!questions.length) return null;
- const resources=service?INSIGHTS.filter(i=>i.service===service.slug||(service.slug==="video-reel-production"&&i.slug==="restaurant-social-media-content-calendar")):INSIGHTS;
+ const resources=service?INSIGHTS.filter(i=>i.service===service.slug||(service.slug==="performance-marketing"&&i.slug==="digital-marketing-budget-checklist")||(service.slug==="video-reel-production"&&i.slug==="restaurant-social-media-content-calendar")):INSIGHTS;
  return <section className="studio-container studio-service-faq" id={service?"local-service-questions":"patna-marketing-guide"} aria-labelledby={service?"local-service-title":"patna-marketing-title"}>
     <SectionLabel number="GUIDE">Local knowledge. Practical decisions.</SectionLabel>
     <h2 className="heading-lg" id={service?"local-service-title":"patna-marketing-title"}>{service?service.title+" in Patna":"Choosing a digital marketing agency in Patna."}</h2>
