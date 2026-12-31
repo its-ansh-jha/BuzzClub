@@ -68,6 +68,7 @@ export function ProjectCard({ project, index = 0 }) {
               src={project.image}
               alt={`${project.client} logo`}
               loading="lazy"
+              sizes="(max-width: 370px) calc(39vw - 33px), (max-width: 760px) calc(39vw - 36px), (max-width: 1100px) calc(19.5vw - 49px), (max-width: 1440px) calc(19.5vw - 55px), 240px"
               width="200"
               height="200"
             />

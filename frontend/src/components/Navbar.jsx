@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import ElasticContactLink from "./ElasticContactLink";
+import BrandLogo from "./BrandLogo";
 import { NAV_LINKS } from "../mock/mock";
 
 const links = NAV_LINKS.filter(
@@ -39,12 +40,7 @@ export default function Navbar() {
         <motion.div className="studio-reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
         <div className="studio-container studio-nav-inner">
           <Link className="studio-brand" to="/" aria-label="Buzz Club home">
-            <img
-              src="/brand/buzz-club-logo.jpg"
-              alt=""
-              width="40"
-              height="40"
-            />
+            <BrandLogo />
             <span>
               BUZZ<span>CLUB®</span>
             </span>

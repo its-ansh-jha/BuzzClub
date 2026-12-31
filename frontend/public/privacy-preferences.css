@@ -77,6 +77,7 @@
 }
 .site-privacy-link {
   border: 0;
+  min-height: 24px;
   padding: 4px 0;
   color: inherit;
   background: transparent;
@@ -111,6 +112,11 @@
   .site-privacy-actions { margin-top: 4px; gap: 6px; }
   .site-privacy-action { flex-grow: 1; min-height: 32px; padding-inline: 7px; }
   .site-privacy-links { margin-top: 1px; font-size: 11px; }
-  .site-privacy-links .site-privacy-link { padding-block: 3px; }
+  .site-privacy-links .site-privacy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding-block: 3px;
+  }
 }
 @media print { .site-privacy-panel { display: none !important; } }

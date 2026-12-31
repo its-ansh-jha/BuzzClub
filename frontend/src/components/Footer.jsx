@@ -5,6 +5,7 @@ import {
   Layers, LayoutGrid, Loader2, MessageCircle, Users,
 } from "lucide-react";
 import { NAV_LINKS, CONTACT } from "../mock/mock";
+import BrandLogo from "./BrandLogo";
 import PrivacyNotice, { privacyNoticeVersion } from "./PrivacyNotice";
 
 const footerLinks = [
@@ -56,12 +57,7 @@ export default function Footer() {
         <div className="studio-footer-top">
           <div>
             <Link className="studio-brand" to="/" aria-label="Buzz Club home">
-              <img
-                src="/brand/buzz-club-logo.jpg"
-                alt=""
-                width="40"
-                height="40"
-              />
+              <BrandLogo />
               <span>
                 BUZZ<span>CLUB®</span>
               </span>
