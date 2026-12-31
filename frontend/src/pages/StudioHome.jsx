@@ -91,7 +91,7 @@ function Hero() {
               <div className="studio-proof-logos">
                 {WORK.map(project => (
                   <Link key={project.id} to={"/work/" + project.slug} aria-label={"View our work for " + project.client}>
-                    <ClientLogo src={project.image} alt={project.client + " project"} width="44" height="44" />
+                    <ClientLogo src={project.image} alt="" sizes="26px" width="44" height="44" />
                     <span className="sr-only">{project.client} project</span>
                   </Link>
                 ))}
@@ -366,7 +366,7 @@ function Voices() {
             “{review.reviews[0]}”
           </motion.blockquote>
           <div className="studio-review-byline">
-            <ClientLogo src={review.logo} alt="" width="58" height="58" loading="lazy" />
+            <ClientLogo src={review.logo} alt="" sizes="(max-width: 760px) 36px, 46px" width="58" height="58" loading="lazy" />
             <div><strong>{review.company}</strong><span>{review.detail}</span></div>
           </div>
         </div>

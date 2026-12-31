@@ -11,11 +11,22 @@ const optimized = {
 };
 
 export default function ClientLogo({src, alt = "", className = "", ...props}) {
-  const stem=optimized[src];
+  const stem = optimized[src];
   if (!stem) return <img src={src} alt={alt} className={className} {...props} />;
-  const small=Number(props.width)>0 && Number(props.width)<=60;
-  const size=small ? Number(props.width)+"px" : Number(props.width)>0 ? "(min-width: 1440px) 240px, (min-width: 768px) 18vw, 36vw" : "(min-width: 768px) 480px, 90vw";
-  const derivative=w=>"/client-logos/optimized/"+stem+"-"+w+".webp";
-  return <img src={derivative(small?128:480)} srcSet={[128,480,960].map(w=>derivative(w)+" "+(stem==="swadhh-restaurant"&&w===960?720:w)+"w").join(", ")}
-    sizes={size} alt={alt} className={`client-logo ${className}`} decoding="async" {...props}/>;
+  const {sizes = "(min-width: 768px) 480px, 90vw", ...attributes} = props;
+  const small = Number(props.width) > 0 && Number(props.width) <= 60;
+  const compact = stem === "chartered-commerce" || stem === "mithila-heritage";
+  // Only thumbnails and grid cards have a fixed width prop. Keep the full case studies unchanged.
+  const widths = compact && props.width
+    ? (small ? [108, 128, 256] : [108, 128, 256, 408, 480, 960])
+    : [128, 480, 960];
+  const derivative = w => `/client-logos/optimized/${stem}-${w}.webp`;
+  const srcSet = widths.map(w => {
+    const width = stem === "swadhh-restaurant" && w === 960 ? 720 : w;
+    return `${derivative(w)} ${width}w`;
+  }).join(", ");
+  return (
+    <img src={derivative(small ? 128 : 480)} srcSet={srcSet} sizes={sizes}
+      alt={alt} className={`client-logo ${className}`} decoding="async" {...attributes} />
+  );
 }
