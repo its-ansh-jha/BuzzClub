@@ -430,10 +430,37 @@ export default function StudioHome() {
       <section className="studio-container" aria-label="Digital marketing in Patna">
         <div className="max-w-3xl pb-12">
           <h2 className="heading-md">A digital marketing agency in Patna for your next big idea.</h2>
-          <p className="text-white/70 mt-4 leading-relaxed">Good ideas make a loud impact when strategy, creative production and measurement work together. From our studio in Digha, Buzz Club brings together social media, SEO, content production, design, websites and paid campaigns for businesses in Patna and beyond. <Link className="studio-text-link" to="/services#patna-marketing-guide">Choosing a marketing agency <ArrowUpRight size={16} aria-hidden="true" /></Link></p>
-          <p className="text-white/70 mt-4 leading-relaxed">Whether you are launching a brand, planning a campaign or improving an existing website, start by defining the audience, business goal and resources you can commit. Explore our <Link to="/services/seo-content-marketing" className="studio-text-link">SEO services</Link> for organic discovery, <Link to="/services/performance-marketing" className="studio-text-link">paid media services</Link> for measurable campaigns, and <Link to="/services/website-landing-pages" className="studio-text-link">web design services</Link> for a clear enquiry journey.</p>
-          <p className="text-white/70 mt-4 leading-relaxed">Different businesses need different plans. An education brand may need admissions-focused creative, a restaurant may need food-led Reels and local campaigns, and a hospitality brand may need a consistent identity across its digital channels. See how these needs differ in our <Link to="/work/chartered-commerce" className="studio-text-link">education portfolio</Link>, <Link to="/work/swadhh-restaurant" className="studio-text-link">restaurant campaigns</Link> and <Link to="/work/mithila-heritage" className="studio-text-link">heritage branding work</Link>.</p>
-          <p className="text-white/70 mt-4 leading-relaxed">If you are comparing the best digital marketing agencies in Patna for your business, use our <Link to="/insights/marketing-agency-proposal-scorecard" className="studio-text-link">agency proposal scorecard</Link> to compare the actual work, portfolio, reporting and account ownership before you decide.</p>
+          <p className="text-white/70 mt-4 leading-relaxed">
+            From our studio in Digha, we work with businesses in Patna and beyond.
+            We edited course announcements and student testimonials for{" "}
+            <Link to="/work/chartered-commerce" className="studio-text-link">Chartered Commerce</Link>,
+            paired Reels with local promotions for{" "}
+            <Link to="/work/swadhh-restaurant" className="studio-text-link">Swadhh Restaurant</Link>{" "}
+            and developed branding and content for{" "}
+            <Link to="/work/mithila-heritage" className="studio-text-link">Mithila Heritage</Link>.
+          </p>
+          <p className="text-white/70 mt-4 leading-relaxed">
+            Where do customers get stuck? If they struggle to find you in search, explore our{" "}
+            <Link to="/services/seo-content-marketing" className="studio-text-link">SEO services</Link>.
+            If they reach your site but can’t find a way to enquire, look at our{" "}
+            <Link to="/services/website-landing-pages" className="studio-text-link">web design services</Link>.
+            For a launch with a fixed date, see how we plan{" "}
+            <Link to="/services/performance-marketing" className="studio-text-link">paid campaigns</Link>.
+          </p>
+          <p className="text-white/70 mt-4 leading-relaxed">
+            How do you choose the best marketing agency in Patna for your business?
+            Give each team the same brief. For a coaching institute opening a new batch,
+            ask who will film the course preview, where enquiries will go and how the
+            team will distinguish enquiries from admissions.{" "}
+            <Link className="studio-text-link" to="/services#patna-marketing-guide">Questions to ask an agency <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </p>
+          <p className="text-white/70 mt-4 leading-relaxed">
+            Use our <Link to="/insights/marketing-agency-proposal-scorecard" className="studio-text-link">agency proposal scorecard</Link>{" "}
+            to compare deliverables, revisions and account ownership. Enter agency fees
+            and ad spend separately in the{" "}
+            <Link to="/insights/digital-marketing-budget-checklist#campaign-budget-calculator" className="studio-text-link">campaign budget calculator</Link>{" "}
+            to estimate the cost per customer.
+          </p>
           <Link className="studio-text-link mt-3 mr-6" to="/industries">Marketing by industry <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <Link className="studio-text-link mt-3" to="/insights">Marketing and SEO guides <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>

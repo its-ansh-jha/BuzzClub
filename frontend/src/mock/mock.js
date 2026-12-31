@@ -108,7 +108,7 @@ export const SERVICES = [
     title: "SEO & Content Marketing",
     tagline: "Show up. Stand out. Sell more.",
     description:
-      "Technical SEO, editorial content and link building working as one growth engine. We compound your organic traffic month over month — not campaign by campaign.",
+      "We review how search engines find your pages, improve content around customer questions and track which searches bring people to your business.",
     bullets: [
       "Technical & on-page SEO",
       "Editorial content engines",
@@ -432,11 +432,11 @@ export const FAQS = [
   },
   {
     q: "How long does it take to see results?",
-    a: "Paid ads can generate qualified traffic within days. SEO and content typically compound over 3–6 months but deliver the highest long-term ROI.",
+    a: "Paid ads can bring visits as soon as a campaign starts. SEO changes can take months to show up in search. Agree on a starting point and a review date, then compare relevant enquiries, bookings or sales with the cost of the work.",
   },
   {
     q: "Which service is best for my business?",
-    a: "It depends on your goal. SEO for long-term visibility, paid ads for fast qualified leads, and social + video for awareness and community. We usually blend all three.",
+    a: "Start with the next step you want a customer to take. A restaurant might use social posts and Reels to show its menu. A coaching institute with an admissions deadline might need a course page and a paid campaign. Ask how each option would help you track bookings or enquiries.",
   },
   {
     q: "Do you work with early-stage startups?",
@@ -567,10 +567,10 @@ export const SERVICE_DETAILS = {
     ],
   },
   "seo-content-marketing": {
-    hero: "Organic growth that compounds — built like an asset, not a campaign.",
+    hero: "Help customers find the pages that answer their questions.",
     overview: [
-      "SEO fails when it's treated as a checklist. We run technical fixes, editorial content and authority building as one programme, because rankings follow the combination rather than any single lever.",
-      "The work is slower than paid media and worth considerably more at the end. We're upfront about that trade from the first conversation.",
+      "For a coaching institute, a search for a particular course should lead to a page that explains the syllabus, batch dates and how to enquire. We check whether search engines can reach that page and whether students can find it from the course list.",
+      "If an existing page already brings in relevant visitors, we review the searches and links behind those visits before editing it. We compare clicks and enquiries after the changes with the starting figures.",
     ],
     deliverables: [
       { title: "Technical foundation", text: "Crawl, indexation, site speed, schema and internal linking fixed properly." },
@@ -580,14 +580,14 @@ export const SERVICE_DETAILS = {
     ],
     process: [
       { step: "01", title: "Audit", text: "Technical health, content inventory and competitor gap analysis." },
-      { step: "02", title: "Fix the foundation", text: "Nothing else compounds until crawl and indexation are clean." },
+      { step: "02", title: "Fix the foundation", text: "Resolve broken links and indexing issues on important pages." },
       { step: "03", title: "Publish consistently", text: "A steady editorial cadence against the topical map." },
-      { step: "04", title: "Build authority", text: "Earned coverage and links that make the whole domain rank better." },
+      { step: "04", title: "Build authority", text: "Identify relevant publications and resources that serve your audience." },
     ],
     faqs: [
       { q: "How long until we rank?", a: "SEO improvements often take months to appear in search results. Timing varies with the site, competition, crawl and indexing, and earned authority. We establish a baseline and review actual search visibility as the work progresses." },
       { q: "Do you write the content yourselves?", a: "Yes, with your subject-matter experts. We interview them rather than guess." },
-      { q: "Is this worth it if we already run ads?", a: "Usually, yes. Organic lowers your blended acquisition cost as it grows." },
+      { q: "Is this worth it if we already run ads?", a: "Compare the searches and enquiries each channel brings in. If you already pay for traffic to a useful page that customers struggle to find in organic search, review that page first. Track the costs and outcomes of each channel separately." },
     ],
   },
 };
