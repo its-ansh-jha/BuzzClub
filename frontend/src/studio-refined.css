@@ -169,6 +169,25 @@
 .studio-footer p, .studio-footer-links, .studio-footer label { font-size: 13px; }
 .studio-footer-links { gap: 8px; }
 .studio-footer-links a, .studio-footer-socials a { display: inline-flex; align-items: center; min-height: 44px; }
+.studio-footer-nav a {
+  gap: 10px;
+  font: 500 14px/1.4 "Space Grotesk", sans-serif;
+}
+.studio-footer-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--studio-yellow);
+  border: 1px solid #f5d54730;
+  background: #f5d5470c;
+}
+.studio-footer-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--studio-yellow); }
+.studio-footer-nav a:is(:hover, :focus-visible, [aria-current]) .studio-footer-icon {
+  background: var(--studio-yellow);
+  color: var(--studio-bg);
+}
 .studio-footer form { border: 1px solid #666b54; border-radius: 8px; padding: 5px; }
 .studio-footer input { padding-inline: 10px; }
 .studio-footer form button { border-radius: 5px; }

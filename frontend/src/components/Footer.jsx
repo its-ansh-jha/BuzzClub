@@ -1,8 +1,27 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight, Check, Loader2 } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import {
+  ArrowUpRight, BookOpen, BriefcaseBusiness, Building2, Check,
+  Layers, LayoutGrid, Loader2, MessageCircle, Users,
+} from "lucide-react";
 import { NAV_LINKS, CONTACT } from "../mock/mock";
 import PrivacyNotice, { privacyNoticeVersion } from "./PrivacyNotice";
+
+const footerLinks = [
+  ...NAV_LINKS.filter(({ path }) => path !== "/"),
+  { path: "/insights", label: "Insights" },
+  { path: "/industries", label: "Industries" },
+];
+
+const footerIcons = {
+  "/services": Layers,
+  "/work": LayoutGrid,
+  "/about": Users,
+  "/careers": BriefcaseBusiness,
+  "/contact": MessageCircle,
+  "/insights": BookOpen,
+  "/industries": Building2,
+};
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -69,14 +88,18 @@ export default function Footer() {
           </div>
           <div>
             <h2>Take a look</h2>
-            <nav className="studio-footer-links" aria-label="Footer navigation">
-              {NAV_LINKS.filter((link) => link.path !== "/").map((link) => (
-                <Link to={link.path} key={link.path}>
-                  {link.label}
-                </Link>
-              ))}
-              <Link to="/insights">Insights</Link>
-              <Link to="/industries">Industries</Link>
+            <nav className="studio-footer-links studio-footer-nav" aria-label="Footer navigation">
+              {footerLinks.map(({ path, label }) => {
+                const Icon = footerIcons[path] || ArrowUpRight;
+                return (
+                  <NavLink key={path} to={path}>
+                    <span className="studio-footer-icon" aria-hidden="true">
+                      <Icon size={16} strokeWidth={1.75} />
+                    </span>
+                    {label}
+                  </NavLink>
+                );
+              })}
             </nav>
           </div>
           <div>
