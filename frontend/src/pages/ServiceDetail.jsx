@@ -8,6 +8,50 @@ import Reveal from "../components/Reveal";
 import { SERVICES, SERVICE_DETAILS } from "../mock/mock";
 
 const commercialScope = {
+  "social-media-management": {
+    heading: "Social Media Marketing & Management in Patna",
+    intro: "Buzz Club helps businesses plan and manage Instagram, Facebook and other relevant social channels through content calendars, Reels, creative design and reporting.",
+    rows: [
+      ["Ongoing social media management", "Agree the platforms, posting frequency, content formats, approval process and responsibilities for responding to customer messages."],
+      ["Content production for a campaign", "Define the campaign message, shoot requirements, editing scope and the formats needed for organic posts or paid advertising."],
+      ["Measure the right customer actions", "Choose relevant profile visits, enquiries or campaign conversions alongside engagement metrics, and review which content helps people take the next step."]
+    ],
+    resource: ["/insights/restaurant-social-media-content-calendar", "Restaurant content calendar"],
+    extra: ["/work/swadhh-restaurant", "Restaurant campaign work"]
+  },
+  "performance-marketing": {
+    heading: "Performance Marketing & Paid Ads in Patna",
+    intro: "For businesses considering Google Ads or Meta Ads in Patna, Buzz Club combines campaign planning, advertising creative, conversion tracking and landing page optimization around the enquiries you want to generate.",
+    rows: [
+      ["Google Search campaigns", "Identify the searches that match your offer, define the target audience and agree the landing page, conversion action and advertising budget."],
+      ["Meta Ads and creative testing", "Plan Facebook and Instagram campaigns with creative variants, audience selection and a useful lead or enquiry path before deciding how to scale."],
+      ["Conversion measurement", "Separate media spend from agency work and agree how forms, calls or other meaningful conversions will be measured and reported."]
+    ],
+    resource: ["/insights/meta-ads-lead-quality-checklist", "Meta Ads lead checklist"],
+    extra: ["/insights/digital-marketing-budget-checklist", "Campaign budget guide"]
+  },
+  "video-reel-production": {
+    heading: "Video & Reel Production in Patna",
+    intro: "Buzz Club produces brand videos, Instagram Reels, edited social promos and motion graphics. We plan the concept, filming and post-production around the message and publishing formats your business needs.",
+    rows: [
+      ["Plan a shoot", "Discuss the audience, story, location, participants and shot list before filming, including how footage will be used across channels."],
+      ["Edit and repurpose", "Agree the deliverables, required aspect ratios, captions or sound, review rounds and final files for existing or newly recorded footage."],
+      ["Produce a recurring content series", "Define the topics, batch schedule and reusable formats if your business needs regular Reels or short-form videos rather than a one-off film."]
+    ],
+    resource: ["/insights/coaching-institute-admissions-marketing", "Admissions marketing guide"],
+    extra: ["/work/chartered-commerce", "Educational video work"]
+  },
+  "branding-design": {
+    heading: "Branding & Graphic Design in Patna",
+    intro: "Buzz Club brings together brand positioning, logo design, visual identity and graphic design for businesses that need a consistent look across marketing, websites and brand materials.",
+    rows: [
+      ["New visual identity", "Establish the audience, business positioning, preferred design direction and intended applications before developing a logo and visual system."],
+      ["Refresh an existing brand", "Inventory existing brand assets and agree what should stay recognizable, what needs refinement and how new work fits your current identity."],
+      ["Campaign and marketing design", "Discuss the practical formats you need, such as social creatives, collateral or packaging, along with revision scope and handoff requirements."]
+    ],
+    resource: ["/insights/brand-identity-design-handoff-checklist", "Brand identity checklist"],
+    extra: ["/work/mithila-heritage", "Hospitality branding work"]
+  },
   "seo-content-marketing": {
     heading: "SEO Services in Patna",
     intro: "Buzz Club is an SEO company in Patna offering technical SEO, local search, keyword research and content marketing for businesses that want more relevant organic enquiries.",
