@@ -229,6 +229,7 @@
   .studio-review-controls { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
+  #patna-marketing-guide li > .studio-text-link { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .studio-container { width: calc(100% - 40px); }
   .studio-nav-inner { min-height: 76px; }
   .studio-brand img { width: 36px; height: 36px; }
